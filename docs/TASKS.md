@@ -6,6 +6,7 @@
 ## 進行中
 | ID | 任務 | 分支 | 負責 | 狀態 | 備註 |
 |---|---|---|---|---|---|
+| T-013 | reconcile_v1 L3 真實 Gemini 實測（混合式、純 LLM，四份已開卷題集），結果寫 TEST_REPORT | feature/ai-core | Claude | 進行中 | 持有人 2026-12-21 授權；`candidate/reconcile_v1/EXPERIMENT.md` §2；模型 gemini-3.5-flash-lite |
 
 ## 待辦
 | ID | 任務 | 分支 | 負責 | 狀態 | 備註 |
@@ -21,7 +22,6 @@
 | T-007 | 48 題獨立盲測出題（任務 B，`02_Muse_Blind.md`） | — | 隔離出題者 | 待辦 | **答案不進 repo** |
 | T-008 | 決定是否把 Vercel 連到 Git（ADR-006） | — | 持有人 | 待辦 | |
 | T-009 | 營養紀錄分析需求與資料格式草案 | feature/analytics | Gemini + Claude | 待辦 | |
-| T-013 | reconcile_v1 L3 真實 Gemini 三臂實測（混合式、純 LLM），結果寫 TEST_REPORT | feature/ai-core | 持有人授權後執行 | 待辦 | `candidate/reconcile_v1/EXPERIMENT.md` §2 |
 | T-014 | reconcile_v1 多訊息獨立盲測 40 段（隔離出題者），公開包與答案包都不進 repo | — | 隔離出題者＋持有人 | 待辦 | `candidate/reconcile_v1/BLIND_SPEC.md` |
 | T-015 | 盲測通過後：reconcile 與正式版整合設計（LINE 呈現、Blob 格式、按鈕回答） | feature/line-ui、feature/database | 待定 | 待辦 | 需持有人核可，不得自行整合 |
 | T-016 | 評估 core_patch_v3 單句解析在跨訊息句型的漏判（K-016）是否需在 v4 修正 | feature/ai-core | Gemini | 待辦 | |
