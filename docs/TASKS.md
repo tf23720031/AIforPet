@@ -6,7 +6,7 @@
 ## 進行中
 | ID | 任務 | 分支 | 負責 | 狀態 | 備註 |
 |---|---|---|---|---|---|
-| T-013 | reconcile_v1 L3 真實 Gemini 實測（混合式、純 LLM，四份已開卷題集），結果寫 TEST_REPORT | feature/ai-core | Claude | 進行中（受阻） | 持有人 2026-12-21 授權；`candidate/reconcile_v1/EXPERIMENT.md` §2；模型 gemini-3.5-flash-lite。2026-12-21 預檢：Google 回 400 `API_KEY_INVALID`（金鑰經代理注入、主機與標頭設定正確），依指示停止，四份題集**未執行**；待持有人更新金鑰 |
+| T-013 | reconcile_v1 L3 真實 Gemini 實測（混合式、純 LLM，四份已開卷題集），結果寫 TEST_REPORT | feature/ai-core | Claude | 進行中 | 持有人 2026-12-21 授權；`candidate/reconcile_v1/EXPERIMENT.md` §2；模型 gemini-3.5-flash-lite。2026-12-21 預檢：Google 回 400 `API_KEY_INVALID`（金鑰經代理注入、主機與標頭設定正確），依指示停止，四份題集**未執行**；2026-12-21 持有人已更新金鑰，重新開始 |
 
 ## 待辦
 | ID | 任務 | 分支 | 負責 | 狀態 | 備註 |
