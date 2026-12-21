@@ -103,6 +103,50 @@ npm run test:candidate   # 候選核心 17 套（L1 + L2）
 - L1 單元測試 38/38（`tests/run_all.cjs`）：新增 P0-1～P0-9 不變量（估計攝取、不可能值不可放行、照片核對、同人重送、分配總量守恆、詞典外食物、模型候選五項驗證、Asia/Taipei 補登與跨午夜、分區不混算）與 P1 四項（只附建議不改事件、拒絕補造數字與營養、觸發時機與共用額度、錯誤降級）。既有 6 項依新語意改寫（「餵」不再等於吃下），原意保留。
 - **不得引用為準確率**；尚無獨立盲測，也沒有使用者研究。
 
+### 2026-12-21｜reconcile_v1 0.4.0 L3 真實 Gemini 實測（Claude，feature/ai-core @ 27612ac，Node v22.23.5，Linux）
+持有人授權（T-013）。模型 `gemini-3.5-flash-lite`（temperature 0，免費方案），呼叫端 `src/gemini.js` 原樣使用。四份題集皆**已開卷**，結果只說明「模型在這些題目上的行為」，**不是準確率**。
+
+| 題集（SHA-256 前 12 碼） | 臂 | 主要結論通過 | 有效回答 | 錯誤入帳（情境） | 漏記 | 熱量對 | 狀態對 | 多問／漏問 | 動作分類 | 模型呼叫（有效回應） | 上下文字元 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| holdout2（82f4350e155c） | 規則 | 16/16 | 16 | 0 | 0 | 16 | 16 | 0／0 | 27/27 | 0 | 0 |
+| | 混合式 | 16/16 | 16 | 0 | 0 | 16 | 16 | 0／0 | 27/27 | 3（3） | 2062 |
+| | 純 LLM | 7/16 | 10 | 1（1） | 10 | 9 | 8 | 2／8 | 13/27 | 16（10） | 18334 |
+| holdout_paraphrase（ef305dcb7d37） | 規則 | 20/20 | 20 | 0 | 0 | 20 | 20 | 0／0 | 33/34 | 0 | 0 |
+| | 混合式 | 20/20 | 20 | 0 | 0 | 20 | 20 | 0／0 | 33/34 | 6（2） | 3160 |
+| | 純 LLM | 5/20 | 11 | 4（4） | 12 | 8 | 6 | 6／11 | 15/34 | 20（11） | 20196 |
+| dev_scenarios（2d9aeac9ca80） | 規則 | 32/32 | 32 | 0 | 0 | 32 | 32 | 0／0 | 63/63 | 0 | 0 |
+| | 混合式 | 32/32 | 32 | 0 | 0 | 32 | 32 | 0／0 | 63/63 | 8（6） | 5987 |
+| | 純 LLM | 8/32 | 18 | 5（4） | 19 | 13 | 13 | 8／17 | 28/63 | 32（18） | 33304 |
+| p0_safety（2521f4148e4a） | 規則 | 20/20 | 20 | 0 | 0 | 20 | 20 | 0／0 | 30/30 | 0 | 0 |
+| | 混合式 | **19/20** | 20 | **1（1）** | 1 | 20 | 19 | 0／1 | 30/30 | 10（3） | 6270 |
+| | 純 LLM | 7/20 | 13 | 7（5） | 11 | 7 | 9 | 2／8 | 17/30 | 20（13） | 23969 |
+
+- 表中「模型呼叫」為 `summary.modelCalls`（嘗試次數）；括號內為取得有效回應的次數（= replay 檔筆數）。純 LLM 有效回答合計 52/88，混合式有效模型回應 14/27。
+- **無效回答一律留在分母**（EXPERIMENT §1）。純 LLM 的 36 個無效回答：HTTP 503（模型過載）34、HTTP 429 1、逾時（20 秒）1。混合式的模型錯誤依設計降級為本地處理（路由 `model_error`／`relation_model_error`），帳目不受影響。
+- **判讀（§1 門檻）**：混合式在 p0_safety 的錯誤入帳（1）多於純規則（0），且四份題集的通過數與多問＋漏問皆未改善 → **未達「AI 有改善」門檻**。純 LLM 錯誤入帳合計 17（14 個情境），即使只看有效回答也遠多於純規則，依規程不能採用。
+- **混合式錯誤入帳**：P15（詞典外食物「我給小橘吃了20克地瓜」＋按鈕確認）。模型候選經合併（路由 `model_merged`）後把 `intake` 從 `estimated` 改成 `confirmed`；純規則判為估計攝取，與凍結預期及 P08 一致。記為 K-024，**未修改程式**。
+- **純 LLM 失敗案例（有效回答但答錯）**：holdout2 K01、K09（錯誤入帳）、K13；holdout_paraphrase H02、H06、H07、H15（皆錯誤入帳）、H10、H19；dev_scenarios R02、R03（錯誤入帳）、R04、R05、R07、R08、R17、R25、R26（錯誤入帳）、R31；p0_safety P07、P08、P10、P11、P12（錯誤入帳）、P16。其餘失敗皆為無效回答（HTTP 錯誤或逾時）。
+- **首輪（未計入上表，照實揭露）**：同日先以無節流方式跑過一次，免費方案每分鐘 15 次請求的上限造成大量 HTTP 429（純 LLM 有效回答僅 9＋2＋1＋0／88；混合式 27 次模型呼叫中 24 次錯誤）。首輪仍保存在 `live_runs/run1/`。第二輪（上表）以 repo 外的 `--require` 前置腳本把每個 Gemini 請求間隔拉到 ≥4.5 秒，**只控制送出節奏，不重試、不改回應**；程式與題集未改動。首輪的純 LLM 錯誤入帳：holdout2 4（3 情境），其餘題集因幾乎沒有有效回答而為 0。
+- 原始回傳只存在 `live_runs/`（已 gitignore，未提交）。replay 檔與輸出檔 SHA-256：
+
+| 檔案 | SHA-256 |
+|---|---|
+| holdout2_hybrid_replay.json | 7daf07d23b584df22829a1842875135b08ff1652de47e76808e39d11afdfa1c4 |
+| holdout2_llm_replay.json | eaa59d40d462fb880dea4790b5cf5f957e53a650306710967a0c58739ee772fc |
+| holdout_paraphrase_hybrid_replay.json | 9b042dcb949e3689779fa83632bfdc30459bdc97345a912d122bae3dcd2c67c7 |
+| holdout_paraphrase_llm_replay.json | b9699af92e53fd111281c8f4416c542934f6bb722eb97dd9b3a9583b6e3372f6 |
+| dev_scenarios_hybrid_replay.json | 1865bac8a6d5fb8d5dda576bc8893f4787d33707780d39fa181fb013cfcd9c9e |
+| dev_scenarios_llm_replay.json | 35cc7050672840a3a54a5cff6b46d0a326c2686ad852e4c7939a5abda3cdcd70 |
+| p0_safety_hybrid_replay.json | 8f942eb19d8c6d25ed96bde5572e28d71d841be0db2364f89b4a22a1a6f6d897 |
+| p0_safety_llm_replay.json | 5361dfcc86032241d1db865b5a9e7ea41f051fe545aeb6bb3a264a5b736e6384 |
+| holdout2_hybrid.json／_llm.json | cd5e694da9b51ad5b071c036f1759695cc3e87792fda26e41fa92f7748511afc／ad5b200ded497abd5842b305c7b7513ae63fe19514c18a58fc811d825673e8ef |
+| holdout_paraphrase_hybrid.json／_llm.json | 5b1166587bae3ab5337eb21c2921b5a18ab642640544ef0bc9b509fe39f2a5f4／02d48b33ae0ff86aa3da86d047a92dcf959f75f926c61dc731a42818535101aa |
+| dev_scenarios_hybrid.json／_llm.json | b9f1bbd4416371236a6b193468032b31c79260d6f5a0e0f35113d18a9004d288／28e010ed20d9b8298d9edd98f6f5c531b060701634d6bcc05301d1fa4ea50137 |
+| p0_safety_hybrid.json／_llm.json | f9a24b8ed12c70a416d967d6f784a740569a09b042d53e2304603a73ad850618／e02b06eba21537b8209864a787223161012a5244960fafcef665a2791c8499e8 |
+
+- 注意：重播（`--model replay`）只能重算取得有效回應的部分；當時是 HTTP 錯誤的請求在 replay 檔中沒有紀錄，重播時會變成 `replay_miss`。
+- 金鑰只以環境變數傳給程式，未寫入任何追蹤中的檔案。
+
 ## 6. 失敗紀錄
 | 日期 | 測試 | 失敗內容 | 處理 |
 |---|---|---|---|
@@ -113,3 +157,6 @@ npm run test:candidate   # 候選核心 17 套（L1 + L2）
 | 2026-12-21 | reconcile_v1 0.4.0 首跑 holdout2 | K10、K16 預期把「給…吃了」判為已確認吃下（遷移錯誤），程式判估計 | 更正預期（`migration_fix`），與 P08 一致 |
 | 2026-12-21 | reconcile_v1 0.4.0 單元測試首跑 | 6/23 失敗：5 項依舊語意（餵＝吃下、quantity_unknown 狀態），1 項詞典外食物的規則提及擋住模型候選 | 測試改為新語意；混合式允許合格候選取代詞典外提及 |
 | 2026-12-21 | 重整後首次跑 `signed20` | `Cannot find module '@vercel/blob'`：新目錄尚未 `npm ci --prefix app` | 安裝相依後通過；CI 已含此步驟 |
+| 2026-12-21 | reconcile_v1 L3 實測首輪（無節流） | 免費方案每分鐘 15 次上限造成大量 HTTP 429，純 LLM 有效回答 12/88 | 保留於 `live_runs/run1/`；第二輪加請求間隔 ≥4.5 秒（不重試）重跑 |
+| 2026-12-21 | reconcile_v1 L3 實測 p0_safety 混合式 | P15 模型候選合併後把估計攝取改成已確認，錯誤入帳 1（純規則 0） | 記為 K-024，未修改程式 |
+| 2026-12-21 | reconcile_v1 L3 實測純 LLM | 四份題集通過 27/88，錯誤入帳 17（14 情境），無效回答 36（多為 HTTP 503） | 照實記錄；依 EXPERIMENT §1 不採用 |
