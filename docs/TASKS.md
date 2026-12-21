@@ -29,8 +29,8 @@
 ## 待驗收
 | ID | 任務 | 分支 | 負責 | 狀態 | 備註 |
 |---|---|---|---|---|---|
-| T-011 | 家庭營養對帳候選核心 reconcile_v1 0.3.0（離線） | feature/ai-core | Claude | 待驗收 | 分支已推送，尚未開 PR；見 `candidate/reconcile_v1/README.md` |
-| T-012 | 三臂對照實驗工具與離線結果（純規則已跑；純 LLM、混合式真實模型未執行） | feature/ai-core | Claude | 待驗收 | 同上 |
+| T-011 | 家庭營養對帳候選核心 reconcile_v1 0.3.0（離線） | feature/ai-core | Claude | 待驗收 | PR https://github.com/tf23720031/AIforPet/pull/1 ；見 `candidate/reconcile_v1/README.md` |
+| T-012 | 三臂對照實驗工具與離線結果（純規則已跑；純 LLM、混合式真實模型未執行） | feature/ai-core | Claude | 待驗收 | PR https://github.com/tf23720031/AIforPet/pull/1 |
 
 ## 已完成
 | ID | 任務 | 分支 | 負責 | 完成日 | 備註 |
