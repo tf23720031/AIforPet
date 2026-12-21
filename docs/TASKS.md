@@ -6,7 +6,7 @@
 ## 進行中
 | ID | 任務 | 分支 | 負責 | 狀態 | 備註 |
 |---|---|---|---|---|---|
-| T-013 | reconcile_v1 L3 真實 Gemini 實測（混合式、純 LLM，四份已開卷題集），結果寫 TEST_REPORT | feature/ai-core | Claude | 進行中 | 持有人 2026-12-21 授權；`candidate/reconcile_v1/EXPERIMENT.md` §2；模型 gemini-3.5-flash-lite。2026-12-21 預檢：Google 回 400 `API_KEY_INVALID`（金鑰經代理注入、主機與標頭設定正確），依指示停止，四份題集**未執行**；2026-12-21 持有人已更新金鑰，重新開始 |
+| T-013 | reconcile_v1 L3 真實 Gemini 實測（混合式、純 LLM，四份已開卷題集），結果寫 TEST_REPORT | feature/ai-core | Claude | 進行中（受阻） | 持有人 2026-12-21 授權；`candidate/reconcile_v1/EXPERIMENT.md` §2；模型 gemini-3.5-flash-lite。2026-12-21 預檢：Google 回 400 `API_KEY_INVALID`（金鑰經代理注入、主機與標頭設定正確），依指示停止，四份題集**未執行**；持有人更新金鑰後第二次預檢（同日，新 session）：`generateContent` 與 `models` 列表皆回 HTTP 400 `INVALID_ARGUMENT`／`API_KEY_INVALID`（代理有注入金鑰：不帶標頭也回 INVALID 而非缺金鑰；環境設定主機 generativelanguage.googleapis.com、標頭 x-goog-api-key 正確），依指示停止，四份題集仍**未執行**。可能原因：新金鑰值本身無效／限制，或代理尚未套用更新值；待持有人確認 |
 
 ## 待辦
 | ID | 任務 | 分支 | 負責 | 狀態 | 備註 |
