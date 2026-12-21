@@ -3,6 +3,9 @@
 格式參考 Keep a Changelog。正式版本號以 LINE 介面版本（`X-Pet-UI`）＋交接 commit 標示。
 
 ## [Unreleased]
+### Fixed（feature/ai-core，未合併、未上線）
+- `candidate/reconcile_v1` 0.4.1：混合式模型候選的 `eaten` 角色改與規則同一判斷（子句有「吃」且無「餵／給」），「給小橘吃了」不再被模型提高為已確認吃下（K-024，L3 實測 p0_safety P15）。
+
 ### Added（feature/ai-core，未合併、未上線）
 - `candidate/reconcile_v1` 0.4.0（P0）：狀態分軸（紀錄×攝取×熱量）、投放只算估計、數值合理性、照片標示核對、同人重送只列可能重複、共食分配與總量守恆、詞典外食物、模型候選五項驗證、Asia/Taipei 補登與分日；P0 安全題集 `p0_safety.json`。
 - `candidate/reconcile_v1` 0.4.0（P1）：依歧義觸發的跨訊息關係候選，只附在問題上當 AI 建議（ADR-013、ADR-014）。

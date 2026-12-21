@@ -16,7 +16,7 @@
 'use strict'
 const { extractMessage } = require('./extract.js')
 
-const VERSION = 'reconcile_v1 0.4.0'
+const VERSION = 'reconcile_v1 0.4.1'
 const CFG = {
   dupWindowMin: 90, // 兩則回報相隔多久內視為可能同一次（分鐘）
   alertWindowMin: 60, // 同寵物同類食物在此時間內被餵兩次 → 重複餵食提醒（正式版為 30 分鐘相似提醒，此處對帳用 60）

@@ -3,7 +3,7 @@
  * 限制：每則訊息最多 1 次模型呼叫；上下文只含本則訊息、寵物清單、最多 5 筆近期事件摘要，總長上限 1500 字元。
  * 模型只回「抽取候選」（誰、吃什麼、多少、原文引句）；關係判斷、狀態與熱量仍由 reconcile.js 決定。
  * 候選逐欄驗證：引句必須真的出現在訊息裡、數字與單位必須出現在引句裡、寵物須在清單內、品項類別須在列舉內、
- * 角色須與引句動詞相符、餵食者須出現在訊息或為傳訊者、否定與「打算」須與引句一致；不合格整筆拒絕並記錄原因。
+ * 角色須與引句動詞相符（「給／餵…吃」不算吃下，模型不得提高攝取確定度）、餵食者須出現在訊息或為傳訊者、否定與「打算」須與引句一致；不合格整筆拒絕並記錄原因。
  * 詞典外品項一律記為 other（模型給的類別只存為 aiKey 建議），熱量不由模型提供。
  */
 'use strict'
@@ -58,7 +58,9 @@ function validateCandidate (c, msg, state) {
   return { ok: !why.length, why }
 }
 
-const ROLE_VERB = { eaten: /吃/, given: /餵|給/, served: /放|倒|裝|添|開/ }
+// eaten 與 extract.js 同一判斷：某個子句有「吃」且沒有「餵／給」才算吃下（「給小橘吃了」是給了，攝取仍是估計；K-024）
+const eatenClause = q => q.split(/[，,。；;！!？?]/).some(c => RE.eatenVerb.test(c) && !RE.given.test(c))
+const ROLE_VERB = { eaten: { test: eatenClause }, given: /餵|給/, served: /放|倒|裝|添|開/ }
 function unitInQuote (quote, unit) {
   const n = normalize(quote).text
   return unit === 'g' ? /克|g|G/.test(n) : n.includes(unit)

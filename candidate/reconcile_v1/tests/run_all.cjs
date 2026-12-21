@@ -200,6 +200,19 @@ const ansCode = (st, code, value) => { const q = R.openQuestions(st).find(x => x
     assert.ok(why({ quote: '等一下要給牠吃雞蛋', item_noun: '雞蛋', role: 'given', planned: true, feeder: '爸爸' }).includes('feeder_not_in_message'))
     assert.deepEqual(why({ quote: '等一下要給牠吃雞蛋', item_noun: '雞蛋', role: 'given', planned: true, feeder: '媽媽' }), [])
   })
+  await t('K-024 模型候選不得提高攝取確定度：「給／餵…吃」不可標成 eaten', async () => {
+    // L3 實測 p0_safety P15：模型把「我給小橘吃了20克地瓜」標成 eaten，合併後估計攝取變成已確認
+    const m = msg('m1', '媽媽', '15:00', '我給小橘吃了20克地瓜')
+    const cand = { quote: '我給小橘吃了20克地瓜', pet: '小橘', item_key: 'other', item_noun: '地瓜', qty_value: 20, qty_unit: 'g', role: 'eaten', feeder: '媽媽', planned: false }
+    assert.ok(H.validateCandidate(cand, m, { pets: ['小橘'] }).why.includes('role_not_in_quote'))
+    assert.deepEqual(H.validateCandidate({ ...cand, role: 'given' }, m, { pets: ['小橘'] }).why, [])
+    const m2 = msg('m2', '媽媽', '15:00', '給小橘20克地瓜，牠吃了一半')
+    assert.ok(!H.validateCandidate({ ...cand, quote: '給小橘20克地瓜，牠吃了一半', qty_value: null, qty_unit: null }, m2, { pets: ['小橘'] }).why.includes('role_not_in_quote'), '另一子句真的說吃了才算 eaten')
+    const st = R.newState({ pets: ['小橘'] })
+    await H.applyMessageHybrid(st, m, { modelCall: async () => JSON.stringify({ mentions: [cand] }) })
+    assert.ok(ansCode(st, 'unknown_food', 'confirm'))
+    const e = st.events.find(R.visible); assert.equal(e.intake, 'estimated', '與純規則、P08 一致'); assert.equal(e.status, 'confirmed')
+  })
   await t('模型錯誤／格式錯誤 → 降級為規則結果並記錄，不重試', async () => {
     const st = R.newState({ pets: ['小橘'] }); let calls = 0
     const r1 = await H.applyMessageHybrid(st, residualMsg, { modelCall: async () => { calls++; throw Error('gemini_http_503') } })
