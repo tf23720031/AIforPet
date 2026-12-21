@@ -1,5 +1,7 @@
 # ROADMAP｜開發路線與優先順序
 
+產品定位（2026-12-21）：**AI 家庭營養對帳系統**——跨家人、跨訊息把餵食紀錄對成一本可信的帳，而不是增加一般寵物管理功能。
+
 優先順序原則：**正式服務穩定 > 資料正確（不錯誤入帳）> 可驗證的準確度 > 新功能**。
 
 ## P0｜基礎（本次建立）
@@ -11,6 +13,13 @@
 - 手機錄音與包裝照片完整實測（`feature/ai-core`）。
 - 戶外 GPS 運動實測（`feature/line-ui`）。
 - 取得或重跑 v3 16 題的逐題 JSON（目前只有摘要 8/16）。
+
+## P2a｜家庭營養對帳（reconcile_v1，`feature/ai-core`）
+- [x] 階段 1：離線最小可行候選 0.3.0（事件比對、五類關係、證據與投放／實吃、最少追問、四狀態手帳、規則優先＋受限 Gemini、三臂實驗工具）。
+- [x] 階段 1b：0.4.0 P0 安全修正與 P1 關係候選（ADR-013、ADR-014），P0 安全題集凍結後首跑 20/20。
+- [ ] 階段 2：持有人授權的 L3 真實 Gemini 實測（混合式、純 LLM），依 `candidate/reconcile_v1/EXPERIMENT.md`。
+- [ ] 階段 3：多訊息獨立盲測（`candidate/reconcile_v1/BLIND_SPEC.md`），三臂預測先凍結雜湊。
+- [ ] 階段 4：盲測達標＋持有人核可後，另案設計與正式版整合（`feature/line-ui` 呈現、`feature/database` 儲存），單獨 PR。
 
 ## P2｜候選核心 v4 與獨立盲測
 - 依 `research/proposals/01_Core_v4.md` 開發 `candidate/core_v4`（`feature/ai-core`）。

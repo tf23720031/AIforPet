@@ -10,6 +10,7 @@
     "check:secrets:history": "node scripts/check-secrets.cjs --history",
     "test": "node tests/run_production.cjs",
     "test:candidate": "node candidate/core_patch_v3/tests/run_all_patch.cjs",
-    "test:all": "node scripts/check-syntax.cjs && node scripts/check-secrets.cjs && node tests/run_production.cjs && node candidate/core_patch_v3/tests/run_all_patch.cjs"
+    "test:reconcile": "node candidate/reconcile_v1/tests/run_all.cjs",
+    "test:all": "node scripts/check-syntax.cjs && node scripts/check-secrets.cjs && node tests/run_production.cjs && node candidate/core_patch_v3/tests/run_all_patch.cjs && node candidate/reconcile_v1/tests/run_all.cjs"
   }
 }
