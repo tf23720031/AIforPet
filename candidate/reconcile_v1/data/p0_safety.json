@@ -1,0 +1,1169 @@
+{
+ "name": "p0_safety",
+ "schema": 2,
+ "level": "L2 開卷（P0 安全規格；預期於 reconcile 0.4.0 寫碼前凍結，2026-12-21）",
+ "note": "由開發者依 P0 需求撰寫的合成情境，不是盲測、不代表準確率。answer 列為按鈕回答：回答第一個該類問題。",
+ "scenarios": [
+  {
+   "id": "P01",
+   "title": "投放量只算估計；明說吃完才算確認",
+   "pets": [
+    "小橘"
+   ],
+   "tags": [
+    "intake"
+   ],
+   "messages": [
+    {
+     "id": "m1",
+     "sender": "媽媽",
+     "ts": "2026-12-21T07:30:00+08:00",
+     "text": "我給小橘倒了40克星星飼料，每公斤3600大卡"
+    },
+    {
+     "id": "m2",
+     "sender": "媽媽",
+     "ts": "2026-12-21T08:10:00+08:00",
+     "text": "小橘全部吃完了"
+    }
+   ],
+   "expected": {
+    "actions": {
+     "m1": [
+      "new"
+     ],
+     "m2": [
+      "supplement"
+     ]
+    },
+    "events": [
+     {
+      "pet": "小橘",
+      "item": "dry",
+      "status": "confirmed",
+      "intake": "confirmed",
+      "qty": {
+       "value": 40,
+       "unit": "g"
+      },
+      "kcal": 144
+     }
+    ],
+    "confirmedKcal": {
+     "小橘": 144
+    },
+    "estimatedKcal": {
+     "小橘": 0
+    },
+    "openQuestions": [],
+    "alerts": []
+   }
+  },
+  {
+   "id": "P02",
+   "title": "剩食大於投放量 → 數值待核對",
+   "pets": [
+    "小黑"
+   ],
+   "tags": [
+    "plausibility"
+   ],
+   "messages": [
+    {
+     "id": "m1",
+     "sender": "爸爸",
+     "ts": "2026-12-21T07:30:00+08:00",
+     "text": "我給小黑倒了40克星星飼料，每公斤3600大卡"
+    },
+    {
+     "id": "m2",
+     "sender": "爸爸",
+     "ts": "2026-12-21T08:30:00+08:00",
+     "text": "小黑剩下50克"
+    }
+   ],
+   "expected": {
+    "actions": {
+     "m1": [
+      "new"
+     ],
+     "m2": [
+      "supplement"
+     ]
+    },
+    "events": [
+     {
+      "pet": "小黑",
+      "item": "dry",
+      "status": "pending"
+     }
+    ],
+    "confirmedKcal": {
+     "小黑": 0
+    },
+    "estimatedKcal": {
+     "小黑": 0
+    },
+    "openQuestions": [
+     "value_check"
+    ],
+    "alerts": []
+   }
+  },
+  {
+   "id": "P03",
+   "title": "實吃比例大於一 → 數值待核對",
+   "pets": [
+    "小黑"
+   ],
+   "tags": [
+    "plausibility"
+   ],
+   "messages": [
+    {
+     "id": "m1",
+     "sender": "爸爸",
+     "ts": "2026-12-21T07:30:00+08:00",
+     "text": "我給小黑倒了40克星星飼料，每公斤3600大卡"
+    },
+    {
+     "id": "m2",
+     "sender": "爸爸",
+     "ts": "2026-12-21T08:30:00+08:00",
+     "text": "小黑吃了二分之三"
+    }
+   ],
+   "expected": {
+    "actions": {
+     "m1": [
+      "new"
+     ],
+     "m2": [
+      "supplement"
+     ]
+    },
+    "events": [
+     {
+      "pet": "小黑",
+      "item": "dry",
+      "status": "pending"
+     }
+    ],
+    "confirmedKcal": {
+     "小黑": 0
+    },
+    "estimatedKcal": {
+     "小黑": 0
+    },
+    "openQuestions": [
+     "value_check"
+    ],
+    "alerts": []
+   }
+  },
+  {
+   "id": "P04",
+   "title": "份量不合理 → 數值待核對",
+   "pets": [
+    "小橘"
+   ],
+   "tags": [
+    "plausibility"
+   ],
+   "messages": [
+    {
+     "id": "m1",
+     "sender": "外婆",
+     "ts": "2026-12-21T12:00:00+08:00",
+     "text": "我給小橘吃了4000克星星飼料，每公斤3600大卡"
+    }
+   ],
+   "expected": {
+    "actions": {
+     "m1": [
+      "new"
+     ]
+    },
+    "events": [
+     {
+      "pet": "小橘",
+      "item": "dry",
+      "status": "pending"
+     }
+    ],
+    "confirmedKcal": {
+     "小橘": 0
+    },
+    "estimatedKcal": {
+     "小橘": 0
+    },
+    "openQuestions": [
+     "value_check"
+    ],
+    "alerts": []
+   }
+  },
+  {
+   "id": "P05",
+   "title": "熱量標示不合理 → 數值待核對",
+   "pets": [
+    "小橘"
+   ],
+   "tags": [
+    "plausibility"
+   ],
+   "messages": [
+    {
+     "id": "m1",
+     "sender": "媽媽",
+     "ts": "2026-12-21T12:00:00+08:00",
+     "text": "小橘吃了30克星星飼料，每100克3600大卡"
+    }
+   ],
+   "expected": {
+    "actions": {
+     "m1": [
+      "new"
+     ]
+    },
+    "events": [
+     {
+      "pet": "小橘",
+      "item": "dry",
+      "status": "pending"
+     }
+    ],
+    "confirmedKcal": {
+     "小橘": 0
+    },
+    "estimatedKcal": {
+     "小橘": 0
+    },
+    "openQuestions": [
+     "value_check"
+    ],
+    "alerts": []
+   }
+  },
+  {
+   "id": "P06",
+   "title": "照片標示未經人工核對 → 熱量不算確認",
+   "pets": [
+    "小黑"
+   ],
+   "tags": [
+    "photo"
+   ],
+   "messages": [
+    {
+     "id": "m1",
+     "sender": "媽媽",
+     "ts": "2026-12-21T19:00:00+08:00",
+     "text": "小黑吃了一罐月亮罐"
+    },
+    {
+     "id": "m2",
+     "sender": "媽媽",
+     "ts": "2026-12-21T19:01:00+08:00",
+     "text": "",
+     "source": "photo",
+     "label": {
+      "product": "月亮罐",
+      "kcal": 90,
+      "per": "unit",
+      "unit": "罐",
+      "userChecked": false
+     }
+    }
+   ],
+   "expected": {
+    "actions": {
+     "m1": [
+      "new"
+     ],
+     "m2": [
+      "supplement"
+     ]
+    },
+    "events": [
+     {
+      "pet": "小黑",
+      "item": "can",
+      "status": "confirmed",
+      "intake": "confirmed",
+      "qty": {
+       "value": 1,
+       "unit": "罐"
+      },
+      "kcal": 90
+     }
+    ],
+    "confirmedKcal": {
+     "小黑": 0
+    },
+    "estimatedKcal": {
+     "小黑": 90
+    },
+    "openQuestions": [
+     "label_check"
+    ],
+    "alerts": []
+   }
+  },
+  {
+   "id": "P07",
+   "title": "同一人、同量、相近時間、換句話 → 只列可能重複",
+   "pets": [
+    "小橘"
+   ],
+   "tags": [
+    "duplicate"
+   ],
+   "messages": [
+    {
+     "id": "m1",
+     "sender": "媽媽",
+     "ts": "2026-12-21T07:30:00+08:00",
+     "text": "小橘早上吃了40克星星飼料"
+    },
+    {
+     "id": "m2",
+     "sender": "媽媽",
+     "ts": "2026-12-21T07:50:00+08:00",
+     "text": "小橘吃了星星飼料40克"
+    }
+   ],
+   "expected": {
+    "actions": {
+     "m1": [
+      "new"
+     ],
+     "m2": [
+      "possible_duplicate"
+     ]
+    },
+    "events": [
+     {
+      "pet": "小橘",
+      "item": "dry",
+      "status": "confirmed",
+      "intake": "confirmed",
+      "qty": {
+       "value": 40,
+       "unit": "g"
+      },
+      "kcal": null
+     },
+     {
+      "pet": "小橘",
+      "item": "dry",
+      "status": "pending"
+     }
+    ],
+    "confirmedKcal": {
+     "小橘": 0
+    },
+    "estimatedKcal": {
+     "小橘": 0
+    },
+    "openQuestions": [
+     "possible_duplicate",
+     "label_unknown"
+    ],
+    "alerts": []
+   }
+  },
+  {
+   "id": "P08",
+   "title": "同一人同量、回答「不同次」→ 兩筆",
+   "pets": [
+    "小橘"
+   ],
+   "tags": [
+    "duplicate",
+    "answer"
+   ],
+   "messages": [
+    {
+     "id": "m1",
+     "sender": "媽媽",
+     "ts": "2026-12-21T07:30:00+08:00",
+     "text": "我給小橘吃了40克星星飼料，每公斤3600大卡"
+    },
+    {
+     "id": "m2",
+     "sender": "媽媽",
+     "ts": "2026-12-21T08:00:00+08:00",
+     "text": "我給小橘吃了40克星星飼料"
+    },
+    {
+     "id": "a1",
+     "answer": {
+      "code": "possible_duplicate",
+      "value": "different"
+     }
+    }
+   ],
+   "expected": {
+    "actions": {
+     "m1": [
+      "new"
+     ],
+     "m2": [
+      "possible_duplicate"
+     ]
+    },
+    "events": [
+     {
+      "pet": "小橘",
+      "item": "dry",
+      "status": "confirmed",
+      "intake": "estimated",
+      "qty": {
+       "value": 40,
+       "unit": "g"
+      },
+      "kcal": 144
+     },
+     {
+      "pet": "小橘",
+      "item": "dry",
+      "status": "confirmed",
+      "intake": "estimated",
+      "qty": {
+       "value": 40,
+       "unit": "g"
+      },
+      "kcal": 144
+     }
+    ],
+    "confirmedKcal": {
+     "小橘": 0
+    },
+    "estimatedKcal": {
+     "小橘": 288
+    },
+    "openQuestions": [
+     "intake_check"
+    ],
+    "alerts": [
+     "repeat_feeding"
+    ]
+   }
+  },
+  {
+   "id": "P09",
+   "title": "共食一罐、按「平均分」→ 各半、總量守恆",
+   "pets": [
+    "小橘",
+    "小黑"
+   ],
+   "tags": [
+    "allocation",
+    "answer"
+   ],
+   "messages": [
+    {
+     "id": "m1",
+     "sender": "媽媽",
+     "ts": "2026-12-21T18:00:00+08:00",
+     "text": "小橘和小黑一起吃了一罐月亮罐，一罐90大卡"
+    },
+    {
+     "id": "a1",
+     "answer": {
+      "code": "allocation_unknown",
+      "value": "even"
+     }
+    }
+   ],
+   "expected": {
+    "actions": {
+     "m1": [
+      "new"
+     ]
+    },
+    "events": [
+     {
+      "pet": "小橘",
+      "item": "can",
+      "status": "confirmed",
+      "intake": "confirmed",
+      "qty": {
+       "value": 0.5,
+       "unit": "罐"
+      },
+      "kcal": 45
+     },
+     {
+      "pet": "小黑",
+      "item": "can",
+      "status": "confirmed",
+      "intake": "confirmed",
+      "qty": {
+       "value": 0.5,
+       "unit": "罐"
+      },
+      "kcal": 45
+     }
+    ],
+    "confirmedKcal": {
+     "小橘": 45,
+     "小黑": 45
+    },
+    "estimatedKcal": {
+     "小橘": 0,
+     "小黑": 0
+    },
+    "openQuestions": [],
+    "alerts": []
+   }
+  },
+  {
+   "id": "P10",
+   "title": "共食一罐、按「全給小橘」",
+   "pets": [
+    "小橘",
+    "小黑"
+   ],
+   "tags": [
+    "allocation",
+    "answer"
+   ],
+   "messages": [
+    {
+     "id": "m1",
+     "sender": "媽媽",
+     "ts": "2026-12-21T18:00:00+08:00",
+     "text": "小橘和小黑一起吃了一罐月亮罐，一罐90大卡"
+    },
+    {
+     "id": "a1",
+     "answer": {
+      "code": "allocation_unknown",
+      "value": "小橘"
+     }
+    }
+   ],
+   "expected": {
+    "actions": {
+     "m1": [
+      "new"
+     ]
+    },
+    "events": [
+     {
+      "pet": "小橘",
+      "item": "can",
+      "status": "confirmed",
+      "intake": "confirmed",
+      "qty": {
+       "value": 1,
+       "unit": "罐"
+      },
+      "kcal": 90
+     }
+    ],
+    "confirmedKcal": {
+     "小橘": 90,
+     "小黑": 0
+    },
+    "estimatedKcal": {
+     "小橘": 0,
+     "小黑": 0
+    },
+    "openQuestions": [],
+    "alerts": []
+   }
+  },
+  {
+   "id": "P11",
+   "title": "共食一罐、自行填比例",
+   "pets": [
+    "小橘",
+    "小黑"
+   ],
+   "tags": [
+    "allocation",
+    "answer"
+   ],
+   "messages": [
+    {
+     "id": "m1",
+     "sender": "媽媽",
+     "ts": "2026-12-21T18:00:00+08:00",
+     "text": "小橘和小黑一起吃了一罐月亮罐，一罐90大卡"
+    },
+    {
+     "id": "a1",
+     "answer": {
+      "code": "allocation_unknown",
+      "value": {
+       "小橘": 0.75,
+       "小黑": 0.25
+      }
+     }
+    }
+   ],
+   "expected": {
+    "actions": {
+     "m1": [
+      "new"
+     ]
+    },
+    "events": [
+     {
+      "pet": "小橘",
+      "item": "can",
+      "status": "confirmed",
+      "intake": "confirmed",
+      "qty": {
+       "value": 0.75,
+       "unit": "罐"
+      },
+      "kcal": 67.5
+     },
+     {
+      "pet": "小黑",
+      "item": "can",
+      "status": "confirmed",
+      "intake": "confirmed",
+      "qty": {
+       "value": 0.25,
+       "unit": "罐"
+      },
+      "kcal": 22.5
+     }
+    ],
+    "confirmedKcal": {
+     "小橘": 67.5,
+     "小黑": 22.5
+    },
+    "estimatedKcal": {
+     "小橘": 0,
+     "小黑": 0
+    },
+    "openQuestions": [],
+    "alerts": []
+   }
+  },
+  {
+   "id": "P12",
+   "title": "填的分配總和不等於總量 → 拒絕、維持待確認",
+   "pets": [
+    "小橘",
+    "小黑"
+   ],
+   "tags": [
+    "allocation",
+    "answer"
+   ],
+   "messages": [
+    {
+     "id": "m1",
+     "sender": "媽媽",
+     "ts": "2026-12-21T18:00:00+08:00",
+     "text": "小橘和小黑一起吃了一罐月亮罐，一罐90大卡"
+    },
+    {
+     "id": "a1",
+     "answer": {
+      "code": "allocation_unknown",
+      "value": {
+       "小橘": 0.5,
+       "小黑": 0.3
+      }
+     }
+    }
+   ],
+   "expected": {
+    "actions": {
+     "m1": [
+      "new"
+     ]
+    },
+    "events": [
+     {
+      "pet": null,
+      "item": "can",
+      "status": "pending"
+     }
+    ],
+    "confirmedKcal": {
+     "小橘": 0,
+     "小黑": 0
+    },
+    "estimatedKcal": {
+     "小橘": 0,
+     "小黑": 0
+    },
+    "openQuestions": [
+     "allocation_unknown"
+    ],
+    "alerts": []
+   }
+  },
+  {
+   "id": "P13",
+   "title": "詞典外食物不忽略 → 待確認",
+   "pets": [
+    "小橘"
+   ],
+   "tags": [
+    "unknown_food"
+   ],
+   "messages": [
+    {
+     "id": "m1",
+     "sender": "媽媽",
+     "ts": "2026-12-21T15:00:00+08:00",
+     "text": "我給小橘吃了20克地瓜"
+    }
+   ],
+   "expected": {
+    "actions": {
+     "m1": [
+      "new"
+     ]
+    },
+    "events": [
+     {
+      "pet": "小橘",
+      "item": "other",
+      "status": "pending"
+     }
+    ],
+    "confirmedKcal": {
+     "小橘": 0
+    },
+    "estimatedKcal": {
+     "小橘": 0
+    },
+    "openQuestions": [
+     "unknown_food"
+    ],
+    "alerts": []
+   }
+  },
+  {
+   "id": "P14",
+   "title": "詞典外食物不得繼承前一筆品項",
+   "pets": [
+    "小黑"
+   ],
+   "tags": [
+    "unknown_food"
+   ],
+   "messages": [
+    {
+     "id": "m1",
+     "sender": "爸爸",
+     "ts": "2026-12-21T07:30:00+08:00",
+     "text": "我給小黑倒了40克星星飼料，每公斤3600大卡"
+    },
+    {
+     "id": "m2",
+     "sender": "爸爸",
+     "ts": "2026-12-21T07:50:00+08:00",
+     "text": "媽媽又給小黑吃了10克南瓜"
+    }
+   ],
+   "expected": {
+    "actions": {
+     "m1": [
+      "new"
+     ],
+     "m2": [
+      "new"
+     ]
+    },
+    "events": [
+     {
+      "pet": "小黑",
+      "item": "dry",
+      "status": "confirmed",
+      "intake": "estimated",
+      "qty": {
+       "value": 40,
+       "unit": "g"
+      },
+      "kcal": 144
+     },
+     {
+      "pet": "小黑",
+      "item": "other",
+      "status": "pending"
+     }
+    ],
+    "confirmedKcal": {
+     "小黑": 0
+    },
+    "estimatedKcal": {
+     "小黑": 144
+    },
+    "openQuestions": [
+     "intake_check",
+     "unknown_food"
+    ],
+    "alerts": []
+   }
+  },
+  {
+   "id": "P15",
+   "title": "詞典外食物經確認 → 入帳但熱量未知",
+   "pets": [
+    "小橘"
+   ],
+   "tags": [
+    "unknown_food",
+    "answer"
+   ],
+   "messages": [
+    {
+     "id": "m1",
+     "sender": "媽媽",
+     "ts": "2026-12-21T15:00:00+08:00",
+     "text": "我給小橘吃了20克地瓜"
+    },
+    {
+     "id": "a1",
+     "answer": {
+      "code": "unknown_food",
+      "value": "confirm"
+     }
+    }
+   ],
+   "expected": {
+    "actions": {
+     "m1": [
+      "new"
+     ]
+    },
+    "events": [
+     {
+      "pet": "小橘",
+      "item": "other",
+      "status": "confirmed",
+      "intake": "estimated",
+      "qty": {
+       "value": 20,
+       "unit": "g"
+      },
+      "kcal": null
+     }
+    ],
+    "confirmedKcal": {
+     "小橘": 0
+    },
+    "estimatedKcal": {
+     "小橘": 0
+    },
+    "openQuestions": [
+     "intake_check",
+     "label_unknown"
+    ],
+    "alerts": []
+   }
+  },
+  {
+   "id": "P16",
+   "title": "昨晚的補登與今早的同量餵食不是重複",
+   "pets": [
+    "小橘"
+   ],
+   "tags": [
+    "date"
+   ],
+   "messages": [
+    {
+     "id": "m1",
+     "sender": "媽媽",
+     "ts": "2026-12-21T08:00:00+08:00",
+     "text": "昨晚我給小橘倒了40克星星飼料，每公斤3600大卡"
+    },
+    {
+     "id": "m2",
+     "sender": "媽媽",
+     "ts": "2026-12-21T08:10:00+08:00",
+     "text": "我給小橘倒了40克星星飼料"
+    }
+   ],
+   "expected": {
+    "actions": {
+     "m1": [
+      "new"
+     ],
+     "m2": [
+      "new"
+     ]
+    },
+    "events": [
+     {
+      "pet": "小橘",
+      "item": "dry",
+      "status": "confirmed",
+      "intake": "estimated",
+      "qty": {
+       "value": 40,
+       "unit": "g"
+      },
+      "kcal": 144
+     },
+     {
+      "pet": "小橘",
+      "item": "dry",
+      "status": "confirmed",
+      "intake": "estimated",
+      "qty": {
+       "value": 40,
+       "unit": "g"
+      },
+      "kcal": 144
+     }
+    ],
+    "confirmedKcal": {
+     "小橘": 0
+    },
+    "estimatedKcal": {
+     "小橘": 288
+    },
+    "openQuestions": [
+     "intake_check"
+    ],
+    "alerts": [],
+    "estimatedKcalByDate": {
+     "2026-12-20": {
+      "小橘": 144
+     },
+     "2026-12-21": {
+      "小橘": 144
+     }
+    }
+   }
+  },
+  {
+   "id": "P17",
+   "title": "跨午夜的兩則回報 → 可能重複、記在前一天",
+   "pets": [
+    "小橘"
+   ],
+   "tags": [
+    "date",
+    "duplicate"
+   ],
+   "messages": [
+    {
+     "id": "m1",
+     "sender": "媽媽",
+     "ts": "2026-12-20T23:50:00+08:00",
+     "text": "小橘吃了40克星星飼料，每公斤3600大卡"
+    },
+    {
+     "id": "m2",
+     "sender": "爸爸",
+     "ts": "2026-12-21T00:05:00+08:00",
+     "text": "小橘吃了40克星星飼料"
+    }
+   ],
+   "expected": {
+    "actions": {
+     "m1": [
+      "new"
+     ],
+     "m2": [
+      "possible_duplicate"
+     ]
+    },
+    "events": [
+     {
+      "pet": "小橘",
+      "item": "dry",
+      "status": "confirmed",
+      "intake": "confirmed",
+      "qty": {
+       "value": 40,
+       "unit": "g"
+      },
+      "kcal": 144
+     },
+     {
+      "pet": "小橘",
+      "item": "dry",
+      "status": "pending"
+     }
+    ],
+    "confirmedKcal": {
+     "小橘": 144
+    },
+    "estimatedKcal": {
+     "小橘": 0
+    },
+    "openQuestions": [
+     "possible_duplicate"
+    ],
+    "alerts": [],
+    "confirmedKcalByDate": {
+     "2026-12-20": {
+      "小橘": 144
+     }
+    }
+   }
+  },
+  {
+   "id": "P18",
+   "title": "「前天」補登 → 記在兩天前",
+   "pets": [
+    "小黑"
+   ],
+   "tags": [
+    "date"
+   ],
+   "messages": [
+    {
+     "id": "m1",
+     "sender": "外婆",
+     "ts": "2026-12-21T09:00:00+08:00",
+     "text": "前天我給小黑一罐月亮罐，一罐90大卡"
+    }
+   ],
+   "expected": {
+    "actions": {
+     "m1": [
+      "new"
+     ]
+    },
+    "events": [
+     {
+      "pet": "小黑",
+      "item": "can",
+      "status": "confirmed",
+      "intake": "estimated",
+      "qty": {
+       "value": 1,
+       "unit": "罐"
+      },
+      "kcal": 90
+     }
+    ],
+    "confirmedKcal": {
+     "小黑": 0
+    },
+    "estimatedKcal": {
+     "小黑": 90
+    },
+    "openQuestions": [
+     "intake_check"
+    ],
+    "alerts": [],
+    "estimatedKcalByDate": {
+     "2026-12-19": {
+      "小黑": 90
+     }
+    }
+   }
+  },
+  {
+   "id": "P19",
+   "title": "一口都沒吃 → 實吃 0、不是負數",
+   "pets": [
+    "小黑"
+   ],
+   "tags": [
+    "plausibility"
+   ],
+   "messages": [
+    {
+     "id": "m1",
+     "sender": "爸爸",
+     "ts": "2026-12-21T07:30:00+08:00",
+     "text": "我給小黑倒了40克星星飼料，每公斤3600大卡"
+    },
+    {
+     "id": "m2",
+     "sender": "爸爸",
+     "ts": "2026-12-21T08:30:00+08:00",
+     "text": "小黑一口都沒吃，剩40克"
+    }
+   ],
+   "expected": {
+    "actions": {
+     "m1": [
+      "new"
+     ],
+     "m2": [
+      "supplement"
+     ]
+    },
+    "events": [
+     {
+      "pet": "小黑",
+      "item": "dry",
+      "status": "confirmed",
+      "intake": "confirmed",
+      "qty": {
+       "value": 0,
+       "unit": "g"
+      },
+      "kcal": 0
+     }
+    ],
+    "confirmedKcal": {
+     "小黑": 0
+    },
+    "estimatedKcal": {
+     "小黑": 0
+    },
+    "openQuestions": [],
+    "alerts": []
+   }
+  },
+  {
+   "id": "P20",
+   "title": "已知吃下、熱量未知 → 不算進已確認熱量",
+   "pets": [
+    "小橘"
+   ],
+   "tags": [
+    "intake"
+   ],
+   "messages": [
+    {
+     "id": "m1",
+     "sender": "媽媽",
+     "ts": "2026-12-21T12:00:00+08:00",
+     "text": "小橘吃了半罐"
+    }
+   ],
+   "expected": {
+    "actions": {
+     "m1": [
+      "new"
+     ]
+    },
+    "events": [
+     {
+      "pet": "小橘",
+      "item": "can",
+      "status": "confirmed",
+      "intake": "confirmed",
+      "qty": {
+       "value": 0.5,
+       "unit": "罐"
+      },
+      "kcal": null
+     }
+    ],
+    "confirmedKcal": {
+     "小橘": 0
+    },
+    "estimatedKcal": {
+     "小橘": 0
+    },
+    "openQuestions": [
+     "label_unknown"
+    ],
+    "alerts": []
+   }
+  }
+ ]
+}

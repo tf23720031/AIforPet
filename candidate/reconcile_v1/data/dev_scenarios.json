@@ -1,6 +1,6 @@
 {
  "name": "reconcile_dev_v1",
- "level": "L2 開發集（已開卷）",
+ "level": "L2 開發集（已開卷）；schema 2 遷移（0.4 狀態分軸，2026-12-21，已開卷）",
  "authored_by": "Claude（同時是 reconcile_v1 開發者）",
  "frozen": "2026-12-21，引擎程式撰寫前提交",
  "synthetic": true,
@@ -41,18 +41,24 @@
       "pet": "小橘",
       "item": "dry",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 144,
+      "intake": "estimated",
+      "qty": {
        "value": 40,
        "unit": "g"
-      },
-      "kcal": 144
+      }
      }
     ],
     "confirmedKcal": {
-     "小橘": 144
+     "小橘": 0
     },
-    "openQuestions": [],
-    "alerts": []
+    "openQuestions": [
+     "intake_check"
+    ],
+    "alerts": [],
+    "estimatedKcal": {
+     "小橘": 144
+    }
    }
   },
   {
@@ -84,7 +90,7 @@
       "new"
      ],
      "m2": [
-      "duplicate"
+      "possible_duplicate"
      ]
     },
     "events": [
@@ -92,18 +98,30 @@
       "pet": "小橘",
       "item": "dry",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 144,
+      "intake": "estimated",
+      "qty": {
        "value": 40,
        "unit": "g"
-      },
-      "kcal": 144
+      }
+     },
+     {
+      "pet": "小橘",
+      "item": "dry",
+      "status": "pending"
      }
     ],
     "confirmedKcal": {
-     "小橘": 144
+     "小橘": 0
     },
-    "openQuestions": [],
-    "alerts": []
+    "openQuestions": [
+     "possible_duplicate",
+     "intake_check"
+    ],
+    "alerts": [],
+    "estimatedKcal": {
+     "小橘": 144
+    }
    }
   },
   {
@@ -144,11 +162,12 @@
       "pet": "小橘",
       "item": "dry",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 144,
+      "intake": "estimated",
+      "qty": {
        "value": 40,
        "unit": "g"
-      },
-      "kcal": 144
+      }
      },
      {
       "pet": "小橘",
@@ -157,12 +176,16 @@
      }
     ],
     "confirmedKcal": {
-     "小橘": 144
+     "小橘": 0
     },
     "openQuestions": [
-     "possible_duplicate"
+     "possible_duplicate",
+     "intake_check"
     ],
-    "alerts": []
+    "alerts": [],
+    "estimatedKcal": {
+     "小橘": 144
+    }
    }
   },
   {
@@ -202,18 +225,24 @@
       "pet": "小橘",
       "item": "dry",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 144,
+      "intake": "estimated",
+      "qty": {
        "value": 40,
        "unit": "g"
-      },
-      "kcal": 144
+      }
      }
     ],
     "confirmedKcal": {
-     "小橘": 144
+     "小橘": 0
     },
-    "openQuestions": [],
-    "alerts": []
+    "openQuestions": [
+     "intake_check"
+    ],
+    "alerts": [],
+    "estimatedKcal": {
+     "小橘": 144
+    }
    }
   },
   {
@@ -254,30 +283,37 @@
       "pet": "小橘",
       "item": "dry",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 144,
+      "intake": "estimated",
+      "qty": {
        "value": 40,
        "unit": "g"
-      },
-      "kcal": 144
+      }
      },
      {
       "pet": "小橘",
       "item": "dry",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 144,
+      "intake": "estimated",
+      "qty": {
        "value": 40,
        "unit": "g"
-      },
-      "kcal": 144
+      }
      }
     ],
     "confirmedKcal": {
-     "小橘": 288
+     "小橘": 0
     },
-    "openQuestions": [],
+    "openQuestions": [
+     "intake_check"
+    ],
     "alerts": [
      "repeat_feeding"
-    ]
+    ],
+    "estimatedKcal": {
+     "小橘": 288
+    }
    }
   },
   {
@@ -317,18 +353,24 @@
       "pet": "小橘",
       "item": "dry",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 108,
+      "intake": "estimated",
+      "qty": {
        "value": 30,
        "unit": "g"
-      },
-      "kcal": 108
+      }
      }
     ],
     "confirmedKcal": {
-     "小橘": 108
+     "小橘": 0
     },
-    "openQuestions": [],
-    "alerts": []
+    "openQuestions": [
+     "intake_check"
+    ],
+    "alerts": [],
+    "estimatedKcal": {
+     "小橘": 108
+    }
    }
   },
   {
@@ -368,18 +410,24 @@
       "pet": "小黑",
       "item": "dry",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 108,
+      "intake": "estimated",
+      "qty": {
        "value": 30,
        "unit": "g"
-      },
-      "kcal": 108
+      }
      }
     ],
     "confirmedKcal": {
-     "小黑": 108
+     "小黑": 0
     },
-    "openQuestions": [],
-    "alerts": []
+    "openQuestions": [
+     "intake_check"
+    ],
+    "alerts": [],
+    "estimatedKcal": {
+     "小黑": 108
+    }
    }
   },
   {
@@ -419,18 +467,24 @@
       "pet": "小橘",
       "item": "dry",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 144,
+      "intake": "estimated",
+      "qty": {
        "value": 40,
        "unit": "g"
-      },
-      "kcal": 144
+      }
      }
     ],
     "confirmedKcal": {
-     "小橘": 144
+     "小橘": 0
     },
-    "openQuestions": [],
-    "alerts": []
+    "openQuestions": [
+     "intake_check"
+    ],
+    "alerts": [],
+    "estimatedKcal": {
+     "小橘": 144
+    }
    }
   },
   {
@@ -471,18 +525,22 @@
       "pet": "小橘",
       "item": "dry",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 108,
+      "intake": "confirmed",
+      "qty": {
        "value": 30,
        "unit": "g"
-      },
-      "kcal": 108
+      }
      }
     ],
     "confirmedKcal": {
      "小橘": 108
     },
     "openQuestions": [],
-    "alerts": []
+    "alerts": [],
+    "estimatedKcal": {
+     "小橘": 0
+    }
    }
   },
   {
@@ -523,18 +581,22 @@
       "pet": "小橘",
       "item": "dry",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 108,
+      "intake": "confirmed",
+      "qty": {
        "value": 30,
        "unit": "g"
-      },
-      "kcal": 108
+      }
      }
     ],
     "confirmedKcal": {
      "小橘": 108
     },
     "openQuestions": [],
-    "alerts": []
+    "alerts": [],
+    "estimatedKcal": {
+     "小橘": 0
+    }
    }
   },
   {
@@ -584,7 +646,10 @@
     "openQuestions": [
      "served_or_eaten"
     ],
-    "alerts": []
+    "alerts": [],
+    "estimatedKcal": {
+     "小橘": 0
+    }
    }
   },
   {
@@ -633,7 +698,10 @@
     "openQuestions": [
      "conflict"
     ],
-    "alerts": []
+    "alerts": [],
+    "estimatedKcal": {
+     "小橘": 0
+    }
    }
   },
   {
@@ -674,7 +742,10 @@
      "小黑": 0
     },
     "openQuestions": [],
-    "alerts": []
+    "alerts": [],
+    "estimatedKcal": {
+     "小黑": 0
+    }
    }
   },
   {
@@ -715,18 +786,22 @@
       "pet": "小黑",
       "item": "can",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 45,
+      "intake": "confirmed",
+      "qty": {
        "value": 0.5,
        "unit": "罐"
-      },
-      "kcal": 45
+      }
      }
     ],
     "confirmedKcal": {
      "小黑": 45
     },
     "openQuestions": [],
-    "alerts": []
+    "alerts": [],
+    "estimatedKcal": {
+     "小黑": 0
+    }
    }
   },
   {
@@ -757,7 +832,8 @@
      {
       "pet": "小黑",
       "item": "jerky",
-      "status": "quantity_unknown"
+      "status": "confirmed",
+      "intake": "unknown"
      }
     ],
     "confirmedKcal": {
@@ -766,7 +842,10 @@
     "openQuestions": [
      "quantity_unknown"
     ],
-    "alerts": []
+    "alerts": [],
+    "estimatedKcal": {
+     "小黑": 0
+    }
    }
   },
   {
@@ -807,18 +886,24 @@
       "pet": "小黑",
       "item": "jerky",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 40,
+      "intake": "estimated",
+      "qty": {
        "value": 2,
        "unit": "條"
-      },
-      "kcal": 40
+      }
      }
     ],
     "confirmedKcal": {
-     "小黑": 40
+     "小黑": 0
     },
-    "openQuestions": [],
-    "alerts": []
+    "openQuestions": [
+     "intake_check"
+    ],
+    "alerts": [],
+    "estimatedKcal": {
+     "小黑": 40
+    }
    }
   },
   {
@@ -860,29 +945,37 @@
       "pet": "小橘",
       "item": "dry",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 144,
+      "intake": "estimated",
+      "qty": {
        "value": 40,
        "unit": "g"
-      },
-      "kcal": 144
+      }
      },
      {
       "pet": "小黑",
       "item": "dry",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 144,
+      "intake": "estimated",
+      "qty": {
        "value": 40,
        "unit": "g"
-      },
-      "kcal": 144
+      }
      }
     ],
     "confirmedKcal": {
+     "小橘": 0,
+     "小黑": 0
+    },
+    "openQuestions": [
+     "intake_check"
+    ],
+    "alerts": [],
+    "estimatedKcal": {
      "小橘": 144,
      "小黑": 144
-    },
-    "openQuestions": [],
-    "alerts": []
+    }
    }
   },
   {
@@ -923,28 +1016,35 @@
       "pet": "小橘",
       "item": "dry",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 144,
+      "intake": "estimated",
+      "qty": {
        "value": 40,
        "unit": "g"
-      },
-      "kcal": 144
+      }
      },
      {
       "pet": "小橘",
       "item": "dry",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 144,
+      "intake": "confirmed",
+      "qty": {
        "value": 40,
        "unit": "g"
-      },
-      "kcal": 144
+      }
      }
     ],
     "confirmedKcal": {
-     "小橘": 288
+     "小橘": 144
     },
-    "openQuestions": [],
-    "alerts": []
+    "openQuestions": [
+     "intake_check"
+    ],
+    "alerts": [],
+    "estimatedKcal": {
+     "小橘": 144
+    }
    }
   },
   {
@@ -985,30 +1085,37 @@
       "pet": "小橘",
       "item": "jerky",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 20,
+      "intake": "estimated",
+      "qty": {
        "value": 1,
        "unit": "條"
-      },
-      "kcal": 20
+      }
      },
      {
       "pet": "小橘",
       "item": "jerky",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 20,
+      "intake": "estimated",
+      "qty": {
        "value": 1,
        "unit": "條"
-      },
-      "kcal": 20
+      }
      }
     ],
     "confirmedKcal": {
-     "小橘": 40
+     "小橘": 0
     },
-    "openQuestions": [],
+    "openQuestions": [
+     "intake_check"
+    ],
     "alerts": [
      "repeat_feeding"
-    ]
+    ],
+    "estimatedKcal": {
+     "小橘": 40
+    }
    }
   },
   {
@@ -1058,18 +1165,24 @@
       "pet": "小橘",
       "item": "dry",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 144,
+      "intake": "estimated",
+      "qty": {
        "value": 40,
        "unit": "g"
-      },
-      "kcal": 144
+      }
      }
     ],
     "confirmedKcal": {
-     "小橘": 144
+     "小橘": 0
     },
-    "openQuestions": [],
-    "alerts": []
+    "openQuestions": [
+     "intake_check"
+    ],
+    "alerts": [],
+    "estimatedKcal": {
+     "小橘": 144
+    }
    }
   },
   {
@@ -1120,30 +1233,37 @@
       "pet": "小橘",
       "item": "dry",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 144,
+      "intake": "estimated",
+      "qty": {
        "value": 40,
        "unit": "g"
-      },
-      "kcal": 144
+      }
      },
      {
       "pet": "小橘",
       "item": "dry",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 144,
+      "intake": "confirmed",
+      "qty": {
        "value": 40,
        "unit": "g"
-      },
-      "kcal": 144
+      }
      }
     ],
     "confirmedKcal": {
-     "小橘": 288
+     "小橘": 144
     },
-    "openQuestions": [],
+    "openQuestions": [
+     "intake_check"
+    ],
     "alerts": [
      "repeat_feeding"
-    ]
+    ],
+    "estimatedKcal": {
+     "小橘": 144
+    }
    }
   },
   {
@@ -1192,18 +1312,22 @@
       "pet": "小黑",
       "item": "can",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 45,
+      "intake": "confirmed",
+      "qty": {
        "value": 0.5,
        "unit": "罐"
-      },
-      "kcal": 45
+      }
      }
     ],
     "confirmedKcal": {
      "小黑": 45
     },
     "openQuestions": [],
-    "alerts": []
+    "alerts": [],
+    "estimatedKcal": {
+     "小黑": 0
+    }
    }
   },
   {
@@ -1236,18 +1360,24 @@
       "pet": "小黑",
       "item": "can",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 45,
+      "intake": "estimated",
+      "qty": {
        "value": 0.5,
        "unit": "罐"
-      },
-      "kcal": 45
+      }
      }
     ],
     "confirmedKcal": {
-     "小黑": 45
+     "小黑": 0
     },
-    "openQuestions": [],
-    "alerts": []
+    "openQuestions": [
+     "intake_check"
+    ],
+    "alerts": [],
+    "estimatedKcal": {
+     "小黑": 45
+    }
    }
   },
   {
@@ -1298,29 +1428,37 @@
       "pet": "小橘",
       "item": "dry",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 144,
+      "intake": "estimated",
+      "qty": {
        "value": 40,
        "unit": "g"
-      },
-      "kcal": 144
+      }
      },
      {
       "pet": "小黑",
       "item": "dry",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 108,
+      "intake": "estimated",
+      "qty": {
        "value": 30,
        "unit": "g"
-      },
-      "kcal": 108
+      }
      }
     ],
     "confirmedKcal": {
+     "小橘": 0,
+     "小黑": 0
+    },
+    "openQuestions": [
+     "intake_check"
+    ],
+    "alerts": [],
+    "estimatedKcal": {
      "小橘": 144,
      "小黑": 108
-    },
-    "openQuestions": [],
-    "alerts": []
+    }
    }
   },
   {
@@ -1378,7 +1516,11 @@
     "openQuestions": [
      "target_ambiguous"
     ],
-    "alerts": []
+    "alerts": [],
+    "estimatedKcal": {
+     "小橘": 0,
+     "小黑": 0
+    }
    }
   },
   {
@@ -1419,18 +1561,22 @@
       "pet": "小黑",
       "item": "can",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 45,
+      "intake": "confirmed",
+      "qty": {
        "value": 0.5,
        "unit": "罐"
-      },
-      "kcal": 45
+      }
      }
     ],
     "confirmedKcal": {
      "小黑": 45
     },
     "openQuestions": [],
-    "alerts": []
+    "alerts": [],
+    "estimatedKcal": {
+     "小黑": 0
+    }
    }
   },
   {
@@ -1471,30 +1617,37 @@
       "pet": "小橘",
       "item": "dry",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 144,
+      "intake": "estimated",
+      "qty": {
        "value": 40,
        "unit": "g"
-      },
-      "kcal": 144
+      }
      },
      {
       "pet": "小橘",
       "item": "dry",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 80,
+      "intake": "estimated",
+      "qty": {
        "value": 20,
        "unit": "g"
-      },
-      "kcal": 80
+      }
      }
     ],
     "confirmedKcal": {
-     "小橘": 224
+     "小橘": 0
     },
-    "openQuestions": [],
+    "openQuestions": [
+     "intake_check"
+    ],
     "alerts": [
      "repeat_feeding"
-    ]
+    ],
+    "estimatedKcal": {
+     "小橘": 224
+    }
    }
   },
   {
@@ -1532,18 +1685,24 @@
       "pet": "小橘",
       "item": "dry",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 144,
+      "intake": "estimated",
+      "qty": {
        "value": 40,
        "unit": "g"
-      },
-      "kcal": 144
+      }
      }
     ],
     "confirmedKcal": {
-     "小橘": 144
+     "小橘": 0
     },
-    "openQuestions": [],
-    "alerts": []
+    "openQuestions": [
+     "intake_check"
+    ],
+    "alerts": [],
+    "estimatedKcal": {
+     "小橘": 144
+    }
    }
   },
   {
@@ -1592,7 +1751,10 @@
     "openQuestions": [
      "conflict"
     ],
-    "alerts": []
+    "alerts": [],
+    "estimatedKcal": {
+     "小橘": 0
+    }
    }
   },
   {
@@ -1632,18 +1794,22 @@
       "pet": "小黑",
       "item": "can",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 45,
+      "intake": "confirmed",
+      "qty": {
        "value": 0.5,
        "unit": "罐"
-      },
-      "kcal": 45
+      }
      }
     ],
     "confirmedKcal": {
      "小黑": 45
     },
     "openQuestions": [],
-    "alerts": []
+    "alerts": [],
+    "estimatedKcal": {
+     "小黑": 0
+    }
    }
   },
   {
@@ -1685,20 +1851,25 @@
       "pet": "小黑",
       "item": "can",
       "status": "confirmed",
-      "eaten": {
+      "kcal": null,
+      "intake": "estimated",
+      "qty": {
        "value": 1,
        "unit": "罐"
-      },
-      "kcal": null
+      }
      }
     ],
     "confirmedKcal": {
      "小黑": 0
     },
     "openQuestions": [
-     "label_basis"
+     "label_basis",
+     "intake_check"
     ],
-    "alerts": []
+    "alerts": [],
+    "estimatedKcal": {
+     "小黑": 0
+    }
    }
   },
   {
@@ -1731,11 +1902,12 @@
       "pet": "小橘",
       "item": "dry",
       "status": "confirmed",
-      "eaten": {
+      "kcal": 144,
+      "intake": "confirmed",
+      "qty": {
        "value": 40,
        "unit": "g"
-      },
-      "kcal": 144
+      }
      }
     ],
     "confirmedKcal": {
@@ -1743,8 +1915,14 @@
      "小黑": 0
     },
     "openQuestions": [],
-    "alerts": []
+    "alerts": [],
+    "estimatedKcal": {
+     "小橘": 0,
+     "小黑": 0
+    }
    }
   }
- ]
+ ],
+ "schema": 2,
+ "migration_note": "0.4 起投放／餵食量只算估計攝取；同一人同量相近時間不再直接判重複（R02、H20 改為可能重複）。遷移規則見 commit 訊息。"
 }
