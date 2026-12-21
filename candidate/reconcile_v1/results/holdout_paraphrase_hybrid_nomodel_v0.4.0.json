@@ -22,7 +22,7 @@
   "modelCalls": 0,
   "contextChars": 0
  },
- "modelNeededMessages": 4,
+ "modelNeededMessages": 6,
  "totalMessages": 34,
  "failures": [],
  "rows": [
@@ -1218,9 +1218,9 @@
    "contextChars": 0,
    "routes": [
     "local",
-    "local"
+    "relation_model_needed"
    ],
-   "modelNeeded": 0
+   "modelNeeded": 1
   },
   {
    "id": "H16",
@@ -1437,9 +1437,9 @@
    "contextChars": 0,
    "routes": [
     "local",
-    "local"
+    "relation_model_needed"
    ],
-   "modelNeeded": 0
+   "modelNeeded": 1
   }
  ]
 }

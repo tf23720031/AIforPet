@@ -76,6 +76,92 @@ function toMention (c, msg) {
   }
 }
 
+/* ---------- P1：跨訊息、跨成員的關係候選 ----------
+ * 何時呼叫（不只看詞典外食物）：本則訊息造成「關係不明」的問題（可能重複、剩食對象、寵物不明、共食分配、矛盾）、
+ * 更正找不到對象、或訊息內線索互相衝突（例：同時說「同一次」與「又／另外」）。每則訊息與抽取呼叫共用 1 次額度。
+ * 模型只回 { relations:[{ event_ids, type, evidence:[原文引句], missing:[缺的資訊], suggested_question }] }；
+ * 通過驗證者只附到對應問題（q.ai），不修改資料庫、不改事件、不提供份量或營養數字。 */
+const REL_TYPES = ['same_event', 'different_event', 'correction', 'supplement', 'unrelated']
+const MISSING = ['quantity', 'feeder', 'pet', 'time', 'item', 'label', 'same_or_different', 'allocation']
+const REL_CODES = ['possible_duplicate', 'target_ambiguous', 'pet_unknown', 'allocation_unknown', 'conflict']
+
+function relationTriggers (state, ex, res) {
+  const touched = new Set(res.actions.flatMap(a => a.eventIds))
+  const qs = R.openQuestions(state).filter(q => REL_CODES.includes(q.code) && q.eventIds.some(id => touched.has(id)))
+  const why = [...new Set(qs.map(q => q.code))]
+  if (res.actions.some(a => a.type === 'ignored' && /correction_without_target|pet_correction_without_target/.test(a.detail || ''))) why.push('correction_without_target')
+  const c = ex.cues
+  if ((c.isSame && c.additional) || (c.correction && c.additional) || (c.notSame && c.dupRef)) why.push('cue_conflict')
+  return { why, questions: qs }
+}
+
+function buildRelationContext (state, msg, qs) {
+  const ids = [...new Set(qs.flatMap(q => q.eventIds))]
+  const recent = state.events.filter(R.visible).slice(-LIMITS.maxCandidates).map(e => e.id)
+  const pick = [...new Set([...ids, ...recent])].slice(0, LIMITS.maxCandidates)
+  const evs = pick.map(id => state.events.find(e => e.id === id)).filter(Boolean).map(e => ({
+    id: e.id, pet: e.pet, item: e.item ? (e.item.brand || '') + e.item.noun : null, qty: R.primaryQty(e), feeder: e.feeder, reporters: e.reporters, at: e.firstTs.slice(11, 16), feedDate: e.feedDate,
+    quotes: e.evidence.map(x => x.quote).filter(Boolean).slice(0, 2)
+  }))
+  const ctx = {
+    task: '判斷這則家人訊息與既有餵食事件的關係。只能引用訊息或事件的原文；不可補造份量、熱量或營養；不要給答案，只指出缺什麼資訊並建議一個最關鍵的提問。',
+    pets: state.pets, sender: msg.sender, message: String(msg.text || '').slice(0, 300), open_questions: qs.map(q => ({ code: q.code, event_ids: q.eventIds })), events: evs,
+    schema: { relations: [{ event_ids: ['事件 id'], type: REL_TYPES.join('|'), evidence: ['原文引句'], missing: MISSING.join('|'), suggested_question: '≤60 字，不含新數字' }] }
+  }
+  let s = JSON.stringify(ctx)
+  while (s.length > LIMITS.maxContextChars && ctx.events.length > ids.length) { ctx.events.pop(); s = JSON.stringify(ctx) }
+  while (s.length > LIMITS.maxContextChars && ctx.events.some(e => e.quotes.length)) { for (const e of ctx.events) e.quotes = e.quotes.slice(0, -1); s = JSON.stringify(ctx) }
+  return { ctx, text: s }
+}
+
+function validateRelation (c, msg, ctx) {
+  const why = []
+  if (!c || typeof c !== 'object') return { ok: false, why: ['not_object'] }
+  const known = new Set(ctx.events.map(e => e.id))
+  if (!Array.isArray(c.event_ids) || !c.event_ids.length || !c.event_ids.every(id => known.has(id))) why.push('event_ids_invalid')
+  if (!REL_TYPES.includes(c.type)) why.push('type_invalid')
+  const sources = [String(msg.text || ''), ...ctx.events.flatMap(e => e.quotes)]
+  if (!Array.isArray(c.evidence) || !c.evidence.length || !c.evidence.every(q => typeof q === 'string' && q && sources.some(s => s.includes(q)))) why.push('evidence_not_in_source')
+  if (c.missing != null && (!Array.isArray(c.missing) || !c.missing.every(m => MISSING.includes(m)))) why.push('missing_invalid')
+  const sq = c.suggested_question
+  if (sq != null) {
+    if (typeof sq !== 'string' || sq.length > 60) why.push('question_invalid')
+    else {
+      // 正規化後的阿拉伯數字（含「三十克」這類量詞前的中文數字）；「同一次」的「一」不算份量
+      const digits = x => (normalize(x).text.match(/\d+(?:\.\d+)?/g) || []).map(Number)
+      const allowed = new Set(sources.flatMap(digits).map(String))
+      if (digits(sq).some(v => !allowed.has(String(v)))) why.push('question_invents_number')
+      if (/大卡|kcal|卡路里|熱量是/.test(sq) && !/大卡|kcal/.test(sources.join(''))) why.push('question_invents_nutrition')
+    }
+  }
+  return { ok: !why.length, why }
+}
+
+async function proposeRelations (state, msg, ex, res, modelCall, audit) {
+  const trig = relationTriggers(state, ex, res)
+  if (!trig.why.length) return
+  audit.relationTriggers = trig.why
+  if (audit.modelCalled) { audit.relationSkipped = 'call_budget_used'; return }
+  if (!modelCall) { audit.route = audit.route === 'local' ? 'relation_model_needed' : audit.route; return }
+  const { ctx, text } = buildRelationContext(state, msg, trig.questions)
+  audit.modelCalled = true; audit.contextChars += text.length; state.modelCalls++; state.modelChars += text.length
+  audit.relationAccepted = 0; audit.relationRejected = []
+  try {
+    let out = await modelCall(text, ctx)
+    if (typeof out === 'string') out = JSON.parse(out.replace(/^```(?:json)?|```$/g, '').trim())
+    state.aiSuggestions = state.aiSuggestions || {}
+    for (const c of ((out && out.relations) || []).slice(0, LIMITS.maxCandidates)) {
+      const v = validateRelation(c, msg, ctx)
+      if (!v.ok) { audit.relationRejected.push({ candidate: c, why: v.why }); continue }
+      const q = trig.questions.find(x => c.event_ids.every(id => x.eventIds.includes(id))) || trig.questions.find(x => c.event_ids.some(id => x.eventIds.includes(id)))
+      const key = q ? q.id : 'msg:' + msg.id
+      state.aiSuggestions[key] = { type: c.type, eventIds: c.event_ids, evidence: c.evidence, missing: c.missing || [], suggestedQuestion: c.suggested_question || null, source: 'model', msgId: msg.id }
+      audit.relationAccepted++
+    }
+    audit.route = audit.relationAccepted ? 'relation_suggested' : 'relation_no_valid_candidate'
+  } catch (err) { audit.route = 'relation_model_error'; audit.error = String(err && err.message || err).slice(0, 200) }
+}
+
 /* modelCall(contextText, contextObj) → Promise<string|object>；未提供時降級為純規則並記錄「需要但未呼叫」 */
 async function applyMessageHybrid (state, msg, { modelCall } = {}) {
   const ex = extractMessage(msg, { pets: state.pets })
@@ -101,8 +187,9 @@ async function applyMessageHybrid (state, msg, { modelCall } = {}) {
     }
   }
   const res = R.applyExtracted(state, ex)
+  await proposeRelations(state, msg, ex, res, modelCall, audit)
   res.audit = audit
   return res
 }
 
-module.exports = { applyMessageHybrid, validateCandidate, buildContext, LIMITS }
+module.exports = { applyMessageHybrid, validateCandidate, validateRelation, buildContext, buildRelationContext, relationTriggers, LIMITS, REL_TYPES }

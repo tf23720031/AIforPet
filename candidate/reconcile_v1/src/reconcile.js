@@ -357,6 +357,8 @@ function openQuestions (state) {
   }
   const uniq = []; const ids = new Set()
   for (const q of qs) if (!ids.has(q.id)) { ids.add(q.id); uniq.push(q) }
+  // P1：模型提出的關係候選只附在問題上當「AI 建議」，不改任何事件
+  for (const q of uniq) if (state.aiSuggestions && state.aiSuggestions[q.id]) q.ai = state.aiSuggestions[q.id]
   return uniq.sort((a, b) => (PRIORITY[b.code] - PRIORITY[a.code]) || (b.impact - a.impact))
 }
 

@@ -22,7 +22,7 @@
   "modelCalls": 0,
   "contextChars": 0
  },
- "modelNeededMessages": 0,
+ "modelNeededMessages": 3,
  "totalMessages": 27,
  "failures": [],
  "rows": [
@@ -867,10 +867,10 @@
    "contextChars": 0,
    "routes": [
     "local",
-    "local",
-    "local"
+    "relation_model_needed",
+    "relation_model_needed"
    ],
-   "modelNeeded": 0
+   "modelNeeded": 2
   },
   {
    "id": "K10",
@@ -1028,9 +1028,9 @@
    "modelCalls": 0,
    "contextChars": 0,
    "routes": [
-    "local"
+    "relation_model_needed"
    ],
-   "modelNeeded": 0
+   "modelNeeded": 1
   },
   {
    "id": "K14",

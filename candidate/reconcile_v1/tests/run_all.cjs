@@ -212,6 +212,51 @@ const ansCode = (st, code, value) => { const q = R.openQuestions(st).find(x => x
     assert.equal(r.audit.route, 'model_needed'); assert.equal(st.modelCalls, 0)
   })
 
+  // ---------- L1：P1 關係候選（mock，只驗證機制與防護，不代表模型準確度） ----------
+  const dupMsgs = [msg('m1', '媽媽', '08:00', '小橘吃了乾糧40克，每公斤3600大卡'), msg('m2', '爸爸', '08:10', '小橘早上有吃乾糧40克')]
+  const snapshot = st => JSON.stringify(st.events)
+  await t('P1 可能重複觸發關係候選；合格候選只附在問題上，不改任何事件', async () => {
+    const st = R.newState({ pets: ['小橘'] }); R.applyMessage(st, dupMsgs[0])
+    let calls = 0; let len = 0; let before = null
+    const mock = async (text, ctx) => { calls++; len = text.length; before = snapshot(st); return { relations: [{ event_ids: ctx.open_questions[0].event_ids, type: 'same_event', evidence: ['小橘早上有吃乾糧40克', '小橘吃了乾糧40克'], missing: ['feeder'], suggested_question: '爸爸說的是媽媽早上餵的那次嗎？', qty: 999 }] } }
+    const r = await H.applyMessageHybrid(st, dupMsgs[1], { modelCall: mock })
+    assert.equal(calls, 1); assert.ok(len <= H.LIMITS.maxContextChars); assert.equal(r.audit.route, 'relation_suggested')
+    assert.equal(snapshot(st), before, '模型回覆後事件完全不變')
+    const q = R.openQuestions(st).find(x => x.code === 'possible_duplicate'); assert.equal(q.ai.type, 'same_event'); assert.equal(q.ai.source, 'model'); assert.ok(!('qty' in q.ai))
+    assert.equal(V.buildView(st).byPet['小橘'].confirmedKcal, 144, '合計只由規則與家人回答決定')
+  })
+  await t('P1 關係候選：事件編號、引句、補造數字或營養、缺項列舉不合格 → 拒絕', () => {
+    const st = R.newState({ pets: ['小橘'] }); R.applyMessage(st, dupMsgs[0]); R.applyMessage(st, dupMsgs[1])
+    const qs = R.openQuestions(st); const { ctx } = H.buildRelationContext(st, dupMsgs[1], qs)
+    const ok = { event_ids: qs[0].eventIds, type: 'same_event', evidence: ['小橘早上有吃乾糧40克'], missing: ['feeder'], suggested_question: '是同一次嗎？' }
+    assert.deepEqual(H.validateRelation(ok, dupMsgs[1], ctx).why, [])
+    const why = c => H.validateRelation({ ...ok, ...c }, dupMsgs[1], ctx).why
+    assert.ok(why({ event_ids: ['E99'] }).includes('event_ids_invalid'))
+    assert.ok(why({ evidence: ['小橘吃了60克'] }).includes('evidence_not_in_source'))
+    assert.ok(why({ suggested_question: '是不是吃了60克？' }).includes('question_invents_number'))
+    assert.ok(why({ type: 'merge_now' }).includes('type_invalid'))
+    assert.ok(why({ missing: ['weight'] }).includes('missing_invalid'))
+    const st2 = R.newState({ pets: ['小橘'] }); const m1 = msg('m1', '媽媽', '08:00', '小橘吃了乾糧40克'); const m2 = msg('m2', '爸爸', '08:10', '小橘有吃乾糧40克')
+    R.applyMessage(st2, m1); R.applyMessage(st2, m2); const c2 = H.buildRelationContext(st2, m2, R.openQuestions(st2)).ctx
+    assert.ok(H.validateRelation({ ...ok, event_ids: R.openQuestions(st2)[0].eventIds, evidence: ['小橘有吃乾糧40克'], suggested_question: '熱量是多少大卡？' }, m2, c2).why.includes('question_invents_nutrition'))
+  })
+  await t('P1 呼叫時機：不只詞典外食物；無模型時記錄需要但不呼叫；與抽取共用每則 1 次額度', async () => {
+    const st = R.newState({ pets: ['小橘'] }); R.applyMessage(st, dupMsgs[0])
+    const r = await H.applyMessageHybrid(st, dupMsgs[1], {})
+    assert.equal(r.audit.route, 'relation_model_needed'); assert.ok(r.audit.relationTriggers.includes('possible_duplicate')); assert.equal(st.modelCalls, 0)
+    const st2 = R.newState({ pets: ['小橘', '小黑'] }); let calls = 0
+    const r2 = await H.applyMessageHybrid(st2, msg('m1', '媽媽', '08:00', '小橘和小黑一起吃了一罐罐頭，小橘還偷吃了桌上的東西'), { modelCall: async () => { calls++; return { mentions: [], relations: [] } } })
+    assert.equal(calls, 1); assert.ok(r2.audit.relationTriggers.includes('allocation_unknown')); assert.equal(r2.audit.relationSkipped, 'call_budget_used')
+    const st3 = R.newState({ pets: ['小橘'] }); let c3 = 0
+    await H.applyMessageHybrid(st3, msg('m1', '媽媽', '08:00', '小橘吃了乾糧40克'), { modelCall: async () => { c3++; return {} } })
+    assert.equal(c3, 0, '沒有歧義就不呼叫')
+  })
+  await t('P1 模型錯誤 → 問題照常提出、不帶 AI 建議', async () => {
+    const st = R.newState({ pets: ['小橘'] }); R.applyMessage(st, dupMsgs[0])
+    const r = await H.applyMessageHybrid(st, dupMsgs[1], { modelCall: async () => 'not json' })
+    assert.equal(r.audit.route, 'relation_model_error'); const q = R.openQuestions(st).find(x => x.code === 'possible_duplicate'); assert.ok(q && !q.ai)
+  })
+
   // ---------- L1：純 LLM 臂格式檢查 ----------
   await t('純 LLM：格式錯誤記為無效回答（保留分母）', async () => {
     const sc = require(path.join(root, 'data/dev_scenarios.json')).scenarios[0]

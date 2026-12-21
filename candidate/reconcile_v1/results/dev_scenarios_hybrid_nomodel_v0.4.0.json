@@ -22,7 +22,7 @@
   "modelCalls": 0,
   "contextChars": 0
  },
- "modelNeededMessages": 0,
+ "modelNeededMessages": 8,
  "totalMessages": 63,
  "failures": [],
  "rows": [
@@ -894,9 +894,9 @@
    "contextChars": 0,
    "routes": [
     "local",
-    "local"
+    "relation_model_needed"
    ],
-   "modelNeeded": 0
+   "modelNeeded": 1
   },
   {
    "id": "R03",
@@ -952,9 +952,9 @@
    "contextChars": 0,
    "routes": [
     "local",
-    "local"
+    "relation_model_needed"
    ],
-   "modelNeeded": 0
+   "modelNeeded": 1
   },
   {
    "id": "R04",
@@ -1400,9 +1400,9 @@
    "contextChars": 0,
    "routes": [
     "local",
-    "local"
+    "relation_model_needed"
    ],
-   "modelNeeded": 0
+   "modelNeeded": 1
   },
   {
    "id": "R13",
@@ -1821,10 +1821,10 @@
    "contextChars": 0,
    "routes": [
     "local",
-    "local",
+    "relation_model_needed",
     "local"
    ],
-   "modelNeeded": 0
+   "modelNeeded": 1
   },
   {
    "id": "R21",
@@ -1891,10 +1891,10 @@
    "contextChars": 0,
    "routes": [
     "local",
-    "local",
-    "local"
+    "relation_model_needed",
+    "relation_model_needed"
    ],
-   "modelNeeded": 0
+   "modelNeeded": 2
   },
   {
    "id": "R22",
@@ -2107,9 +2107,9 @@
    "contextChars": 0,
    "routes": [
     "local",
-    "local"
+    "relation_model_needed"
    ],
-   "modelNeeded": 0
+   "modelNeeded": 1
   },
   {
    "id": "R26",
@@ -2310,9 +2310,9 @@
    "contextChars": 0,
    "routes": [
     "local",
-    "local"
+    "relation_model_needed"
    ],
-   "modelNeeded": 0
+   "modelNeeded": 1
   },
   {
    "id": "R30",
