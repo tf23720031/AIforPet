@@ -46,7 +46,8 @@ function normalize (text) {
     const n = cnToNumber(m)
     return Number.isFinite(n) ? String(n) : m
   }))
-  // 每公斤三千六百 → 已由上式處理；「每罐九十大卡」同上
+  // 分數：「三分之一」→ 3分之1
+  ;({ out, map } = replaceKeepMap(out, map, /分之([零〇一二兩三四五六七八九十]+)/g, (m, a) => { const n = cnToNumber(a); return Number.isFinite(n) ? '分之' + n : m }))
   // 數字中的千分位逗號
   ;({ out, map } = replaceKeepMap(out, map, /(\d),(\d{3})/g, (m, a, b) => a + b))
   // 移除多餘空白（語音轉字常見），保留於數字與英文單位之間的不影響
@@ -87,7 +88,7 @@ const PERSONS = ['外婆', '外公', '阿嬤', '阿公', '奶奶', '爺爺', '�
 const STOP_CHARS = new Set('吃餵給了的些點半一二兩三四五六七八九十個也又再還都剛才那這同樣款跟和與及隻放倒開拿是在裡碗包罐條塊牠他她它說有沒已經過要把就先後今天早晚上中午下0123456789'.split(''))
 
 const RE = {
-  correction: /更正|說錯|打錯|記錯|搞錯|應該是|其實是|改成|改為|不是[^，。,]{0,10}[，,]?是/,
+  correction: /更正|說錯|打錯|記錯|搞錯|應該是|其實是|其實(?:只有|才|只)|改成|改為|不是[^，。,]{0,10}[，,]?是/,
   dupRef: /同一次|同一餐|就是[^，。,]{0,10}(那次|那餐|說的|講的)|剛剛說的|剛才說的|已經說過|重複/,
   notSame: /不是同一次|不同次|不是同一餐|另外餵|另外給|是另一次/,
   isSame: /(^|[^不])(是同一次|同一餐|就是那次|就是同一次|是一樣的那次)/,
@@ -102,9 +103,9 @@ const RE = {
   eatenVerb: /吃了|吃掉|吃完|吃光|吃下|吃/,
   given: /餵|給/,
   leftoverN: new RegExp('(?:吃)?剩(?:下)?(?:了)?(\\d+(?:\\.\\d+)?)\\s*(' + UNIT_RE + ')?'),
-  leftoverUnknown: /剩下的?沒吃|沒吃完|有剩/,
+  leftoverUnknown: /剩下的?沒吃|沒吃完|有剩|剩(?:下)?(?:一點|一些|一口|不少)/,
   ratio: /只吃了?(一半|半(?:罐|包|碗|份)?|(\d+)分之(\d+)|(\d)成)|吃了?一半/,
-  allEaten: /吃完了?|吃光|全部吃/,
+  allEaten: /(?<![沒未])吃(?:完了?|光)|全部吃/,
   slot: /(早上|早餐|上午|中午|午餐|下午|晚上|晚餐|傍晚|宵夜|半夜|睡前)/
 }
 const SLOT_MAP = { 早上: 'morning', 早餐: 'morning', 上午: 'morning', 中午: 'noon', 午餐: 'noon', 下午: 'afternoon', 晚上: 'evening', 晚餐: 'evening', 傍晚: 'evening', 宵夜: 'night', 半夜: 'night', 睡前: 'night' }
@@ -147,7 +148,8 @@ function findPets (clause, pets) {
 function findFeeder (clause, sender) {
   // 「X（已經/有/剛剛）餵/給」或句首人物
   for (const p of PERSONS) {
-    const re = new RegExp(p + '(?:剛剛|剛才|早上|晚上|中午|已經|有|也|又|再|先)*(?:餵|給|放|倒|開)')
+    // 人物與動詞之間可有至多 4 個修飾字（時間、已經、只、也…），但不得夾著另一位人物
+    const re = new RegExp(p + '((?:(?!' + PERSONS.join('|') + ')[^，。,\\d]){0,4}?)(?:餵|給|放|倒|開)')
     const m = clause.match(re)
     if (m) return { who: p === '我' ? sender : p, self: p === '我' || p === sender, index: m.index, quote: p }
   }
@@ -159,6 +161,7 @@ function parseLabel (clause) {
   const K = '(大卡|千卡|kcal|Kcal|KCAL|卡)'
   if ((m = clause.match(new RegExp('每\\s*(公斤|kg|KG)\\s*(\\d+(?:\\.\\d+)?)\\s*' + K)))) return { kcal: +m[2], per: 'kg', index: m.index, length: m[0].length }
   if ((m = clause.match(new RegExp('(\\d+(?:\\.\\d+)?)\\s*' + K + '\\s*/\\s*(公斤|kg|KG)')))) return { kcal: +m[1], per: 'kg', index: m.index, length: m[0].length }
+  if ((m = clause.match(new RegExp('(?:^|[^\\d.])1\\s*(公斤|kg|KG)\\s*(?:約|有|是)?\\s*(\\d+(?:\\.\\d+)?)\\s*' + K)))) return { kcal: +m[2], per: 'kg', index: m.index, length: m[0].length }
   if ((m = clause.match(new RegExp('每\\s*100\\s*(公克|克|g)\\s*(\\d+(?:\\.\\d+)?)\\s*' + K)))) return { kcal: +m[2], per: '100g', index: m.index, length: m[0].length }
   if ((m = clause.match(new RegExp('每\\s*(' + COUNT_UNITS.join('|') + ')\\s*(\\d+(?:\\.\\d+)?)\\s*' + K)))) return { kcal: +m[2], per: 'unit', unit: m[1], index: m.index, length: m[0].length }
   if ((m = clause.match(new RegExp('(?:^|[^\\d.])1\\s*(' + COUNT_UNITS.join('|') + ')\\s*(\\d+(?:\\.\\d+)?)\\s*' + K)))) return { kcal: +m[2], per: 'unit', unit: m[1], index: m.index, length: m[0].length, oneUnit: true }
@@ -187,8 +190,8 @@ function parseRatio (clause) {
   const m = clause.match(RE.ratio)
   if (!m) return null
   let r = 0.5
-  if (m[3] && m[4]) r = +m[4] / +m[3]
-  else if (m[5]) r = +m[5] / 10
+  if (m[2] && m[3]) r = +m[3] / +m[2]
+  else if (m[4]) r = +m[4] / 10
   return { value: r, index: m.index, length: m[0].length }
 }
 
@@ -254,7 +257,12 @@ function extractMessage (msg, ctx) {
     const isFeeding = !!(item || qty) && (hasFeedVerb || qty || item)
     if (!item && !qty && !label && !ratio && !leftover && !allEaten) {
       if (hasFeedVerb && !RE.retractWhole.test(c) && !cues.isSame && !cues.notSame && !cues.dupRef) residual.push({ text: c, ...quoteOf(norm, cl.start, cl.start + cl.text.length) })
-      if (feeder) lastFeeder = feeder
+      if (feeder) {
+        lastFeeder = feeder
+        // 句尾補述「我餵的／媽媽給的」：補到同則前一筆尚未有明確餵食者的提及
+        const p = mentions[mentions.length - 1]
+        if (p && p.kind === 'feeding' && !p.feederStated) { p.feeder = feeder.who; p.feederSelf = feeder.self; p.feederStated = true; p.evidence.push(quoteOf(norm, cl.start, cl.start + cl.text.length)) }
+      }
       if (pet) lastPet = pet
       continue
     }
@@ -302,6 +310,17 @@ function extractMessage (msg, ctx) {
     if (mm.qty && !mm.item && !mm.pet) mm.kind = 'supplement'
     if (!mm.qty && !mm.item) mm.kind = 'supplement'
     if (mm.role === 'eaten' && mm.qty) mm.eatenQty = { value: mm.qty.value, unit: mm.qty.unit }
+    if (petHits.length > 1) {
+      const names = [...new Set(petHits.map(h => h.name))]
+      if (/各/.test(c)) {
+        // 「A和B各吃」：份量是每隻的份量，拆成每隻一筆
+        mm.scope = 'each'; mm.pet = names[0]
+        for (const n of names.slice(1)) mentions.push({ ...mm, pet: n, evidence: [...mm.evidence] })
+      } else if (names.length > 1) {
+        // 多隻一起吃、分配不明：不歸給任何一隻，交給對帳層追問
+        mm.pet = null; mm.sharedPets = names; mm.scope = 'shared'
+      }
+    }
     mentions.push(mm)
     if (mm.pet) lastPet = mm.pet
     if (mm.item) lastItem = mm.item

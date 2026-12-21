@@ -13,7 +13,7 @@
 'use strict'
 const { extractMessage } = require('./extract.js')
 
-const VERSION = 'reconcile_v1 0.1.0'
+const VERSION = 'reconcile_v1 0.2.0'
 const CFG = {
   dupWindowMin: 90, // 兩則回報相隔多久內視為可能同一次（分鐘）
   alertWindowMin: 60, // 同寵物同類食物在此時間內被餵兩次 → 重複餵食提醒（正式版為 30 分鐘相似提醒，此處對帳用 60）
@@ -45,7 +45,7 @@ function eatenOf (e) {
     if (e.leftover && e.leftover !== 'unknown' && !e.served && !e.given) return { qty: null, basis: 'served_or_eaten_unknown' }
     return { qty: e.eatenStated, basis: 'stated' }
   }
-  if (base && e.ratio != null) return { qty: { value: round(base.value * e.ratio), unit: base.unit }, basis: 'ratio' }
+  if (base && e.ratio != null) return { qty: { value: base.value * e.ratio, unit: base.unit }, basis: 'ratio' }
   if (base && e.leftover === 'unknown') return { qty: null, basis: 'leftover_unknown' }
   if (base && e.leftover) {
     if (e.leftover.unit && e.leftover.unit !== base.unit) return { qty: null, basis: 'leftover_unit_mismatch' }
@@ -125,10 +125,20 @@ function applyExtracted (state, ex) {
   for (const mt of ex.mentions) if (!mt.pet && single && mt.kind !== 'negated_pet') { mt.pet = single; mt.petInferred = true }
 
   const qtyMentions = ex.mentions.filter(m => m.qty || m.eatenQty)
+  // 0) 省略品項的回報（「媽媽只餵小黑40克」）：同寵物近期只有一種單位相容的品項時才繼承，否則保持未知
+  for (const mt of ex.mentions) {
+    if (mt.kind === 'negated_pet' || mt.item || !mt.pet || !(mt.qty || mt.eatenQty) || !mt.role || ex.cues.correction || ex.cues.oldQty) continue
+    const q = mt.qty || mt.eatenQty
+    const recent = state.events.filter(e => visible(e) && e.pet === mt.pet && e.item && minutes(e.firstTs, ex.ts) <= CFG.refWindowMin && primaryQty(e) && primaryQty(e).unit === q.unit)
+    const keys = [...new Set(recent.map(e => sig(e.item)))]
+    if (keys.length === 1) { mt.item = recent[recent.length - 1].item; mt.itemInherited = 'from_event'; mt.kind = 'feeding' }
+  }
   // 1) 以訊息回答「是不是同一次」
-  if ((ex.cues.isSame || ex.cues.notSame) && !qtyMentions.length) {
-    const q = openQuestions(state).filter(x => x.code === 'possible_duplicate').pop()
-    if (q) { answer(state, q.id, ex.cues.isSame ? 'same' : 'different', ex); act('answer', q.eventIds, ex.cues.isSame ? 'same' : 'different') }
+  const openDup = openQuestions(state).filter(x => x.code === 'possible_duplicate')
+  if ((ex.cues.isSame || ex.cues.notSame || (ex.cues.dupRef && openDup.length)) && !qtyMentions.length) {
+    const q = openDup.pop()
+    const v = ex.cues.notSame ? 'different' : 'same'
+    if (q) { answer(state, q.id, v, ex); act('answer', q.eventIds, v) }
     return finish(state, ex, actions)
   }
   // 2) 整句撤回（後來沒給／取消）
