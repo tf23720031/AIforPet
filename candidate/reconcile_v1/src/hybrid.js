@@ -2,10 +2,12 @@
  * hybrid.js — 混合式：本地規則優先，只有規則留下「無法解讀的餵食子句」時才呼叫模型。
  * 限制：每則訊息最多 1 次模型呼叫；上下文只含本則訊息、寵物清單、最多 5 筆近期事件摘要，總長上限 1500 字元。
  * 模型只回「抽取候選」（誰、吃什麼、多少、原文引句）；關係判斷、狀態與熱量仍由 reconcile.js 決定。
- * 候選逐欄驗證：引句必須真的出現在訊息裡、數字必須出現在引句裡、寵物須在清單內、品項類別須在列舉內；不合格整筆拒絕並記錄原因。
+ * 候選逐欄驗證：引句必須真的出現在訊息裡、數字與單位必須出現在引句裡、寵物須在清單內、品項類別須在列舉內、
+ * 角色須與引句動詞相符、餵食者須出現在訊息或為傳訊者、否定與「打算」須與引句一致；不合格整筆拒絕並記錄原因。
+ * 詞典外品項一律記為 other（模型給的類別只存為 aiKey 建議），熱量不由模型提供。
  */
 'use strict'
-const { extractMessage, normalize, cnToNumber, ITEM_NOUNS, PERSONS, unitNorm } = require('./extract.js')
+const { RE, extractMessage, normalize, cnToNumber, ITEM_NOUNS, PERSONS, unitNorm } = require('./extract.js')
 const R = require('./reconcile.js')
 
 const LIMITS = { callsPerMessage: 1, maxContextChars: 1500, maxCandidates: 5 }
@@ -47,17 +49,27 @@ function validateCandidate (c, msg, state) {
     else if (!numbersIn(c.quote || '').some(v => Math.abs(v - c.qty_value) < 1e-9)) why.push('qty_not_in_quote')
     if (!UNITS.includes(unitNorm(c.qty_unit))) why.push('unit_invalid')
   }
+  if (c.qty_value != null && c.quote && UNITS.includes(unitNorm(c.qty_unit)) && !unitInQuote(c.quote, unitNorm(c.qty_unit))) why.push('unit_not_in_quote')
   if (!['given', 'served', 'eaten'].includes(c.role)) why.push('role_invalid')
-  if (c.feeder != null && !PERSONS.includes(c.feeder) && c.feeder !== msg.sender) why.push('feeder_invalid')
+  else if (c.quote && !ROLE_VERB[c.role].test(c.quote)) why.push('role_not_in_quote')
+  if (c.feeder != null && c.feeder !== '我' && c.feeder !== msg.sender && !(PERSONS.includes(c.feeder) && text.includes(c.feeder))) why.push('feeder_not_in_message')
+  if (c.quote && RE.negated.test(c.quote) && !RE.leftoverUnknown.test(c.quote)) why.push('negated_in_quote')
+  if (c.quote && !!c.planned !== RE.planned.test(c.quote)) why.push('tense_mismatch')
   return { ok: !why.length, why }
 }
 
+const ROLE_VERB = { eaten: /吃/, given: /餵|給/, served: /放|倒|裝|添|開/ }
+function unitInQuote (quote, unit) {
+  const n = normalize(quote).text
+  return unit === 'g' ? /克|g|G/.test(n) : n.includes(unit)
+}
+const inLexicon = noun => !!noun && ITEM_NOUNS.some(([n]) => noun.includes(n))
 function toMention (c, msg) {
   const start = msg.text.indexOf(c.quote)
   const feeder = c.feeder === '我' || !c.feeder ? (c.role === 'eaten' ? null : msg.sender) : c.feeder
   const qty = c.qty_value != null ? { value: c.qty_value, unit: unitNorm(c.qty_unit) } : null
   return {
-    kind: 'feeding', msgId: msg.id, sender: msg.sender, pet: c.pet || null, petExplicit: !!c.pet, item: { noun: c.item_noun || c.item_key, key: c.item_key, brand: null },
+    kind: 'feeding', msgId: msg.id, sender: msg.sender, pet: c.pet || null, petExplicit: !!c.pet, item: inLexicon(c.item_noun) ? { noun: c.item_noun, key: c.item_key, brand: null } : { noun: c.item_noun || '（未說明）', key: 'other', brand: null, unknown: true, aiKey: c.item_key },
     qty: c.role === 'eaten' ? null : qty, eatenQty: c.role === 'eaten' ? qty : null, role: c.role, feeder, feederSelf: feeder === msg.sender, feederStated: !!feeder && c.role !== 'eaten',
     label: null, ratio: null, leftover: null, planned: !!c.planned, fromModel: true,
     evidence: [{ quote: c.quote, start, end: start + c.quote.length }]
@@ -79,7 +91,10 @@ async function applyMessageHybrid (state, msg, { modelCall } = {}) {
         if (typeof out === 'string') out = JSON.parse(out.replace(/^```(?:json)?|```$/g, '').trim())
         for (const c of (out && out.mentions) || []) {
           const v = validateCandidate(c, msg, state)
-          if (v.ok && !ex.mentions.some(m => m.evidence.some(e => e.quote && c.quote && (e.quote.includes(c.quote) || c.quote.includes(e.quote))))) { ex.mentions.push(toMention(c, msg)); audit.accepted++ } else audit.rejected.push({ candidate: c, why: v.ok ? ['overlaps_rule_mention'] : v.why })
+          const overlaps = m => m.evidence.some(e => e.quote && c.quote && (e.quote.includes(c.quote) || c.quote.includes(e.quote)))
+          const clash = ex.mentions.filter(overlaps)
+          // 規則已抽到的提及優先；只有「詞典外食物」的規則提及可被合格候選取代（仍標詞典外、熱量未知）
+          if (v.ok && clash.every(m => m.item && m.item.unknown)) { ex.mentions = ex.mentions.filter(m => !clash.includes(m)); ex.mentions.push(toMention(c, msg)); audit.accepted++; if (clash.length) audit.replacedUnknown = (audit.replacedUnknown || 0) + clash.length } else audit.rejected.push({ candidate: c, why: v.ok ? ['overlaps_rule_mention'] : v.why })
         }
         audit.route = audit.accepted ? 'model_merged' : 'model_no_valid_candidate'
       } catch (err) { audit.route = 'model_error'; audit.error = String(err && err.message || err).slice(0, 200) }

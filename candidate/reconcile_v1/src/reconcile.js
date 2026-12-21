@@ -9,16 +9,22 @@
  *  - 規則先處理；模型只提供「抽取候選」，關係判斷與熱量計算一律由程式完成。
  *  - 有歧義就標「待確認」並產生最少的釐清問題，不猜、不把未知當零、不重複入帳。
  *  - 「已確認」= 系統沒有待解疑點；寫入正式手帳前仍需使用者按確認。
+ *  - 0.4：狀態分軸。紀錄（confirmed/pending/conflict）、攝取 intake（confirmed=明說吃下、剩食回推或比例；
+ *    estimated=只知投放或餵食量；unknown）、熱量 kcalStatus（known/unverified/label_unknown/label_basis/quantity_unknown）。
+ *    已確認熱量只加總「紀錄已確認＋攝取已確認＋熱量已知（照片標示須經人工核對）」。
  */
 'use strict'
 const { extractMessage } = require('./extract.js')
 
-const VERSION = 'reconcile_v1 0.3.0'
+const VERSION = 'reconcile_v1 0.4.0'
 const CFG = {
   dupWindowMin: 90, // 兩則回報相隔多久內視為可能同一次（分鐘）
   alertWindowMin: 60, // 同寵物同類食物在此時間內被餵兩次 → 重複餵食提醒（正式版為 30 分鐘相似提醒，此處對帳用 60）
   refWindowMin: 180, // 更正、補充、撤回可回溯的時間（分鐘）
-  maxQuestionsPerMessage: 2
+  maxQuestionsPerMessage: 2,
+  tzOffsetMin: 480, // Asia/Taipei（UTC+8，無日光節約）
+  // 合理範圍（P0-2）：超出不擋死，列為「數值待核對」；不可能的值（負數、剩食大於投放、比例>1）不能以確認放行
+  bounds: { gMax: 1500, unitMax: 10, labelPerKg: [300, 6000], labelPer100g: [30, 600], labelPerUnitMax: 1500 }
 }
 
 function newState (opts = {}) {
@@ -29,11 +35,14 @@ const minutes = (a, b) => Math.abs(Date.parse(a) - Date.parse(b)) / 60000
 const sig = item => item ? item.key + '|' + (item.brand || '') : null
 const sameQty = (a, b) => a && b && a.unit === b.unit && Math.abs(a.value - b.value) < 1e-9
 const fmtQty = q => q ? (q.value + (q.unit === 'g' ? ' 克' : ' ' + q.unit)) : '未知'
-const visible = e => !['retracted', 'merged', 'fulfilled'].includes(e.lifecycle)
+const visible = e => !['retracted', 'merged', 'fulfilled', 'allocated'].includes(e.lifecycle)
+const round4 = x => Math.round(x * 10000) / 10000
+function feedDateOf (ts, backDays = 0) { return new Date(Date.parse(ts) + CFG.tzOffsetMin * 60000 - backDays * 86400000).toISOString().slice(0, 10) }
 
 function itemCompatible (a, b) {
   if (!a || !b) return true
   if (a.key !== b.key) return false
+  if (a.key === 'other' && a.noun !== b.noun) return false
   if (a.brand && b.brand && a.brand !== b.brand) return false
   return true
 }
@@ -45,13 +54,18 @@ function eatenOf (e) {
     if (e.leftover && e.leftover !== 'unknown' && !e.served && !e.given) return { qty: null, basis: 'served_or_eaten_unknown' }
     return { qty: e.eatenStated, basis: 'stated' }
   }
-  if (base && e.ratio != null) return { qty: { value: base.value * e.ratio, unit: base.unit }, basis: 'ratio' }
+  if (base && e.ratio != null) {
+    if (!(e.ratio >= 0 && e.ratio <= 1)) return { qty: null, basis: 'ratio_invalid', estimate: base }
+    return { qty: { value: base.value * e.ratio, unit: base.unit }, basis: 'ratio' }
+  }
   if (base && e.leftover === 'unknown') return { qty: null, basis: 'leftover_unknown' }
   if (base && e.leftover) {
     if (e.leftover.unit && e.leftover.unit !== base.unit) return { qty: null, basis: 'leftover_unit_mismatch' }
+    if (!(e.leftover.value >= 0) || e.leftover.value > base.value + 1e-9) return { qty: null, basis: 'leftover_exceeds_served', estimate: base }
     return { qty: { value: round(base.value - e.leftover.value), unit: base.unit }, basis: 'served_minus_leftover' }
   }
-  if (base) return { qty: base, basis: e.served ? 'served_assumed_eaten' : 'given_assumed_eaten' }
+  // 只知投放／餵食量：不等於吃下（P0-1），只當「估計攝取」
+  if (base) return { qty: null, basis: e.served ? 'served_only' : 'given_only', estimate: base }
   return { qty: null, basis: 'unknown' }
 }
 function round (x) { return Math.round(x * 100) / 100 }
@@ -63,15 +77,38 @@ function kcalOf (qty, label) {
   if (label.per === 'unit' && (!label.unit || label.unit === qty.unit)) return { kcal: round(qty.value * label.kcal) }
   return { kcal: null, reason: 'label_basis' }
 }
+/* 數值合理性（P0-2）：impossible 不可放行；implausible 可由當事人確認後放行 */
+function valueIssue (e) {
+  const B = CFG.bounds; const bad = (field, value, reason) => ({ field, value, reason })
+  for (const [f, q] of [['given', e.given], ['served', e.served], ['eatenStated', e.eatenStated]]) {
+    if (!q) continue
+    if (!(typeof q.value === 'number' && q.value >= 0) || (q.value === 0 && f !== 'eatenStated')) return bad(f, q, 'impossible')
+    if (!e.valueOk && ((q.unit === 'g' && q.value > B.gMax) || (q.unit !== 'g' && q.value > B.unitMax))) return bad(f, q, 'implausible')
+  }
+  if (e.ratio != null && !(e.ratio >= 0 && e.ratio <= 1)) return bad('ratio', e.ratio, 'impossible')
+  const base = e.served || e.given
+  if (e.leftover && e.leftover !== 'unknown') {
+    if (!(e.leftover.value >= 0)) return bad('leftover', e.leftover, 'impossible')
+    if (base && (!e.leftover.unit || e.leftover.unit === base.unit) && e.leftover.value > base.value + 1e-9) return bad('leftover', e.leftover, 'impossible')
+  }
+  const L = e.label
+  if (L) {
+    if (!(typeof L.kcal === 'number' && L.kcal > 0)) return bad('label', L.kcal, 'impossible')
+    if (!e.valueOk && ((L.per === 'kg' && (L.kcal < B.labelPerKg[0] || L.kcal > B.labelPerKg[1])) || (L.per === '100g' && (L.kcal < B.labelPer100g[0] || L.kcal > B.labelPer100g[1])) || (L.per === 'unit' && L.kcal > B.labelPerUnitMax))) return bad('label', L.kcal, 'implausible')
+  }
+  return null
+}
 function refresh (e) {
   const ea = eatenOf(e)
-  e.eaten = ea.qty; e.eatenBasis = ea.basis
-  const k = kcalOf(e.eaten, e.label); e.kcal = k.kcal; e.kcalReason = k.reason || null
+  e.eaten = ea.qty; e.eatenBasis = ea.basis; e.estimate = ea.qty ? null : (ea.estimate || null)
+  e.intake = ea.qty ? 'confirmed' : (e.estimate ? 'estimated' : 'unknown')
+  const k = kcalOf(e.eaten || e.estimate, e.label); e.kcal = k.kcal; e.kcalReason = k.reason || null
+  e.kcalStatus = e.kcal != null ? (e.label && e.label.source === 'photo' && !e.label.userChecked ? 'unverified' : 'known') : (k.reason || 'unknown')
+  const vi = valueIssue(e); if (vi) e.flags.valueCheck = vi; else delete e.flags.valueCheck
   if (e.lifecycle === 'planned') e.status = 'planned'
   else if (!visible(e)) e.status = e.lifecycle
   else if (e.flags.conflict) e.status = 'conflict'
-  else if (e.flags.possibleDuplicateOf || e.flags.targetAmbiguous || e.flags.petUnknown || e.flags.allocationUnknown || ea.basis === 'served_or_eaten_unknown') e.status = 'pending'
-  else if (!e.eaten) e.status = 'quantity_unknown'
+  else if (e.flags.possibleDuplicateOf || e.flags.targetAmbiguous || e.flags.petUnknown || e.flags.allocationUnknown || e.flags.valueCheck || e.flags.unknownFood || ea.basis === 'served_or_eaten_unknown') e.status = 'pending'
   else e.status = 'confirmed'
   return e
 }
@@ -94,7 +131,8 @@ function makeEvent (state, mt, ex, extra = {}) {
     reporters: [ex.sender], firstTs: ex.ts, slot: ex.cues.slot,
     given: null, served: null, eatenStated: mt.eatenQty || null, leftover: mt.leftover || null, ratio: mt.ratio,
     label: mt.label || lookupLabel(state, mt.item), lifecycle: mt.planned ? 'planned' : 'active',
-    flags: {}, evidence: [], relations: [], history: [], ...extra
+    feedDate: feedDateOf(ex.ts, ex.cues.dayOffset || 0), backfilled: !!ex.cues.dayOffset,
+    flags: mt.item && mt.item.unknown ? { unknownFood: { noun: mt.item.noun } } : {}, evidence: [], relations: [], history: [], ...extra
   }
   if (mt.qty) { if (mt.role === 'served') e.served = mt.qty; else if (mt.role === 'eaten') e.eatenStated = mt.eatenQty || mt.qty; else e.given = mt.qty }
   if (mt.label) rememberLabel(state, mt.item, mt.label, e.id)
@@ -113,7 +151,7 @@ function candidatesFor (state, mt, ex, windowMin, { includePlanned = false } = {
   return state.events.filter(e => (visible(e) || (includePlanned && e.lifecycle === 'planned')) &&
     (includePlanned || e.lifecycle !== 'planned') &&
     (!mt.pet || !e.pet || mt.pet === e.pet) && itemCompatible(mt.item, e.item) &&
-    minutes(e.firstTs, ex.ts) <= windowMin &&
+    ((e.backfilled || ex.cues.dayOffset) ? e.feedDate === feedDateOf(ex.ts, ex.cues.dayOffset || 0) : minutes(e.firstTs, ex.ts) <= windowMin) &&
     !(ex.cues.slot && e.slot && ex.cues.slot !== e.slot))
 }
 
@@ -190,7 +228,9 @@ function handleReport (state, mt, ex, act) {
   const cFeeder = c.feeder || (mt.feeder && mt.feeder !== ex.sender && c.reporters.length === 1 ? c.reporters[0] : null)
   const sameFeeder = mt.feederStated && cFeeder && mt.feeder === cFeeder
   const diffFeeder = mt.feederStated && c.feeder && mt.feeder !== c.feeder && mt.feeder !== cFeeder
-  if (ex.cues.dupRef || (c.reporters.includes(ex.sender) && sameQty(q, cq) && !diffFeeder) || (sameFeeder && (sameQty(q, cq) || !q))) {
+  // 只有「轉述同一位餵食者」或明說是同一次才合併；同一人再傳一次同量（P0-4）只列可能重複，由當事人回答
+  const sameReporter = c.reporters.includes(ex.sender)
+  if (ex.cues.dupRef || (sameFeeder && !sameReporter && (sameQty(q, cq) || !q))) {
     mergeInto(c, mt, ex, 'duplicate'); act('duplicate', [c.id]); return
   }
   if (sameFeeder && cq && q && !sameQty(q, cq)) {
@@ -284,7 +324,7 @@ function finish (state, ex, actions) {
 }
 
 /* ---------- 釐清問題：只問會改變帳目的、最少的問題 ---------- */
-const PRIORITY = { conflict: 5, possible_duplicate: 4, target_ambiguous: 4, pet_unknown: 4, allocation_unknown: 4, served_or_eaten: 3, quantity_unknown: 2, label_basis: 1, label_unknown: 1 }
+const PRIORITY = { conflict: 5, value_check: 5, possible_duplicate: 4, target_ambiguous: 4, pet_unknown: 4, allocation_unknown: 4, unknown_food: 3, served_or_eaten: 3, quantity_unknown: 2, label_check: 1, label_basis: 1, label_unknown: 1, intake_check: 0 }
 function openQuestions (state) {
   const qs = []; const ev = id => state.events.find(e => e.id === id)
   const desc = e => (e.pet || '?') + '的' + ((e.item && ((e.item.brand || '') + e.item.noun)) || '食物')
@@ -304,17 +344,23 @@ function openQuestions (state) {
       const ids = e.flags.targetAmbiguous.candidates
       qs.push({ id: 'Q-target-' + e.flags.targetAmbiguous.msgId, code: 'target_ambiguous', eventIds: ids, impact: kc, text: '剛剛說的剩下／吃一半，是哪一隻？', options: ids.map(id => ({ label: desc(ev(id)), value: id })) })
     }
-    if (e.flags.allocationUnknown) qs.push({ id: 'Q-alloc-' + e.id, code: 'allocation_unknown', eventIds: [e.id], impact: kc, text: `${e.flags.allocationUnknown.pets.join('和')}一起吃的${desc(e).replace(/^\?的/, '')}，各吃了多少？`, options: [{ label: '平均分', value: 'even' }, { label: '我來填', value: 'input' }], input: 'allocation' })
+    if (e.flags.allocationUnknown) qs.push({ id: 'Q-alloc-' + e.id, code: 'allocation_unknown', eventIds: [e.id], impact: kc, text: `${e.flags.allocationUnknown.pets.join('和')}一起吃的${desc(e).replace(/^\?的/, '')}，各吃了多少？`, options: [{ label: '平均分', value: 'even' }, ...e.flags.allocationUnknown.pets.map(p => ({ label: '全給' + p, value: p })), { label: '我來填', value: 'input' }], input: 'allocation' })
+    if (e.flags.valueCheck) { const v = e.flags.valueCheck; qs.push({ id: 'Q-val-' + e.id, code: 'value_check', eventIds: [e.id], impact: kc, text: `${desc(e)}的${VALUE_FIELD_ZH[v.field] || v.field}（${typeof v.value === 'object' ? fmtQty(v.value) : v.value}）看起來不太對，可以再確認嗎？`, options: [...(v.reason === 'implausible' ? [{ label: '數字沒錯', value: 'confirm' }] : []), { label: '先不算這個數字', value: 'unknown' }], input: 'correction' }) }
+    if (e.flags.unknownFood) qs.push({ id: 'Q-food-' + e.id, code: 'unknown_food', eventIds: [e.id], impact: 0, text: `「${e.flags.unknownFood.noun}」不在食物清單裡，確定有給${e.pet || '牠'}吃嗎？（熱量需要包裝或標示，不會自動猜）`, options: [{ label: '有吃，先記下', value: 'confirm' }, { label: '不是餵食', value: 'not_food' }] })
     if (e.flags.petUnknown) qs.push({ id: 'Q-pet-' + e.id, code: 'pet_unknown', eventIds: [e.id], impact: kc, text: `這筆${desc(e)}是給哪一隻？`, options: state.pets.map(p => ({ label: p, value: p })) })
     if (e.eatenBasis === 'served_or_eaten_unknown') qs.push({ id: 'Q-se-' + e.id, code: 'served_or_eaten', eventIds: [e.id], impact: kc, text: `${desc(e)} ${fmtQty(e.eatenStated)} 是放進碗裡的量，還是已經吃下去的量？`, options: [{ label: '放進碗裡的量', value: 'served' }, { label: '吃下去的量', value: 'eaten' }] })
-    if (e.status === 'quantity_unknown' && !e.flags.conflict) qs.push({ id: 'Q-qty-' + e.id, code: 'quantity_unknown', eventIds: [e.id], impact: 0, text: `${desc(e)}大概吃了多少？`, options: [], input: 'quantity' })
-    if (e.status === 'confirmed' && e.kcal == null && e.kcalReason === 'label_basis') qs.push({ id: 'Q-lb-' + e.id, code: 'label_basis', eventIds: [e.id], impact: 0, text: `${desc(e)}的熱量標示是以克計，請問一${e.eaten.unit}大約幾克？`, options: [], input: 'grams_per_unit' })
+    if (e.status === 'confirmed' && e.intake === 'unknown') qs.push({ id: 'Q-qty-' + e.id, code: 'quantity_unknown', eventIds: [e.id], impact: 0, text: `${desc(e)}大概吃了多少？`, options: [], input: 'quantity' })
+    if (e.status === 'confirmed' && e.kcalStatus === 'unverified') qs.push({ id: 'Q-lc-' + e.id, code: 'label_check', eventIds: [e.id], impact: kc, text: `照片辨識到${desc(e)}每${e.label.per === 'unit' ? (e.label.unit || '份') : e.label.per === 'kg' ? '公斤' : '100 克'} ${e.label.kcal} 大卡，和包裝上一樣嗎？`, options: [{ label: '一樣', value: 'confirm' }, { label: '不一樣', value: 'wrong' }] })
+    if (e.status === 'confirmed' && e.intake === 'estimated' && !e.intakeAsked) qs.push({ id: 'Q-intake-' + e.id, code: 'intake_check', eventIds: [e.id], impact: 0, text: `${desc(e)} ${fmtQty(e.estimate)} 後來吃完了嗎？（沒回答也沒關係，會先記成估計）`, options: [{ label: '吃完了', value: 'all' }, { label: '剩一些', value: 'some' }, { label: '還不知道', value: 'unknown' }] })
+    if (e.status === 'confirmed' && e.kcal == null && e.kcalReason === 'label_basis') qs.push({ id: 'Q-lb-' + e.id, code: 'label_basis', eventIds: [e.id], impact: 0, text: `${desc(e)}的熱量標示是以克計，請問一${(e.eaten || e.estimate).unit}大約幾克？`, options: [], input: 'grams_per_unit' })
     if (e.status === 'confirmed' && e.kcal == null && e.kcalReason === 'label_unknown') qs.push({ id: 'Q-lu-' + e.id, code: 'label_unknown', eventIds: [e.id], impact: 0, text: `${desc(e)}包裝上的熱量是多少？（可拍包裝）`, options: [], input: 'label' })
   }
   const uniq = []; const ids = new Set()
   for (const q of qs) if (!ids.has(q.id)) { ids.add(q.id); uniq.push(q) }
   return uniq.sort((a, b) => (PRIORITY[b.code] - PRIORITY[a.code]) || (b.impact - a.impact))
 }
+
+const VALUE_FIELD_ZH = { given: '份量', served: '投放量', eatenStated: '吃下的量', ratio: '吃的比例', leftover: '剩下的量', label: '熱量標示' }
 
 /* ---------- 回答問題（按鈕或訊息） ---------- */
 function answer (state, qid, value, ex) {
@@ -342,9 +388,53 @@ function answer (state, qid, value, ex) {
     for (const id of q.eventIds) { const e = ev(id); const amb = e.flags.targetAmbiguous; delete e.flags.targetAmbiguous; if (id === value) { if (amb.leftover) e.leftover = amb.leftover; if (amb.ratio != null) e.ratio = amb.ratio } }
   } else if (q.code === 'pet_unknown') { const e = ev(q.eventIds[0]); e.pet = value; delete e.flags.petUnknown } else if (q.code === 'quantity_unknown') { const e = ev(q.eventIds[0]); e.given = value } else if (q.code === 'label_basis') {
     const e = ev(q.eventIds[0]); e.label = { ...e.label, gramsPerUnit: value }; e.history.push({ field: 'gramsPerUnit', to: value, msgId })
-  } else if (q.code === 'label_unknown') { const e = ev(q.eventIds[0]); e.label = value }
+  } else if (q.code === 'label_unknown') { const e = ev(q.eventIds[0]); e.label = value } else if (q.code === 'intake_check') {
+    const e = ev(q.eventIds[0])
+    if (value === 'all') e.ratio = 1; else if (value === 'some') e.leftover = 'unknown'; else if (value === 'unknown') e.intakeAsked = true; else return false
+    e.history.push({ field: 'intake', answer: value, msgId })
+  } else if (q.code === 'label_check') {
+    const e = ev(q.eventIds[0])
+    if (value === 'confirm') e.label = { ...e.label, userChecked: true }; else if (value === 'wrong') e.label = null; else return false
+    e.history.push({ field: 'label_check', answer: value, msgId })
+  } else if (q.code === 'value_check') {
+    const e = ev(q.eventIds[0]); const v = e.flags.valueCheck
+    if (value === 'confirm' && v.reason === 'implausible') e.valueOk = true
+    else if (value === 'unknown') { if (v.field === 'label') e.label = null; else if (v.field === 'ratio') e.ratio = null; else e[v.field] = null }
+    else return false
+    e.history.push({ field: 'value_check', target: v.field, answer: value, msgId })
+  } else if (q.code === 'unknown_food') {
+    const e = ev(q.eventIds[0])
+    if (value === 'confirm') delete e.flags.unknownFood; else if (value === 'not_food') { e.lifecycle = 'retracted'; delete e.flags.unknownFood } else return false
+    e.history.push({ field: 'unknown_food', answer: value, msgId })
+  } else if (q.code === 'allocation_unknown') {
+    if (!allocate(state, ev(q.eventIds[0]), value, msgId)) return false
+  } else return false
   state.answered.push({ qid, value, msgId })
   for (const e of state.events) refresh(e)
+  return true
+}
+
+/* 共食分配（P0-5）：平均分／全給某隻／自填份量；子事件份量總和必須等於原份量（守恆），否則拒絕 */
+function allocate (state, e, value, msgId) {
+  const pets = e.flags.allocationUnknown.pets; const tot = primaryQty(e)
+  if (!tot || !(tot.value > 0)) return false
+  let shares
+  if (value === 'even') shares = Object.fromEntries(pets.map(p => [p, tot.value / pets.length]))
+  else if (typeof value === 'string' && pets.includes(value)) shares = { [value]: tot.value }
+  else if (value && typeof value === 'object') {
+    const vals = Object.values(value)
+    if (Object.keys(value).some(p => !pets.includes(p)) || vals.some(v => !(typeof v === 'number' && v >= 0))) return false
+    if (Math.abs(vals.reduce((a, b) => a + b, 0) - tot.value) > 1e-6) return false
+    shares = value
+  } else return false
+  for (const [p, v] of Object.entries(shares)) {
+    if (!(v > 0)) continue
+    const f = v / tot.value; const sc = x => x && x !== 'unknown' ? { ...x, value: round4(x.value * f) } : x
+    const c = { ...e, id: 'E' + (++state.seq), pet: p, given: sc(e.given), served: sc(e.served), eatenStated: sc(e.eatenStated), leftover: sc(e.leftover), flags: {}, evidence: [...e.evidence], relations: [{ type: 'allocated_from', eventId: e.id, share: { value: v, unit: tot.unit }, answeredBy: msgId }], history: [] }
+    state.events.push(refresh(c)); e.relations.push({ type: 'allocated_to', eventId: c.id, share: { value: v, unit: tot.unit } })
+  }
+  delete e.flags.allocationUnknown; e.lifecycle = 'allocated'
+  e.history.push({ field: 'allocation', answer: value, msgId })
   return true
 }
 
@@ -353,4 +443,4 @@ function applyMessage (state, msg) {
   return applyExtracted(state, extractMessage(msg, { pets: state.pets }))
 }
 
-module.exports = { VERSION, CFG, newState, applyMessage, applyExtracted, answer, openQuestions, eatenOf, kcalOf, refresh, visible, primaryQty }
+module.exports = { VERSION, CFG, feedDateOf, valueIssue, allocate, newState, applyMessage, applyExtracted, answer, openQuestions, eatenOf, kcalOf, refresh, visible, primaryQty }

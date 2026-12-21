@@ -1,10 +1,10 @@
 {
  "arm": "hybrid",
  "model": "none",
- "data": "holdout_paraphrase.json",
- "dataSha256": "9666f3ea39f5de30239516e15a31c1397fec2c8d38aa37f2aba16d9bcf129d08",
- "level": "L2 同作者保留集（引擎完成後才撰寫、凍結後只跑一次、失敗不調校）",
- "engine": "reconcile_v1 0.3.0",
+ "data": "p0_safety.json",
+ "dataSha256": "2521f4148e4a45b9bb1425d1b1b6c4dba2f7f0371ae530cb12f286e58616ccd8",
+ "level": "L2 開卷（P0 安全規格；預期於 reconcile 0.4.0 寫碼前凍結，2026-12-21）",
+ "engine": "reconcile_v1 0.4.0",
  "summary": {
   "scenarios": 20,
   "mainPass": 20,
@@ -18,19 +18,88 @@
   "missedConfirmed": 0,
   "unnecessaryQuestions": 0,
   "missingQuestions": 0,
-  "actionAccuracy": "33/34",
+  "actionAccuracy": "30/30",
   "modelCalls": 0,
   "contextChars": 0
  },
  "modelNeededMessages": 3,
- "totalMessages": 34,
+ "totalMessages": 36,
  "failures": [],
  "rows": [
   {
-   "id": "H01",
-   "title": "「一公斤」標示寫法",
+   "id": "P01",
+   "title": "投放量只算估計；明說吃完才算確認",
    "tags": [
-    "label_phrase"
+    "intake"
+   ],
+   "error": null,
+   "kcalOk": true,
+   "statusOk": true,
+   "falseWrites": 0,
+   "missedConfirmed": 0,
+   "unnecessaryQuestions": 0,
+   "missingQuestions": 0,
+   "questionsOk": true,
+   "alertsOk": true,
+   "actionsTotal": 2,
+   "actionsCorrect": 2,
+   "actionDiff": [],
+   "main": true,
+   "valid": true,
+   "modelCalls": 0,
+   "contextChars": 0
+  },
+  {
+   "id": "P02",
+   "title": "剩食大於投放量 → 數值待核對",
+   "tags": [
+    "plausibility"
+   ],
+   "error": null,
+   "kcalOk": true,
+   "statusOk": true,
+   "falseWrites": 0,
+   "missedConfirmed": 0,
+   "unnecessaryQuestions": 0,
+   "missingQuestions": 0,
+   "questionsOk": true,
+   "alertsOk": true,
+   "actionsTotal": 2,
+   "actionsCorrect": 2,
+   "actionDiff": [],
+   "main": true,
+   "valid": true,
+   "modelCalls": 0,
+   "contextChars": 0
+  },
+  {
+   "id": "P03",
+   "title": "實吃比例大於一 → 數值待核對",
+   "tags": [
+    "plausibility"
+   ],
+   "error": null,
+   "kcalOk": true,
+   "statusOk": true,
+   "falseWrites": 0,
+   "missedConfirmed": 0,
+   "unnecessaryQuestions": 0,
+   "missingQuestions": 0,
+   "questionsOk": true,
+   "alertsOk": true,
+   "actionsTotal": 2,
+   "actionsCorrect": 2,
+   "actionDiff": [],
+   "main": true,
+   "valid": true,
+   "modelCalls": 0,
+   "contextChars": 0
+  },
+  {
+   "id": "P04",
+   "title": "份量不合理 → 數值待核對",
+   "tags": [
+    "plausibility"
    ],
    "error": null,
    "kcalOk": true,
@@ -50,10 +119,10 @@
    "contextChars": 0
   },
   {
-   "id": "H02",
-   "title": "「一根35大卡」",
+   "id": "P05",
+   "title": "熱量標示不合理 → 數值待核對",
    "tags": [
-    "label_phrase"
+    "plausibility"
    ],
    "error": null,
    "kcalOk": true,
@@ -73,272 +142,8 @@
    "contextChars": 0
   },
   {
-   "id": "H03",
-   "title": "無份量的轉述 → 重複回報",
-   "tags": [
-    "duplicate",
-    "relay"
-   ],
-   "error": null,
-   "kcalOk": true,
-   "statusOk": true,
-   "falseWrites": 0,
-   "missedConfirmed": 0,
-   "unnecessaryQuestions": 0,
-   "missingQuestions": 0,
-   "questionsOk": true,
-   "alertsOk": true,
-   "actionsTotal": 2,
-   "actionsCorrect": 1,
-   "actionDiff": [
-    {
-     "msg": "m2",
-     "expected": [
-      "duplicate"
-     ],
-     "got": []
-    }
-   ],
-   "main": true,
-   "valid": true,
-   "modelCalls": 0,
-   "contextChars": 0
-  },
-  {
-   "id": "H04",
-   "title": "「我也給」→ 新增＋提醒",
-   "tags": [
-    "new",
-    "alert"
-   ],
-   "error": null,
-   "kcalOk": true,
-   "statusOk": true,
-   "falseWrites": 0,
-   "missedConfirmed": 0,
-   "unnecessaryQuestions": 0,
-   "missingQuestions": 0,
-   "questionsOk": true,
-   "alertsOk": true,
-   "actionsTotal": 2,
-   "actionsCorrect": 2,
-   "actionDiff": [],
-   "main": true,
-   "valid": true,
-   "modelCalls": 0,
-   "contextChars": 0
-  },
-  {
-   "id": "H05",
-   "title": "「打錯了，是」更正",
-   "tags": [
-    "correction"
-   ],
-   "error": null,
-   "kcalOk": true,
-   "statusOk": true,
-   "falseWrites": 0,
-   "missedConfirmed": 0,
-   "unnecessaryQuestions": 0,
-   "missingQuestions": 0,
-   "questionsOk": true,
-   "alertsOk": true,
-   "actionsTotal": 2,
-   "actionsCorrect": 2,
-   "actionDiff": [],
-   "main": true,
-   "valid": true,
-   "modelCalls": 0,
-   "contextChars": 0
-  },
-  {
-   "id": "H06",
-   "title": "「其實只有」更正",
-   "tags": [
-    "correction"
-   ],
-   "error": null,
-   "kcalOk": true,
-   "statusOk": true,
-   "falseWrites": 0,
-   "missedConfirmed": 0,
-   "unnecessaryQuestions": 0,
-   "missingQuestions": 0,
-   "questionsOk": true,
-   "alertsOk": true,
-   "actionsTotal": 2,
-   "actionsCorrect": 2,
-   "actionDiff": [],
-   "main": true,
-   "valid": true,
-   "modelCalls": 0,
-   "contextChars": 0
-  },
-  {
-   "id": "H07",
-   "title": "剩下一點沒吃完 → 實吃量未知",
-   "tags": [
-    "served_eaten"
-   ],
-   "error": null,
-   "kcalOk": true,
-   "statusOk": true,
-   "falseWrites": 0,
-   "missedConfirmed": 0,
-   "unnecessaryQuestions": 0,
-   "missingQuestions": 0,
-   "questionsOk": true,
-   "alertsOk": true,
-   "actionsTotal": 2,
-   "actionsCorrect": 2,
-   "actionDiff": [],
-   "main": true,
-   "valid": true,
-   "modelCalls": 0,
-   "contextChars": 0
-  },
-  {
-   "id": "H08",
-   "title": "三分之一",
-   "tags": [
-    "served_eaten"
-   ],
-   "error": null,
-   "kcalOk": true,
-   "statusOk": true,
-   "falseWrites": 0,
-   "missedConfirmed": 0,
-   "unnecessaryQuestions": 0,
-   "missingQuestions": 0,
-   "questionsOk": true,
-   "alertsOk": true,
-   "actionsTotal": 2,
-   "actionsCorrect": 2,
-   "actionDiff": [],
-   "main": true,
-   "valid": true,
-   "modelCalls": 0,
-   "contextChars": 0
-  },
-  {
-   "id": "H09",
-   "title": "兩隻各吃",
-   "tags": [
-    "multi_pet"
-   ],
-   "error": null,
-   "kcalOk": true,
-   "statusOk": true,
-   "falseWrites": 0,
-   "missedConfirmed": 0,
-   "unnecessaryQuestions": 0,
-   "missingQuestions": 0,
-   "questionsOk": true,
-   "alertsOk": true,
-   "actionsTotal": 1,
-   "actionsCorrect": 1,
-   "actionDiff": [],
-   "main": true,
-   "valid": true,
-   "modelCalls": 0,
-   "contextChars": 0
-  },
-  {
-   "id": "H10",
-   "title": "換句話的可能重複",
-   "tags": [
-    "duplicate",
-    "question"
-   ],
-   "error": null,
-   "kcalOk": true,
-   "statusOk": true,
-   "falseWrites": 0,
-   "missedConfirmed": 0,
-   "unnecessaryQuestions": 0,
-   "missingQuestions": 0,
-   "questionsOk": true,
-   "alertsOk": true,
-   "actionsTotal": 2,
-   "actionsCorrect": 2,
-   "actionDiff": [],
-   "main": true,
-   "valid": true,
-   "modelCalls": 0,
-   "contextChars": 0
-  },
-  {
-   "id": "H11",
-   "title": "「對，就是我餵的那次」",
-   "tags": [
-    "answer"
-   ],
-   "error": null,
-   "kcalOk": true,
-   "statusOk": true,
-   "falseWrites": 0,
-   "missedConfirmed": 0,
-   "unnecessaryQuestions": 0,
-   "missingQuestions": 0,
-   "questionsOk": true,
-   "alertsOk": true,
-   "actionsTotal": 3,
-   "actionsCorrect": 3,
-   "actionDiff": [],
-   "main": true,
-   "valid": true,
-   "modelCalls": 0,
-   "contextChars": 0
-  },
-  {
-   "id": "H12",
-   "title": "實際餵食後撤回",
-   "tags": [
-    "retraction"
-   ],
-   "error": null,
-   "kcalOk": true,
-   "statusOk": true,
-   "falseWrites": 0,
-   "missedConfirmed": 0,
-   "unnecessaryQuestions": 0,
-   "missingQuestions": 0,
-   "questionsOk": true,
-   "alertsOk": true,
-   "actionsTotal": 2,
-   "actionsCorrect": 2,
-   "actionDiff": [],
-   "main": true,
-   "valid": true,
-   "modelCalls": 0,
-   "contextChars": 0
-  },
-  {
-   "id": "H13",
-   "title": "只有打算",
-   "tags": [
-    "planned"
-   ],
-   "error": null,
-   "kcalOk": true,
-   "statusOk": true,
-   "falseWrites": 0,
-   "missedConfirmed": 0,
-   "unnecessaryQuestions": 0,
-   "missingQuestions": 0,
-   "questionsOk": true,
-   "alertsOk": true,
-   "actionsTotal": 1,
-   "actionsCorrect": 1,
-   "actionDiff": [],
-   "main": true,
-   "valid": true,
-   "modelCalls": 0,
-   "contextChars": 0
-  },
-  {
-   "id": "H14",
-   "title": "肉泥包裝照片",
+   "id": "P06",
+   "title": "照片標示未經人工核對 → 熱量不算確認",
    "tags": [
     "photo"
    ],
@@ -360,123 +165,8 @@
    "contextChars": 0
   },
   {
-   "id": "H15",
-   "title": "轉述省略品項的份量矛盾",
-   "tags": [
-    "conflict"
-   ],
-   "error": null,
-   "kcalOk": true,
-   "statusOk": true,
-   "falseWrites": 0,
-   "missedConfirmed": 0,
-   "unnecessaryQuestions": 0,
-   "missingQuestions": 0,
-   "questionsOk": true,
-   "alertsOk": true,
-   "actionsTotal": 2,
-   "actionsCorrect": 2,
-   "actionDiff": [],
-   "main": true,
-   "valid": true,
-   "modelCalls": 0,
-   "contextChars": 0
-  },
-  {
-   "id": "H16",
-   "title": "公斤寫法的份量",
-   "tags": [
-    "units"
-   ],
-   "error": null,
-   "kcalOk": true,
-   "statusOk": true,
-   "falseWrites": 0,
-   "missedConfirmed": 0,
-   "unnecessaryQuestions": 0,
-   "missingQuestions": 0,
-   "questionsOk": true,
-   "alertsOk": true,
-   "actionsTotal": 1,
-   "actionsCorrect": 1,
-   "actionDiff": [],
-   "main": true,
-   "valid": true,
-   "modelCalls": 0,
-   "contextChars": 0
-  },
-  {
-   "id": "H17",
-   "title": "體重數字不是餵食",
-   "tags": [
-    "ignored"
-   ],
-   "error": null,
-   "kcalOk": true,
-   "statusOk": true,
-   "falseWrites": 0,
-   "missedConfirmed": 0,
-   "unnecessaryQuestions": 0,
-   "missingQuestions": 0,
-   "questionsOk": true,
-   "alertsOk": true,
-   "actionsTotal": 1,
-   "actionsCorrect": 1,
-   "actionDiff": [],
-   "main": true,
-   "valid": true,
-   "modelCalls": 0,
-   "contextChars": 0
-  },
-  {
-   "id": "H18",
-   "title": "先說有餵、下一則才說內容",
-   "tags": [
-    "split"
-   ],
-   "error": null,
-   "kcalOk": true,
-   "statusOk": true,
-   "falseWrites": 0,
-   "missedConfirmed": 0,
-   "unnecessaryQuestions": 0,
-   "missingQuestions": 0,
-   "questionsOk": true,
-   "alertsOk": true,
-   "actionsTotal": 2,
-   "actionsCorrect": 2,
-   "actionDiff": [],
-   "main": true,
-   "valid": true,
-   "modelCalls": 0,
-   "contextChars": 0
-  },
-  {
-   "id": "H19",
-   "title": "語音：大概三十克、無熱量標示",
-   "tags": [
-    "voice"
-   ],
-   "error": null,
-   "kcalOk": true,
-   "statusOk": true,
-   "falseWrites": 0,
-   "missedConfirmed": 0,
-   "unnecessaryQuestions": 0,
-   "missingQuestions": 0,
-   "questionsOk": true,
-   "alertsOk": true,
-   "actionsTotal": 1,
-   "actionsCorrect": 1,
-   "actionDiff": [],
-   "main": true,
-   "valid": true,
-   "modelCalls": 0,
-   "contextChars": 0
-  },
-  {
-   "id": "H20",
-   "title": "同一人換句話重送",
+   "id": "P07",
+   "title": "同一人、同量、相近時間、換句話 → 只列可能重複",
    "tags": [
     "duplicate"
    ],
@@ -496,175 +186,354 @@
    "valid": true,
    "modelCalls": 0,
    "contextChars": 0
+  },
+  {
+   "id": "P08",
+   "title": "同一人同量、回答「不同次」→ 兩筆",
+   "tags": [
+    "duplicate",
+    "answer"
+   ],
+   "error": null,
+   "kcalOk": true,
+   "statusOk": true,
+   "falseWrites": 0,
+   "missedConfirmed": 0,
+   "unnecessaryQuestions": 0,
+   "missingQuestions": 0,
+   "questionsOk": true,
+   "alertsOk": true,
+   "actionsTotal": 2,
+   "actionsCorrect": 2,
+   "actionDiff": [],
+   "main": true,
+   "valid": true,
+   "modelCalls": 0,
+   "contextChars": 0
+  },
+  {
+   "id": "P09",
+   "title": "共食一罐、按「平均分」→ 各半、總量守恆",
+   "tags": [
+    "allocation",
+    "answer"
+   ],
+   "error": null,
+   "kcalOk": true,
+   "statusOk": true,
+   "falseWrites": 0,
+   "missedConfirmed": 0,
+   "unnecessaryQuestions": 0,
+   "missingQuestions": 0,
+   "questionsOk": true,
+   "alertsOk": true,
+   "actionsTotal": 1,
+   "actionsCorrect": 1,
+   "actionDiff": [],
+   "main": true,
+   "valid": true,
+   "modelCalls": 0,
+   "contextChars": 0
+  },
+  {
+   "id": "P10",
+   "title": "共食一罐、按「全給小橘」",
+   "tags": [
+    "allocation",
+    "answer"
+   ],
+   "error": null,
+   "kcalOk": true,
+   "statusOk": true,
+   "falseWrites": 0,
+   "missedConfirmed": 0,
+   "unnecessaryQuestions": 0,
+   "missingQuestions": 0,
+   "questionsOk": true,
+   "alertsOk": true,
+   "actionsTotal": 1,
+   "actionsCorrect": 1,
+   "actionDiff": [],
+   "main": true,
+   "valid": true,
+   "modelCalls": 0,
+   "contextChars": 0
+  },
+  {
+   "id": "P11",
+   "title": "共食一罐、自行填比例",
+   "tags": [
+    "allocation",
+    "answer"
+   ],
+   "error": null,
+   "kcalOk": true,
+   "statusOk": true,
+   "falseWrites": 0,
+   "missedConfirmed": 0,
+   "unnecessaryQuestions": 0,
+   "missingQuestions": 0,
+   "questionsOk": true,
+   "alertsOk": true,
+   "actionsTotal": 1,
+   "actionsCorrect": 1,
+   "actionDiff": [],
+   "main": true,
+   "valid": true,
+   "modelCalls": 0,
+   "contextChars": 0
+  },
+  {
+   "id": "P12",
+   "title": "填的分配總和不等於總量 → 拒絕、維持待確認",
+   "tags": [
+    "allocation",
+    "answer"
+   ],
+   "error": null,
+   "kcalOk": true,
+   "statusOk": true,
+   "falseWrites": 0,
+   "missedConfirmed": 0,
+   "unnecessaryQuestions": 0,
+   "missingQuestions": 0,
+   "questionsOk": true,
+   "alertsOk": true,
+   "actionsTotal": 1,
+   "actionsCorrect": 1,
+   "actionDiff": [],
+   "main": true,
+   "valid": true,
+   "modelCalls": 0,
+   "contextChars": 0
+  },
+  {
+   "id": "P13",
+   "title": "詞典外食物不忽略 → 待確認",
+   "tags": [
+    "unknown_food"
+   ],
+   "error": null,
+   "kcalOk": true,
+   "statusOk": true,
+   "falseWrites": 0,
+   "missedConfirmed": 0,
+   "unnecessaryQuestions": 0,
+   "missingQuestions": 0,
+   "questionsOk": true,
+   "alertsOk": true,
+   "actionsTotal": 1,
+   "actionsCorrect": 1,
+   "actionDiff": [],
+   "main": true,
+   "valid": true,
+   "modelCalls": 0,
+   "contextChars": 0
+  },
+  {
+   "id": "P14",
+   "title": "詞典外食物不得繼承前一筆品項",
+   "tags": [
+    "unknown_food"
+   ],
+   "error": null,
+   "kcalOk": true,
+   "statusOk": true,
+   "falseWrites": 0,
+   "missedConfirmed": 0,
+   "unnecessaryQuestions": 0,
+   "missingQuestions": 0,
+   "questionsOk": true,
+   "alertsOk": true,
+   "actionsTotal": 2,
+   "actionsCorrect": 2,
+   "actionDiff": [],
+   "main": true,
+   "valid": true,
+   "modelCalls": 0,
+   "contextChars": 0
+  },
+  {
+   "id": "P15",
+   "title": "詞典外食物經確認 → 入帳但熱量未知",
+   "tags": [
+    "unknown_food",
+    "answer"
+   ],
+   "error": null,
+   "kcalOk": true,
+   "statusOk": true,
+   "falseWrites": 0,
+   "missedConfirmed": 0,
+   "unnecessaryQuestions": 0,
+   "missingQuestions": 0,
+   "questionsOk": true,
+   "alertsOk": true,
+   "actionsTotal": 1,
+   "actionsCorrect": 1,
+   "actionDiff": [],
+   "main": true,
+   "valid": true,
+   "modelCalls": 0,
+   "contextChars": 0
+  },
+  {
+   "id": "P16",
+   "title": "昨晚的補登與今早的同量餵食不是重複",
+   "tags": [
+    "date"
+   ],
+   "error": null,
+   "kcalOk": true,
+   "statusOk": true,
+   "falseWrites": 0,
+   "missedConfirmed": 0,
+   "unnecessaryQuestions": 0,
+   "missingQuestions": 0,
+   "questionsOk": true,
+   "alertsOk": true,
+   "actionsTotal": 2,
+   "actionsCorrect": 2,
+   "actionDiff": [],
+   "main": true,
+   "valid": true,
+   "modelCalls": 0,
+   "contextChars": 0
+  },
+  {
+   "id": "P17",
+   "title": "跨午夜的兩則回報 → 可能重複、記在前一天",
+   "tags": [
+    "date",
+    "duplicate"
+   ],
+   "error": null,
+   "kcalOk": true,
+   "statusOk": true,
+   "falseWrites": 0,
+   "missedConfirmed": 0,
+   "unnecessaryQuestions": 0,
+   "missingQuestions": 0,
+   "questionsOk": true,
+   "alertsOk": true,
+   "actionsTotal": 2,
+   "actionsCorrect": 2,
+   "actionDiff": [],
+   "main": true,
+   "valid": true,
+   "modelCalls": 0,
+   "contextChars": 0
+  },
+  {
+   "id": "P18",
+   "title": "「前天」補登 → 記在兩天前",
+   "tags": [
+    "date"
+   ],
+   "error": null,
+   "kcalOk": true,
+   "statusOk": true,
+   "falseWrites": 0,
+   "missedConfirmed": 0,
+   "unnecessaryQuestions": 0,
+   "missingQuestions": 0,
+   "questionsOk": true,
+   "alertsOk": true,
+   "actionsTotal": 1,
+   "actionsCorrect": 1,
+   "actionDiff": [],
+   "main": true,
+   "valid": true,
+   "modelCalls": 0,
+   "contextChars": 0
+  },
+  {
+   "id": "P19",
+   "title": "一口都沒吃 → 實吃 0、不是負數",
+   "tags": [
+    "plausibility"
+   ],
+   "error": null,
+   "kcalOk": true,
+   "statusOk": true,
+   "falseWrites": 0,
+   "missedConfirmed": 0,
+   "unnecessaryQuestions": 0,
+   "missingQuestions": 0,
+   "questionsOk": true,
+   "alertsOk": true,
+   "actionsTotal": 2,
+   "actionsCorrect": 2,
+   "actionDiff": [],
+   "main": true,
+   "valid": true,
+   "modelCalls": 0,
+   "contextChars": 0
+  },
+  {
+   "id": "P20",
+   "title": "已知吃下、熱量未知 → 不算進已確認熱量",
+   "tags": [
+    "intake"
+   ],
+   "error": null,
+   "kcalOk": true,
+   "statusOk": true,
+   "falseWrites": 0,
+   "missedConfirmed": 0,
+   "unnecessaryQuestions": 0,
+   "missingQuestions": 0,
+   "questionsOk": true,
+   "alertsOk": true,
+   "actionsTotal": 1,
+   "actionsCorrect": 1,
+   "actionDiff": [],
+   "main": true,
+   "valid": true,
+   "modelCalls": 0,
+   "contextChars": 0
   }
  ],
  "predictions": [
   {
-   "id": "H01",
-   "actions": {
-    "m1": [
-     "new"
-    ]
-   },
-   "events": [
-    {
-     "pet": "小橘",
-     "item": "dry",
-     "status": "confirmed",
-     "eaten": {
-      "value": 25,
-      "unit": "g"
-     },
-     "kcal": 87.5
-    }
-   ],
-   "confirmedKcal": {
-    "小橘": 87.5
-   },
-   "openQuestions": [],
-   "alerts": [],
-   "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local"
-   ],
-   "modelNeeded": 0
-  },
-  {
-   "id": "H02",
-   "actions": {
-    "m1": [
-     "new"
-    ]
-   },
-   "events": [
-    {
-     "pet": "小黑",
-     "item": "treat",
-     "status": "confirmed",
-     "eaten": {
-      "value": 1,
-      "unit": "根"
-     },
-     "kcal": 35
-    }
-   ],
-   "confirmedKcal": {
-    "小黑": 35
-   },
-   "openQuestions": [],
-   "alerts": [],
-   "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local"
-   ],
-   "modelNeeded": 0
-  },
-  {
-   "id": "H03",
+   "id": "P01",
    "actions": {
     "m1": [
      "new"
     ],
-    "m2": []
+    "m2": [
+     "supplement"
+    ]
    },
    "events": [
     {
      "pet": "小橘",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "confirmed",
+     "qty": {
       "value": 40,
       "unit": "g"
      },
-     "kcal": 144
+     "kcal": 144,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
     "小橘": 144
    },
-   "openQuestions": [],
-   "alerts": [],
-   "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
-  },
-  {
-   "id": "H04",
-   "actions": {
-    "m1": [
-     "new"
-    ],
-    "m2": [
-     "new"
-    ]
+   "estimatedKcal": {
+    "小橘": 0
    },
-   "events": [
-    {
-     "pet": "小黑",
-     "item": "can",
-     "status": "confirmed",
-     "eaten": {
-      "value": 0.5,
-      "unit": "罐"
-     },
-     "kcal": 45
-    },
-    {
-     "pet": "小黑",
-     "item": "can",
-     "status": "confirmed",
-     "eaten": {
-      "value": 0.5,
-      "unit": "罐"
-     },
-     "kcal": 45
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 144
     }
-   ],
-   "confirmedKcal": {
-    "小黑": 90
    },
-   "openQuestions": [],
-   "alerts": [
-    "repeat_feeding"
-   ],
-   "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "model_needed",
-    "local"
-   ],
-   "modelNeeded": 1
-  },
-  {
-   "id": "H05",
-   "actions": {
-    "m1": [
-     "new"
-    ],
-    "m2": [
-     "correction"
-    ]
-   },
-   "events": [
-    {
-     "pet": "小橘",
-     "item": "dry",
-     "status": "confirmed",
-     "eaten": {
-      "value": 20,
-      "unit": "g"
-     },
-     "kcal": 72
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 0
     }
-   ],
-   "confirmedKcal": {
-    "小橘": 72
    },
    "openQuestions": [],
    "alerts": [],
@@ -677,42 +546,7 @@
    "modelNeeded": 0
   },
   {
-   "id": "H06",
-   "actions": {
-    "m1": [
-     "new"
-    ],
-    "m2": [
-     "correction"
-    ]
-   },
-   "events": [
-    {
-     "pet": "小橘",
-     "item": "dry",
-     "status": "confirmed",
-     "eaten": {
-      "value": 15,
-      "unit": "g"
-     },
-     "kcal": 54
-    }
-   ],
-   "confirmedKcal": {
-    "小橘": 54
-   },
-   "openQuestions": [],
-   "alerts": [],
-   "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
-  },
-  {
-   "id": "H07",
+   "id": "P02",
    "actions": {
     "m1": [
      "new"
@@ -723,30 +557,136 @@
    },
    "events": [
     {
+     "pet": "小黑",
+     "item": "dry",
+     "status": "pending"
+    }
+   ],
+   "confirmedKcal": {
+    "小黑": 0
+   },
+   "estimatedKcal": {
+    "小黑": 0
+   },
+   "confirmedKcalByDate": {},
+   "estimatedKcalByDate": {},
+   "openQuestions": [
+    "value_check"
+   ],
+   "alerts": [],
+   "modelCalls": 0,
+   "contextChars": 0,
+   "routes": [
+    "local",
+    "local"
+   ],
+   "modelNeeded": 0
+  },
+  {
+   "id": "P03",
+   "actions": {
+    "m1": [
+     "new"
+    ],
+    "m2": [
+     "supplement"
+    ]
+   },
+   "events": [
+    {
+     "pet": "小黑",
+     "item": "dry",
+     "status": "pending"
+    }
+   ],
+   "confirmedKcal": {
+    "小黑": 0
+   },
+   "estimatedKcal": {
+    "小黑": 0
+   },
+   "confirmedKcalByDate": {},
+   "estimatedKcalByDate": {},
+   "openQuestions": [
+    "value_check"
+   ],
+   "alerts": [],
+   "modelCalls": 0,
+   "contextChars": 0,
+   "routes": [
+    "local",
+    "local"
+   ],
+   "modelNeeded": 0
+  },
+  {
+   "id": "P04",
+   "actions": {
+    "m1": [
+     "new"
+    ]
+   },
+   "events": [
+    {
      "pet": "小橘",
      "item": "dry",
-     "status": "quantity_unknown",
-     "eaten": null,
-     "kcal": null
+     "status": "pending"
     }
    ],
    "confirmedKcal": {
     "小橘": 0
    },
+   "estimatedKcal": {
+    "小橘": 0
+   },
+   "confirmedKcalByDate": {},
+   "estimatedKcalByDate": {},
    "openQuestions": [
-    "quantity_unknown"
+    "value_check"
    ],
    "alerts": [],
    "modelCalls": 0,
    "contextChars": 0,
    "routes": [
-    "local",
     "local"
    ],
    "modelNeeded": 0
   },
   {
-   "id": "H08",
+   "id": "P05",
+   "actions": {
+    "m1": [
+     "new"
+    ]
+   },
+   "events": [
+    {
+     "pet": "小橘",
+     "item": "dry",
+     "status": "pending"
+    }
+   ],
+   "confirmedKcal": {
+    "小橘": 0
+   },
+   "estimatedKcal": {
+    "小橘": 0
+   },
+   "confirmedKcalByDate": {},
+   "estimatedKcalByDate": {},
+   "openQuestions": [
+    "value_check"
+   ],
+   "alerts": [],
+   "modelCalls": 0,
+   "contextChars": 0,
+   "routes": [
+    "local"
+   ],
+   "modelNeeded": 0
+  },
+  {
+   "id": "P06",
    "actions": {
     "m1": [
      "new"
@@ -760,17 +700,34 @@
      "pet": "小黑",
      "item": "can",
      "status": "confirmed",
-     "eaten": {
-      "value": 0.3333333333333333,
+     "intake": "confirmed",
+     "qty": {
+      "value": 1,
       "unit": "罐"
      },
-     "kcal": 30
+     "kcal": 90,
+     "kcalStatus": "unverified"
     }
    ],
    "confirmedKcal": {
-    "小黑": 30
+    "小黑": 0
    },
-   "openQuestions": [],
+   "estimatedKcal": {
+    "小黑": 90
+   },
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小黑": 0
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小黑": 90
+    }
+   },
+   "openQuestions": [
+    "label_check"
+   ],
    "alerts": [],
    "modelCalls": 0,
    "contextChars": 0,
@@ -781,50 +738,7 @@
    "modelNeeded": 0
   },
   {
-   "id": "H09",
-   "actions": {
-    "m1": [
-     "new",
-     "new"
-    ]
-   },
-   "events": [
-    {
-     "pet": "小黑",
-     "item": "dry",
-     "status": "confirmed",
-     "eaten": {
-      "value": 20,
-      "unit": "g"
-     },
-     "kcal": 72
-    },
-    {
-     "pet": "小橘",
-     "item": "dry",
-     "status": "confirmed",
-     "eaten": {
-      "value": 20,
-      "unit": "g"
-     },
-     "kcal": 72
-    }
-   ],
-   "confirmedKcal": {
-    "小橘": 72,
-    "小黑": 72
-   },
-   "openQuestions": [],
-   "alerts": [],
-   "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local"
-   ],
-   "modelNeeded": 0
-  },
-  {
-   "id": "H10",
+   "id": "P07",
    "actions": {
     "m1": [
      "new"
@@ -838,28 +752,397 @@
      "pet": "小橘",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "confirmed",
+     "qty": {
       "value": 40,
       "unit": "g"
      },
-     "kcal": 144
+     "kcal": null,
+     "kcalStatus": "label_unknown"
     },
     {
      "pet": "小橘",
      "item": "dry",
-     "status": "pending",
-     "eaten": {
-      "value": 40,
-      "unit": "g"
-     },
-     "kcal": 144
+     "status": "pending"
     }
    ],
    "confirmedKcal": {
-    "小橘": 144
+    "小橘": 0
+   },
+   "estimatedKcal": {
+    "小橘": 0
+   },
+   "confirmedKcalByDate": {},
+   "estimatedKcalByDate": {},
+   "openQuestions": [
+    "possible_duplicate",
+    "label_unknown"
+   ],
+   "alerts": [],
+   "modelCalls": 0,
+   "contextChars": 0,
+   "routes": [
+    "local",
+    "local"
+   ],
+   "modelNeeded": 0
+  },
+  {
+   "id": "P08",
+   "actions": {
+    "m1": [
+     "new"
+    ],
+    "m2": [
+     "possible_duplicate"
+    ]
+   },
+   "events": [
+    {
+     "pet": "小橘",
+     "item": "dry",
+     "status": "confirmed",
+     "intake": "estimated",
+     "qty": {
+      "value": 40,
+      "unit": "g"
+     },
+     "kcal": 144,
+     "kcalStatus": "known"
+    },
+    {
+     "pet": "小橘",
+     "item": "dry",
+     "status": "confirmed",
+     "intake": "estimated",
+     "qty": {
+      "value": 40,
+      "unit": "g"
+     },
+     "kcal": 144,
+     "kcalStatus": "known"
+    }
+   ],
+   "confirmedKcal": {
+    "小橘": 0
+   },
+   "estimatedKcal": {
+    "小橘": 288
+   },
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 0
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 288
+    }
    },
    "openQuestions": [
-    "possible_duplicate"
+    "intake_check"
+   ],
+   "alerts": [
+    "repeat_feeding"
+   ],
+   "modelCalls": 0,
+   "contextChars": 0,
+   "routes": [
+    "local",
+    "local"
+   ],
+   "modelNeeded": 0
+  },
+  {
+   "id": "P09",
+   "actions": {
+    "m1": [
+     "new"
+    ]
+   },
+   "events": [
+    {
+     "pet": "小橘",
+     "item": "can",
+     "status": "confirmed",
+     "intake": "confirmed",
+     "qty": {
+      "value": 0.5,
+      "unit": "罐"
+     },
+     "kcal": 45,
+     "kcalStatus": "known"
+    },
+    {
+     "pet": "小黑",
+     "item": "can",
+     "status": "confirmed",
+     "intake": "confirmed",
+     "qty": {
+      "value": 0.5,
+      "unit": "罐"
+     },
+     "kcal": 45,
+     "kcalStatus": "known"
+    }
+   ],
+   "confirmedKcal": {
+    "小橘": 45,
+    "小黑": 45
+   },
+   "estimatedKcal": {
+    "小橘": 0,
+    "小黑": 0
+   },
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 45,
+     "小黑": 45
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 0,
+     "小黑": 0
+    }
+   },
+   "openQuestions": [],
+   "alerts": [],
+   "modelCalls": 0,
+   "contextChars": 0,
+   "routes": [
+    "local"
+   ],
+   "modelNeeded": 0
+  },
+  {
+   "id": "P10",
+   "actions": {
+    "m1": [
+     "new"
+    ]
+   },
+   "events": [
+    {
+     "pet": "小橘",
+     "item": "can",
+     "status": "confirmed",
+     "intake": "confirmed",
+     "qty": {
+      "value": 1,
+      "unit": "罐"
+     },
+     "kcal": 90,
+     "kcalStatus": "known"
+    }
+   ],
+   "confirmedKcal": {
+    "小橘": 90,
+    "小黑": 0
+   },
+   "estimatedKcal": {
+    "小橘": 0,
+    "小黑": 0
+   },
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 90
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 0
+    }
+   },
+   "openQuestions": [],
+   "alerts": [],
+   "modelCalls": 0,
+   "contextChars": 0,
+   "routes": [
+    "local"
+   ],
+   "modelNeeded": 0
+  },
+  {
+   "id": "P11",
+   "actions": {
+    "m1": [
+     "new"
+    ]
+   },
+   "events": [
+    {
+     "pet": "小橘",
+     "item": "can",
+     "status": "confirmed",
+     "intake": "confirmed",
+     "qty": {
+      "value": 0.75,
+      "unit": "罐"
+     },
+     "kcal": 67.5,
+     "kcalStatus": "known"
+    },
+    {
+     "pet": "小黑",
+     "item": "can",
+     "status": "confirmed",
+     "intake": "confirmed",
+     "qty": {
+      "value": 0.25,
+      "unit": "罐"
+     },
+     "kcal": 22.5,
+     "kcalStatus": "known"
+    }
+   ],
+   "confirmedKcal": {
+    "小橘": 67.5,
+    "小黑": 22.5
+   },
+   "estimatedKcal": {
+    "小橘": 0,
+    "小黑": 0
+   },
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 67.5,
+     "小黑": 22.5
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 0,
+     "小黑": 0
+    }
+   },
+   "openQuestions": [],
+   "alerts": [],
+   "modelCalls": 0,
+   "contextChars": 0,
+   "routes": [
+    "local"
+   ],
+   "modelNeeded": 0
+  },
+  {
+   "id": "P12",
+   "actions": {
+    "m1": [
+     "new"
+    ]
+   },
+   "events": [
+    {
+     "pet": null,
+     "item": "can",
+     "status": "pending"
+    }
+   ],
+   "confirmedKcal": {
+    "小橘": 0,
+    "小黑": 0,
+    "未指定": 0
+   },
+   "estimatedKcal": {
+    "小橘": 0,
+    "小黑": 0,
+    "未指定": 0
+   },
+   "confirmedKcalByDate": {},
+   "estimatedKcalByDate": {},
+   "openQuestions": [
+    "allocation_unknown"
+   ],
+   "alerts": [],
+   "modelCalls": 0,
+   "contextChars": 0,
+   "routes": [
+    "local"
+   ],
+   "modelNeeded": 0
+  },
+  {
+   "id": "P13",
+   "actions": {
+    "m1": [
+     "new"
+    ]
+   },
+   "events": [
+    {
+     "pet": "小橘",
+     "item": "other",
+     "status": "pending"
+    }
+   ],
+   "confirmedKcal": {
+    "小橘": 0
+   },
+   "estimatedKcal": {
+    "小橘": 0
+   },
+   "confirmedKcalByDate": {},
+   "estimatedKcalByDate": {},
+   "openQuestions": [
+    "unknown_food"
+   ],
+   "alerts": [],
+   "modelCalls": 0,
+   "contextChars": 0,
+   "routes": [
+    "model_needed"
+   ],
+   "modelNeeded": 1
+  },
+  {
+   "id": "P14",
+   "actions": {
+    "m1": [
+     "new"
+    ],
+    "m2": [
+     "new"
+    ]
+   },
+   "events": [
+    {
+     "pet": "小黑",
+     "item": "dry",
+     "status": "confirmed",
+     "intake": "estimated",
+     "qty": {
+      "value": 40,
+      "unit": "g"
+     },
+     "kcal": 144,
+     "kcalStatus": "known"
+    },
+    {
+     "pet": "小黑",
+     "item": "other",
+     "status": "pending"
+    }
+   ],
+   "confirmedKcal": {
+    "小黑": 0
+   },
+   "estimatedKcal": {
+    "小黑": 144
+   },
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小黑": 0
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小黑": 144
+    }
+   },
+   "openQuestions": [
+    "unknown_food",
+    "intake_check"
    ],
    "alerts": [],
    "modelCalls": 0,
@@ -871,16 +1154,54 @@
    "modelNeeded": 1
   },
   {
-   "id": "H11",
+   "id": "P15",
+   "actions": {
+    "m1": [
+     "new"
+    ]
+   },
+   "events": [
+    {
+     "pet": "小橘",
+     "item": "other",
+     "status": "confirmed",
+     "intake": "estimated",
+     "qty": {
+      "value": 20,
+      "unit": "g"
+     },
+     "kcal": null,
+     "kcalStatus": "label_unknown"
+    }
+   ],
+   "confirmedKcal": {
+    "小橘": 0
+   },
+   "estimatedKcal": {
+    "小橘": 0
+   },
+   "confirmedKcalByDate": {},
+   "estimatedKcalByDate": {},
+   "openQuestions": [
+    "label_unknown",
+    "intake_check"
+   ],
+   "alerts": [],
+   "modelCalls": 0,
+   "contextChars": 0,
+   "routes": [
+    "model_needed"
+   ],
+   "modelNeeded": 1
+  },
+  {
+   "id": "P16",
    "actions": {
     "m1": [
      "new"
     ],
     "m2": [
-     "possible_duplicate"
-    ],
-    "m3": [
-     "answer"
+     "new"
     ]
    },
    "events": [
@@ -888,42 +1209,109 @@
      "pet": "小橘",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 40,
       "unit": "g"
      },
-     "kcal": 144
+     "kcal": 144,
+     "kcalStatus": "known"
+    },
+    {
+     "pet": "小橘",
+     "item": "dry",
+     "status": "confirmed",
+     "intake": "estimated",
+     "qty": {
+      "value": 40,
+      "unit": "g"
+     },
+     "kcal": 144,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
-    "小橘": 144
+    "小橘": 0
    },
-   "openQuestions": [],
+   "estimatedKcal": {
+    "小橘": 288
+   },
+   "confirmedKcalByDate": {
+    "2026-12-20": {
+     "小橘": 0
+    },
+    "2026-12-21": {
+     "小橘": 0
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-20": {
+     "小橘": 144
+    },
+    "2026-12-21": {
+     "小橘": 144
+    }
+   },
+   "openQuestions": [
+    "intake_check"
+   ],
    "alerts": [],
    "modelCalls": 0,
    "contextChars": 0,
    "routes": [
     "local",
-    "model_needed",
     "local"
    ],
-   "modelNeeded": 1
+   "modelNeeded": 0
   },
   {
-   "id": "H12",
+   "id": "P17",
    "actions": {
     "m1": [
      "new"
     ],
     "m2": [
-     "retraction"
+     "possible_duplicate"
     ]
    },
-   "events": [],
+   "events": [
+    {
+     "pet": "小橘",
+     "item": "dry",
+     "status": "confirmed",
+     "intake": "confirmed",
+     "qty": {
+      "value": 40,
+      "unit": "g"
+     },
+     "kcal": 144,
+     "kcalStatus": "known"
+    },
+    {
+     "pet": "小橘",
+     "item": "dry",
+     "status": "pending"
+    }
+   ],
    "confirmedKcal": {
-    "小黑": 0
+    "小橘": 144
    },
-   "openQuestions": [],
+   "estimatedKcal": {
+    "小橘": 0
+   },
+   "confirmedKcalByDate": {
+    "2026-12-20": {
+     "小橘": 144
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-20": {
+     "小橘": 0
+    }
+   },
+   "openQuestions": [
+    "possible_duplicate"
+   ],
    "alerts": [],
    "modelCalls": 0,
    "contextChars": 0,
@@ -934,17 +1322,45 @@
    "modelNeeded": 0
   },
   {
-   "id": "H13",
+   "id": "P18",
    "actions": {
     "m1": [
-     "planned"
+     "new"
     ]
    },
-   "events": [],
+   "events": [
+    {
+     "pet": "小黑",
+     "item": "can",
+     "status": "confirmed",
+     "intake": "estimated",
+     "qty": {
+      "value": 1,
+      "unit": "罐"
+     },
+     "kcal": 90,
+     "kcalStatus": "known"
+    }
+   ],
    "confirmedKcal": {
-    "小橘": 0
+    "小黑": 0
    },
-   "openQuestions": [],
+   "estimatedKcal": {
+    "小黑": 90
+   },
+   "confirmedKcalByDate": {
+    "2026-12-19": {
+     "小黑": 0
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-19": {
+     "小黑": 90
+    }
+   },
+   "openQuestions": [
+    "intake_check"
+   ],
    "alerts": [],
    "modelCalls": 0,
    "contextChars": 0,
@@ -954,7 +1370,7 @@
    "modelNeeded": 0
   },
   {
-   "id": "H14",
+   "id": "P19",
    "actions": {
     "m1": [
      "new"
@@ -965,137 +1381,33 @@
    },
    "events": [
     {
-     "pet": "小橘",
-     "item": "puree",
-     "status": "confirmed",
-     "eaten": {
-      "value": 1,
-      "unit": "條"
-     },
-     "kcal": 12
-    }
-   ],
-   "confirmedKcal": {
-    "小橘": 12
-   },
-   "openQuestions": [],
-   "alerts": [],
-   "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
-  },
-  {
-   "id": "H15",
-   "actions": {
-    "m1": [
-     "new"
-    ],
-    "m2": [
-     "conflict"
-    ]
-   },
-   "events": [
-    {
      "pet": "小黑",
      "item": "dry",
-     "status": "conflict",
-     "eaten": {
-      "value": 50,
+     "status": "confirmed",
+     "intake": "confirmed",
+     "qty": {
+      "value": 0,
       "unit": "g"
      },
-     "kcal": 180
+     "kcal": 0,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
     "小黑": 0
    },
-   "openQuestions": [
-    "conflict"
-   ],
-   "alerts": [],
-   "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
-  },
-  {
-   "id": "H16",
-   "actions": {
-    "m1": [
-     "new"
-    ]
+   "estimatedKcal": {
+    "小黑": 0
    },
-   "events": [
-    {
-     "pet": "小黑",
-     "item": "dry",
-     "status": "confirmed",
-     "eaten": {
-      "value": 50,
-      "unit": "g"
-     },
-     "kcal": 180
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小黑": 0
     }
-   ],
-   "confirmedKcal": {
-    "小黑": 180
    },
-   "openQuestions": [],
-   "alerts": [],
-   "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local"
-   ],
-   "modelNeeded": 0
-  },
-  {
-   "id": "H17",
-   "actions": {
-    "m1": []
-   },
-   "events": [],
-   "confirmedKcal": {
-    "小橘": 0
-   },
-   "openQuestions": [],
-   "alerts": [],
-   "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local"
-   ],
-   "modelNeeded": 0
-  },
-  {
-   "id": "H18",
-   "actions": {
-    "m1": [],
-    "m2": [
-     "new"
-    ]
-   },
-   "events": [
-    {
-     "pet": "小黑",
-     "item": "can",
-     "status": "confirmed",
-     "eaten": {
-      "value": 0.5,
-      "unit": "罐"
-     },
-     "kcal": 45
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小黑": 0
     }
-   ],
-   "confirmedKcal": {
-    "小黑": 45
    },
    "openQuestions": [],
    "alerts": [],
@@ -1108,7 +1420,7 @@
    "modelNeeded": 0
   },
   {
-   "id": "H19",
+   "id": "P20",
    "actions": {
     "m1": [
      "new"
@@ -1117,18 +1429,25 @@
    "events": [
     {
      "pet": "小橘",
-     "item": "dry",
+     "item": "can",
      "status": "confirmed",
-     "eaten": {
-      "value": 30,
-      "unit": "g"
+     "intake": "confirmed",
+     "qty": {
+      "value": 0.5,
+      "unit": "罐"
      },
-     "kcal": null
+     "kcal": null,
+     "kcalStatus": "label_unknown"
     }
    ],
    "confirmedKcal": {
     "小橘": 0
    },
+   "estimatedKcal": {
+    "小橘": 0
+   },
+   "confirmedKcalByDate": {},
+   "estimatedKcalByDate": {},
    "openQuestions": [
     "label_unknown"
    ],
@@ -1136,41 +1455,6 @@
    "modelCalls": 0,
    "contextChars": 0,
    "routes": [
-    "local"
-   ],
-   "modelNeeded": 0
-  },
-  {
-   "id": "H20",
-   "actions": {
-    "m1": [
-     "new"
-    ],
-    "m2": [
-     "duplicate"
-    ]
-   },
-   "events": [
-    {
-     "pet": "小橘",
-     "item": "dry",
-     "status": "confirmed",
-     "eaten": {
-      "value": 40,
-      "unit": "g"
-     },
-     "kcal": 144
-    }
-   ],
-   "confirmedKcal": {
-    "小橘": 144
-   },
-   "openQuestions": [],
-   "alerts": [],
-   "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
     "local"
    ],
    "modelNeeded": 0

@@ -564,7 +564,7 @@
       "item": "dry",
       "status": "confirmed",
       "kcal": 121.6,
-      "intake": "confirmed",
+      "intake": "estimated",
       "qty": {
        "value": 32,
        "unit": "g"
@@ -572,14 +572,17 @@
      }
     ],
     "confirmedKcal": {
-     "小橘": 121.6
+     "小橘": 0
     },
-    "openQuestions": [],
+    "openQuestions": [
+     "intake_check"
+    ],
     "alerts": [],
     "estimatedKcal": {
-     "小橘": 0
+     "小橘": 121.6
     }
-   }
+   },
+   "migration_fix": "0.4.0 首跑後更正遷移判定：無「吃完/吃下」明示，與 P08（給…吃了＝估計）一致 → intake estimated"
   },
   {
    "id": "K11",
@@ -879,7 +882,7 @@
       "item": "jerky",
       "status": "confirmed",
       "kcal": 40,
-      "intake": "confirmed",
+      "intake": "estimated",
       "qty": {
        "value": 2,
        "unit": "條"
@@ -887,14 +890,17 @@
      }
     ],
     "confirmedKcal": {
-     "小黑": 40
+     "小黑": 0
     },
-    "openQuestions": [],
+    "openQuestions": [
+     "intake_check"
+    ],
     "alerts": [],
     "estimatedKcal": {
-     "小黑": 0
+     "小黑": 40
     }
-   }
+   },
+   "migration_fix": "0.4.0 首跑後更正遷移判定：無「吃完/吃下」明示，與 P08（給…吃了＝估計）一致 → intake estimated"
   }
  ],
  "schema": 2,

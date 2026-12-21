@@ -104,8 +104,10 @@ const RE = {
   given: /餵|給/,
   leftoverN: new RegExp('(?:吃)?剩(?:下)?(?:了)?(\\d+(?:\\.\\d+)?)\\s*(' + UNIT_RE + ')?'),
   leftoverUnknown: /剩下的?沒吃|沒吃完|有剩|剩(?:下)?(?:一點|一些|一口|不少)/,
-  ratio: /只吃了?(一半|半(?:罐|包|碗|份)?|(\d+)分之(\d+)|(\d)成)|吃了?一半/,
+  ratio: /只吃了?(一半|半(?:罐|包|碗|份)?|(\d+)分之(\d+)|(\d)成)|吃了?一半|吃了?(\d+)分之(\d+)/,
   allEaten: /(?<![沒未])吃(?:完了?|光)|全部吃/,
+  dayBack2: /前天|前晚|前日/,
+  dayBack1: /昨天|昨晚|昨日|昨夜/,
   slot: /(早上|早餐|上午|中午|午餐|下午|晚上|晚餐|傍晚|宵夜|半夜|睡前)/
 }
 const SLOT_MAP = { 早上: 'morning', 早餐: 'morning', 上午: 'morning', 中午: 'noon', 午餐: 'noon', 下午: 'afternoon', 晚上: 'evening', 晚餐: 'evening', 傍晚: 'evening', 宵夜: 'night', 半夜: 'night', 睡前: 'night' }
@@ -129,9 +131,23 @@ function findItem (clause, pets) {
   }
   return null
 }
+/* 餵食動詞或份量後面的詞典外名詞（例：「吃了20克地瓜」）；單字只收常見食物字，其餘需兩字以上 */
+const FOOD_STOP = /^(東西|一些|一點|一口|多少|什麼|啥|很多|不少|好多|好了?|飽|飯|完|光|掉|過|下|沒有?|囉|喔|啦|了)$/
+const FOOD_SINGLE = new Set('蛋魚肉蝦粥麵'.split(''))
+function guessUnknownFood (c, pets) {
+  let s = c
+  for (const p of [...(pets || []), ...PERSONS]) s = s.split(p).join('#')
+  const Q = '(?:\\d+(?:\\.\\d+)?\\s*(?:' + UNIT_RE + '))'
+  const m = s.match(new RegExp('(?:吃了?|餵了?|給了?|倒了?|加了?|喝了?)#?(?:吃了?)?' + Q + '?的?([\\u4e00-\\u9fff]{1,6})$')) || s.match(new RegExp(Q + '的?([\\u4e00-\\u9fff]{1,6})$'))
+  if (!m) return null
+  const noun = m[1].replace(/[了啦喔呢吧耶啊呀囉嗎]+$/, '').replace(/^.*的/, '') // 「吃剩的白飯」→「白飯」
+  if (!noun || FOOD_STOP.test(noun) || (noun.length === 1 && !FOOD_SINGLE.has(noun)) || [...noun].every(ch => STOP_CHARS.has(ch))) return null
+  return { noun, key: 'other', brand: null, unknown: true }
+}
 function brandBefore (clause, i, pets) { return cleanBrand(clause.slice(Math.max(0, i - 6), i), pets) }
 function cleanBrand (s, pets) {
   for (const p of [...(pets || []), ...PERSONS]) { const k = s.lastIndexOf(p); if (k >= 0) s = s.slice(k + p.length) }
+  s = s.replace(new RegExp('^.*\\d(?:\\.\\d+)?\\s*' + UNIT_RE), '') // 「40克星星飼料」的品牌是「星星」
   let out = ''
   for (let k = s.length - 1; k >= 0; k--) { if (STOP_CHARS.has(s[k])) break; out = s[k] + out }
   for (const p of PERSONS) if (out.endsWith(p)) out = out.slice(0, -p.length)
@@ -196,6 +212,7 @@ function parseRatio (clause) {
   let r = 0.5
   if (m[2] && m[3]) r = +m[3] / +m[2]
   else if (m[4]) r = +m[4] / 10
+  else if (m[5] && m[6]) r = +m[6] / +m[5] // 不夾限：>1 交由對帳核心列為「數值待核對」
   return { value: r, index: m.index, length: m[0].length }
 }
 
@@ -230,6 +247,7 @@ function extractMessage (msg, ctx) {
     reference: RE.reference.test(t),
     retractWhole: RE.retractWhole.test(t),
     oldQty: null,
+    dayOffset: RE.dayBack2.test(t) ? 2 : (RE.dayBack1.test(t) ? 1 : 0), // 補登：以 Asia/Taipei 日期回推
     slot: null,
     source: msg.source || 'text'
   }
@@ -251,13 +269,18 @@ function extractMessage (msg, ctx) {
       for (const p of petHits) mentions.push(blank({ kind: 'negated_pet', pet: p.name, clause: cl, norm, msg }))
       continue
     }
-    const item = findItem(c, pets)
+    let item = findItem(c, pets)
     const label = parseLabel(c)
     const qty = parseQty(c, label)
     const ratio = parseRatio(c)
     const allEaten = RE.allEaten.test(c)
     const lo = c.match(RE.leftoverN)
     const leftover = lo ? { value: +lo[1], unit: unitNorm(lo[2]) || (qty && qty.unit) || null } : (RE.leftoverUnknown.test(c) ? 'unknown' : null)
+    // 詞典外食物（P0-6）：不忽略、不繼承前一筆品項，記為 other 並交給混合式路由
+    if (!item && !label && !ratio && !allEaten && !leftover && RE.feedVerb.test(c) && !RE.negated.test(c) && !RE.planned.test(c)) {
+      const u = guessUnknownFood(c, pets)
+      if (u) { item = u; residual.push({ text: c, reason: 'unknown_food', ...quoteOf(norm, cl.start, cl.start + cl.text.length) }) }
+    }
     const feeder = findFeeder(c, msg.sender)
     let pet = petHits.length ? petHits[0].name : null
     let petInferred = false
@@ -308,12 +331,14 @@ function extractMessage (msg, ctx) {
       const same = mentions.filter(x => x.kind === 'feeding' && x.item && x.item.key === item.key && !x.label)
       if (same.length) { for (const x of same) { x.label = mkLabel(label, cl, norm); x.evidence.push(quoteOf(norm, cl.start, cl.start + cl.text.length)) } continue }
     }
+    // 「吃了半罐」且同則前面沒有可補的提及：單位「罐」本身就指罐頭類
+    if (!item && qty && qty.unit === '罐' && !label && !(lastItem && petHits.length)) item = { noun: '罐', key: 'can', brand: null }
     const inheritedItem = !item && lastItem && (qty || ratio || leftover)
     const mm = blank({ kind: isFeeding ? 'feeding' : 'supplement', clause: cl, norm, msg })
     mm.pet = pet || (inheritedItem || cues.also ? null : null)
     mm.petInferred = petInferred
     mm.petExplicit = !!petHits.length || petInferred
-    mm.item = item ? { noun: item.noun, key: item.key, brand: item.brand } : null
+    mm.item = item ? { noun: item.noun, key: item.key, brand: item.brand, ...(item.unknown ? { unknown: true } : {}) } : null
     mm.itemInherited = false
     if (!item && lastItem && (qty || ratio) && petHits.length) { mm.item = lastItem; mm.itemInherited = true }
     mm.qty = qty ? { value: qty.value, unit: qty.unit } : null
@@ -378,4 +403,4 @@ function blank ({ kind, pet = null, clause, norm, msg }) {
   return { kind, msgId: msg.id, sender: msg.sender, pet, item: null, qty: null, role: null, feeder: null, label: null, ratio: null, leftover: null, planned: false, evidence: [quoteOf(norm, clause.start, clause.start + clause.text.length)] }
 }
 
-module.exports = { extractMessage, normalize, cnToNumber, findItem, parseLabel, parseQty, ITEM_NOUNS, PERSONS, unitNorm }
+module.exports = { RE, extractMessage, normalize, cnToNumber, findItem, guessUnknownFood, parseLabel, parseQty, ITEM_NOUNS, PERSONS, unitNorm }

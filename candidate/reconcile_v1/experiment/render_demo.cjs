@@ -25,7 +25,7 @@ header{padding:28px 20px 8px;text-align:center}header h1{margin:0;font-size:26px
 .chat{background:#f7fbff;border-radius:16px;padding:10px}.bubble{background:#fff;border-radius:14px;padding:8px 10px;margin:8px 0;box-shadow:0 1px 3px rgba(0,0,0,.05)}
 .bubble .who{font-weight:700;margin-right:6px}.bubble .t{font-size:12px;opacity:.6}.bubble p{margin:4px 0}.tag{display:inline-block;font-size:12px;background:var(--soft);border-radius:10px;padding:1px 8px}
 .pet h3{display:flex;justify-content:space-between;align-items:center;font-size:16px;margin:4px 0 8px}.total{font-size:14px;background:var(--soft);border-radius:12px;padding:2px 10px}
-.row{border-radius:14px;padding:8px 10px;margin:6px 0}.row.ok{background:var(--ok)}.row.wait{background:var(--wait)}.row.bad{background:var(--bad)}.row.unk{background:var(--unk)}.row.plan{background:var(--plan)}
+.row{border-radius:14px;padding:8px 10px;margin:6px 0}.row.ok{background:var(--ok)}.row.wait{background:var(--wait)}.row.bad{background:var(--bad)}.row.unk{background:var(--unk)}.row.plan{background:var(--plan)}.row.est{background:#fff4dc;border:1px dashed #e7b75f}
 .head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.chip{font-size:12px;background:#fff;border-radius:10px;padding:1px 8px}.kcal{margin-left:auto;font-weight:700}
 .meta{font-size:12px;opacity:.75;margin-top:3px}details{font-size:12px;margin-top:3px}details ul{margin:4px 0;padding-left:18px}.role{opacity:.6;margin-left:4px}
 .hint{font-size:12px;opacity:.7}.alert{background:#fff0e6;border-radius:12px;padding:6px 10px;font-size:14px}

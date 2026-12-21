@@ -1,10 +1,10 @@
 {
- "arm": "hybrid",
+ "arm": "rules",
  "model": "none",
  "data": "dev_scenarios.json",
- "dataSha256": "d6e2b68184741c39c9e985f64ca0ce773ec6e65c480530fdf65ffd00cb451d79",
- "level": "L2 開發集（已開卷）",
- "engine": "reconcile_v1 0.3.0",
+ "dataSha256": "2d9aeac9ca80560387562942e46a5a0284b81a9b5cb526247ed3a96aa245f563",
+ "level": "L2 開發集（已開卷）；schema 2 遷移（0.4 狀態分軸，2026-12-21，已開卷）",
+ "engine": "reconcile_v1 0.4.0",
  "summary": {
   "scenarios": 32,
   "mainPass": 32,
@@ -22,7 +22,6 @@
   "modelCalls": 0,
   "contextChars": 0
  },
- "modelNeededMessages": 0,
  "totalMessages": 63,
  "failures": [],
  "rows": [
@@ -804,24 +803,37 @@
      "pet": "小橘",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 40,
       "unit": "g"
      },
-     "kcal": 144
+     "kcal": 144,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
+    "小橘": 0
+   },
+   "estimatedKcal": {
     "小橘": 144
    },
-   "openQuestions": [],
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 0
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 144
+    }
+   },
+   "openQuestions": [
+    "intake_check"
+   ],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R02",
@@ -830,7 +842,7 @@
      "new"
     ],
     "m2": [
-     "duplicate"
+     "possible_duplicate"
     ]
    },
    "events": [
@@ -838,25 +850,43 @@
      "pet": "小橘",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 40,
       "unit": "g"
      },
-     "kcal": 144
+     "kcal": 144,
+     "kcalStatus": "known"
+    },
+    {
+     "pet": "小橘",
+     "item": "dry",
+     "status": "pending"
     }
    ],
    "confirmedKcal": {
+    "小橘": 0
+   },
+   "estimatedKcal": {
     "小橘": 144
    },
-   "openQuestions": [],
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 0
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 144
+    }
+   },
+   "openQuestions": [
+    "possible_duplicate",
+    "intake_check"
+   ],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R03",
@@ -873,37 +903,43 @@
      "pet": "小橘",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 40,
       "unit": "g"
      },
-     "kcal": 144
+     "kcal": 144,
+     "kcalStatus": "known"
     },
     {
      "pet": "小橘",
      "item": "dry",
-     "status": "pending",
-     "eaten": {
-      "value": 40,
-      "unit": "g"
-     },
-     "kcal": 144
+     "status": "pending"
     }
    ],
    "confirmedKcal": {
+    "小橘": 0
+   },
+   "estimatedKcal": {
     "小橘": 144
    },
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 0
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 144
+    }
+   },
    "openQuestions": [
-    "possible_duplicate"
+    "possible_duplicate",
+    "intake_check"
    ],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R04",
@@ -920,25 +956,37 @@
      "pet": "小橘",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 40,
       "unit": "g"
      },
-     "kcal": 144
+     "kcal": 144,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
+    "小橘": 0
+   },
+   "estimatedKcal": {
     "小橘": 144
    },
-   "openQuestions": [],
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 0
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 144
+    }
+   },
+   "openQuestions": [
+    "intake_check"
+   ],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R05",
@@ -955,37 +1003,51 @@
      "pet": "小橘",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 40,
       "unit": "g"
      },
-     "kcal": 144
+     "kcal": 144,
+     "kcalStatus": "known"
     },
     {
      "pet": "小橘",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 40,
       "unit": "g"
      },
-     "kcal": 144
+     "kcal": 144,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
+    "小橘": 0
+   },
+   "estimatedKcal": {
     "小橘": 288
    },
-   "openQuestions": [],
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 0
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 288
+    }
+   },
+   "openQuestions": [
+    "intake_check"
+   ],
    "alerts": [
     "repeat_feeding"
    ],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R06",
@@ -1002,25 +1064,37 @@
      "pet": "小橘",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 30,
       "unit": "g"
      },
-     "kcal": 108
+     "kcal": 108,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
+    "小橘": 0
+   },
+   "estimatedKcal": {
     "小橘": 108
    },
-   "openQuestions": [],
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 0
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 108
+    }
+   },
+   "openQuestions": [
+    "intake_check"
+   ],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R07",
@@ -1037,25 +1111,37 @@
      "pet": "小黑",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 30,
       "unit": "g"
      },
-     "kcal": 108
+     "kcal": 108,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
+    "小黑": 0
+   },
+   "estimatedKcal": {
     "小黑": 108
    },
-   "openQuestions": [],
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小黑": 0
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小黑": 108
+    }
+   },
+   "openQuestions": [
+    "intake_check"
+   ],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R08",
@@ -1072,25 +1158,37 @@
      "pet": "小橘",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 40,
       "unit": "g"
      },
-     "kcal": 144
+     "kcal": 144,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
+    "小橘": 0
+   },
+   "estimatedKcal": {
     "小橘": 144
    },
-   "openQuestions": [],
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 0
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 144
+    }
+   },
+   "openQuestions": [
+    "intake_check"
+   ],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R09",
@@ -1107,25 +1205,35 @@
      "pet": "小橘",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "confirmed",
+     "qty": {
       "value": 30,
       "unit": "g"
      },
-     "kcal": 108
+     "kcal": 108,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
     "小橘": 108
    },
+   "estimatedKcal": {
+    "小橘": 0
+   },
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 108
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 0
+    }
+   },
    "openQuestions": [],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R10",
@@ -1142,25 +1250,35 @@
      "pet": "小橘",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "confirmed",
+     "qty": {
       "value": 30,
       "unit": "g"
      },
-     "kcal": 108
+     "kcal": 108,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
     "小橘": 108
    },
+   "estimatedKcal": {
+    "小橘": 0
+   },
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 108
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 0
+    }
+   },
    "openQuestions": [],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R11",
@@ -1176,25 +1294,23 @@
     {
      "pet": "小橘",
      "item": "dry",
-     "status": "pending",
-     "eaten": null,
-     "kcal": null
+     "status": "pending"
     }
    ],
    "confirmedKcal": {
     "小橘": 0
    },
+   "estimatedKcal": {
+    "小橘": 0
+   },
+   "confirmedKcalByDate": {},
+   "estimatedKcalByDate": {},
    "openQuestions": [
     "served_or_eaten"
    ],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R12",
@@ -1210,28 +1326,23 @@
     {
      "pet": "小橘",
      "item": "dry",
-     "status": "conflict",
-     "eaten": {
-      "value": 40,
-      "unit": "g"
-     },
-     "kcal": 144
+     "status": "conflict"
     }
    ],
    "confirmedKcal": {
     "小橘": 0
    },
+   "estimatedKcal": {
+    "小橘": 0
+   },
+   "confirmedKcalByDate": {},
+   "estimatedKcalByDate": {},
    "openQuestions": [
     "conflict"
    ],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R13",
@@ -1247,15 +1358,15 @@
    "confirmedKcal": {
     "小黑": 0
    },
+   "estimatedKcal": {
+    "小黑": 0
+   },
+   "confirmedKcalByDate": {},
+   "estimatedKcalByDate": {},
    "openQuestions": [],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R14",
@@ -1272,25 +1383,35 @@
      "pet": "小黑",
      "item": "can",
      "status": "confirmed",
-     "eaten": {
+     "intake": "confirmed",
+     "qty": {
       "value": 0.5,
       "unit": "罐"
      },
-     "kcal": 45
+     "kcal": 45,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
     "小黑": 45
    },
+   "estimatedKcal": {
+    "小黑": 0
+   },
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小黑": 45
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小黑": 0
+    }
+   },
    "openQuestions": [],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R15",
@@ -1303,24 +1424,27 @@
     {
      "pet": "小黑",
      "item": "jerky",
-     "status": "quantity_unknown",
-     "eaten": null,
-     "kcal": null
+     "status": "confirmed",
+     "intake": "unknown",
+     "qty": null,
+     "kcal": null,
+     "kcalStatus": "quantity_unknown"
     }
    ],
    "confirmedKcal": {
     "小黑": 0
    },
+   "estimatedKcal": {
+    "小黑": 0
+   },
+   "confirmedKcalByDate": {},
+   "estimatedKcalByDate": {},
    "openQuestions": [
     "quantity_unknown"
    ],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R16",
@@ -1337,25 +1461,37 @@
      "pet": "小黑",
      "item": "jerky",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 2,
       "unit": "條"
      },
-     "kcal": 40
+     "kcal": 40,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
+    "小黑": 0
+   },
+   "estimatedKcal": {
     "小黑": 40
    },
-   "openQuestions": [],
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小黑": 0
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小黑": 40
+    }
+   },
+   "openQuestions": [
+    "intake_check"
+   ],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R17",
@@ -1372,36 +1508,53 @@
      "pet": "小橘",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 40,
       "unit": "g"
      },
-     "kcal": 144
+     "kcal": 144,
+     "kcalStatus": "known"
     },
     {
      "pet": "小黑",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 40,
       "unit": "g"
      },
-     "kcal": 144
+     "kcal": 144,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
+    "小橘": 0,
+    "小黑": 0
+   },
+   "estimatedKcal": {
     "小橘": 144,
     "小黑": 144
    },
-   "openQuestions": [],
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 0,
+     "小黑": 0
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 144,
+     "小黑": 144
+    }
+   },
+   "openQuestions": [
+    "intake_check"
+   ],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R18",
@@ -1418,35 +1571,49 @@
      "pet": "小橘",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 40,
       "unit": "g"
      },
-     "kcal": 144
+     "kcal": 144,
+     "kcalStatus": "known"
     },
     {
      "pet": "小橘",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "confirmed",
+     "qty": {
       "value": 40,
       "unit": "g"
      },
-     "kcal": 144
+     "kcal": 144,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
-    "小橘": 288
+    "小橘": 144
    },
-   "openQuestions": [],
+   "estimatedKcal": {
+    "小橘": 144
+   },
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 144
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 144
+    }
+   },
+   "openQuestions": [
+    "intake_check"
+   ],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R19",
@@ -1463,37 +1630,51 @@
      "pet": "小橘",
      "item": "jerky",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 1,
       "unit": "條"
      },
-     "kcal": 20
+     "kcal": 20,
+     "kcalStatus": "known"
     },
     {
      "pet": "小橘",
      "item": "jerky",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 1,
       "unit": "條"
      },
-     "kcal": 20
+     "kcal": 20,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
+    "小橘": 0
+   },
+   "estimatedKcal": {
     "小橘": 40
    },
-   "openQuestions": [],
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 0
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 40
+    }
+   },
+   "openQuestions": [
+    "intake_check"
+   ],
    "alerts": [
     "repeat_feeding"
    ],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R20",
@@ -1513,26 +1694,37 @@
      "pet": "小橘",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 40,
       "unit": "g"
      },
-     "kcal": 144
+     "kcal": 144,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
+    "小橘": 0
+   },
+   "estimatedKcal": {
     "小橘": 144
    },
-   "openQuestions": [],
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 0
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 144
+    }
+   },
+   "openQuestions": [
+    "intake_check"
+   ],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R21",
@@ -1552,38 +1744,51 @@
      "pet": "小橘",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 40,
       "unit": "g"
      },
-     "kcal": 144
+     "kcal": 144,
+     "kcalStatus": "known"
     },
     {
      "pet": "小橘",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "confirmed",
+     "qty": {
       "value": 40,
       "unit": "g"
      },
-     "kcal": 144
+     "kcal": 144,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
-    "小橘": 288
+    "小橘": 144
    },
-   "openQuestions": [],
+   "estimatedKcal": {
+    "小橘": 144
+   },
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 144
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 144
+    }
+   },
+   "openQuestions": [
+    "intake_check"
+   ],
    "alerts": [
     "repeat_feeding"
    ],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R22",
@@ -1600,25 +1805,35 @@
      "pet": "小黑",
      "item": "can",
      "status": "confirmed",
-     "eaten": {
+     "intake": "confirmed",
+     "qty": {
       "value": 0.5,
       "unit": "罐"
      },
-     "kcal": 45
+     "kcal": 45,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
     "小黑": 45
    },
+   "estimatedKcal": {
+    "小黑": 0
+   },
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小黑": 45
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小黑": 0
+    }
+   },
    "openQuestions": [],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R23",
@@ -1632,24 +1847,37 @@
      "pet": "小黑",
      "item": "can",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 0.5,
       "unit": "罐"
      },
-     "kcal": 45
+     "kcal": 45,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
+    "小黑": 0
+   },
+   "estimatedKcal": {
     "小黑": 45
    },
-   "openQuestions": [],
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小黑": 0
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小黑": 45
+    }
+   },
+   "openQuestions": [
+    "intake_check"
+   ],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R24",
@@ -1669,37 +1897,53 @@
      "pet": "小橘",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 40,
       "unit": "g"
      },
-     "kcal": 144
+     "kcal": 144,
+     "kcalStatus": "known"
     },
     {
      "pet": "小黑",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 30,
       "unit": "g"
      },
-     "kcal": 108
+     "kcal": 108,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
+    "小橘": 0,
+    "小黑": 0
+   },
+   "estimatedKcal": {
     "小橘": 144,
     "小黑": 108
    },
-   "openQuestions": [],
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 0,
+     "小黑": 0
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 144,
+     "小黑": 108
+    }
+   },
+   "openQuestions": [
+    "intake_check"
+   ],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R25",
@@ -1716,39 +1960,30 @@
     {
      "pet": "小橘",
      "item": "dry",
-     "status": "pending",
-     "eaten": {
-      "value": 40,
-      "unit": "g"
-     },
-     "kcal": 144
+     "status": "pending"
     },
     {
      "pet": "小黑",
      "item": "dry",
-     "status": "pending",
-     "eaten": {
-      "value": 40,
-      "unit": "g"
-     },
-     "kcal": 144
+     "status": "pending"
     }
    ],
    "confirmedKcal": {
     "小橘": 0,
     "小黑": 0
    },
+   "estimatedKcal": {
+    "小橘": 0,
+    "小黑": 0
+   },
+   "confirmedKcalByDate": {},
+   "estimatedKcalByDate": {},
    "openQuestions": [
     "target_ambiguous"
    ],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R26",
@@ -1765,25 +2000,35 @@
      "pet": "小黑",
      "item": "can",
      "status": "confirmed",
-     "eaten": {
+     "intake": "confirmed",
+     "qty": {
       "value": 0.5,
       "unit": "罐"
      },
-     "kcal": 45
+     "kcal": 45,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
     "小黑": 45
    },
+   "estimatedKcal": {
+    "小黑": 0
+   },
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小黑": 45
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小黑": 0
+    }
+   },
    "openQuestions": [],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R27",
@@ -1800,37 +2045,51 @@
      "pet": "小橘",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 40,
       "unit": "g"
      },
-     "kcal": 144
+     "kcal": 144,
+     "kcalStatus": "known"
     },
     {
      "pet": "小橘",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 20,
       "unit": "g"
      },
-     "kcal": 80
+     "kcal": 80,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
+    "小橘": 0
+   },
+   "estimatedKcal": {
     "小橘": 224
    },
-   "openQuestions": [],
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 0
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 224
+    }
+   },
+   "openQuestions": [
+    "intake_check"
+   ],
    "alerts": [
     "repeat_feeding"
    ],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R28",
@@ -1845,25 +2104,37 @@
      "pet": "小橘",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 40,
       "unit": "g"
      },
-     "kcal": 144
+     "kcal": 144,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
+    "小橘": 0
+   },
+   "estimatedKcal": {
     "小橘": 144
    },
-   "openQuestions": [],
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 0
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 144
+    }
+   },
+   "openQuestions": [
+    "intake_check"
+   ],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R29",
@@ -1879,28 +2150,23 @@
     {
      "pet": "小橘",
      "item": "dry",
-     "status": "conflict",
-     "eaten": {
-      "value": 40,
-      "unit": "g"
-     },
-     "kcal": 144
+     "status": "conflict"
     }
    ],
    "confirmedKcal": {
     "小橘": 0
    },
+   "estimatedKcal": {
+    "小橘": 0
+   },
+   "confirmedKcalByDate": {},
+   "estimatedKcalByDate": {},
    "openQuestions": [
     "conflict"
    ],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R30",
@@ -1917,25 +2183,35 @@
      "pet": "小黑",
      "item": "can",
      "status": "confirmed",
-     "eaten": {
+     "intake": "confirmed",
+     "qty": {
       "value": 0.5,
       "unit": "罐"
      },
-     "kcal": 45
+     "kcal": 45,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
     "小黑": 45
    },
+   "estimatedKcal": {
+    "小黑": 0
+   },
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小黑": 45
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小黑": 0
+    }
+   },
    "openQuestions": [],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R31",
@@ -1952,27 +2228,30 @@
      "pet": "小黑",
      "item": "can",
      "status": "confirmed",
-     "eaten": {
+     "intake": "estimated",
+     "qty": {
       "value": 1,
       "unit": "罐"
      },
-     "kcal": null
+     "kcal": null,
+     "kcalStatus": "label_basis"
     }
    ],
    "confirmedKcal": {
     "小黑": 0
    },
+   "estimatedKcal": {
+    "小黑": 0
+   },
+   "confirmedKcalByDate": {},
+   "estimatedKcalByDate": {},
    "openQuestions": [
-    "label_basis"
+    "label_basis",
+    "intake_check"
    ],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local",
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   },
   {
    "id": "R32",
@@ -1986,25 +2265,37 @@
      "pet": "小橘",
      "item": "dry",
      "status": "confirmed",
-     "eaten": {
+     "intake": "confirmed",
+     "qty": {
       "value": 40,
       "unit": "g"
      },
-     "kcal": 144
+     "kcal": 144,
+     "kcalStatus": "known"
     }
    ],
    "confirmedKcal": {
     "小橘": 144,
     "小黑": 0
    },
+   "estimatedKcal": {
+    "小橘": 0,
+    "小黑": 0
+   },
+   "confirmedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 144
+    }
+   },
+   "estimatedKcalByDate": {
+    "2026-12-21": {
+     "小橘": 0
+    }
+   },
    "openQuestions": [],
    "alerts": [],
    "modelCalls": 0,
-   "contextChars": 0,
-   "routes": [
-    "local"
-   ],
-   "modelNeeded": 0
+   "contextChars": 0
   }
  ]
 }

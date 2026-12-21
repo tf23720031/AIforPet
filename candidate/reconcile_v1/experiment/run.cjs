@@ -42,6 +42,8 @@ async function predict (sc, arm, model) {
   if (arm === 'llm') { if (!model) return { id: sc.id, error: 'not_run_no_model' }; return runLlmOnly(sc, model) }
   const st = R.newState({ pets: sc.pets }); const audits = []
   for (const m of sc.messages) {
+    // 按鈕回答步驟：回答第一個該類問題（找不到或答案被拒都照實留在狀態裡）
+    if (m.answer) { const q = R.openQuestions(st).find(x => x.code === m.answer.code); if (q) R.answer(st, q.id, m.answer.value, null); continue }
     if (arm === 'rules') R.applyMessage(st, m)
     else audits.push((await applyMessageHybrid(st, m, { modelCall: model })).audit)
   }
