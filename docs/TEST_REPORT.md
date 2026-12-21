@@ -58,6 +58,11 @@ npm run test:candidate   # 候選核心 17 套（L1 + L2）
 | `candidate/core_patch_v3/tests/run_all_patch.cjs` | 17/17 套 PASS（core_patch 76/76、variants_v3 35/35、variants_each 16/16、frozen_original 37/37 等） | L1+L2 |
 | GitHub Actions | 見下方「CI 首次執行」 | — |
 
+### 2026-12-21｜CI 首次執行（GitHub Actions，ubuntu-latest，Node 22）
+- 觸發：commit `fa722ae` push 到 6 個分支，6 次執行全部 `success`（main run id 50822910330）。
+- 3 個 job 的每個 step 都 success：hygiene（npm ci、npm audit、語法、敏感資訊含歷史）、production（7 個類別）、candidate-core（17 套）。
+- `pull_request` 觸發尚未實際驗證（本次依持有人指示直接推送，未開 PR）；設定與 push 相同的 jobs。
+
 交接時（交接包 `docs/handover/TEST_RESULTS_交接時.txt`）：`node test.cjs` 8/8 PASS。
 
 ### 歷史成績（引用自交接包，未在本次重跑）
