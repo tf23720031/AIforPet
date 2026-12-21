@@ -15,4 +15,5 @@
 | K-011 | 部署 | Vercel 非 Git 連動，repo `main` 與線上可能逐漸不一致；需持有人每次部署後在 CHANGELOG 記錄 | 版本一致性 | ADR-006 |
 | K-012 | 安全設定 | 尚未啟用 GitHub 分支保護（需持有人在 GitHub 設定；公開 repo 可免費使用分支保護） | 流程 | T-001 |
 | K-014 | 公開性 | Repo 由持有人建立為**公開**（原需求為 Private）。任何人可讀取全部程式、研究文件與已開卷題集；因此盲測公開包也不能放進本 repo，否則出題前就已曝光。改回 Private：GitHub Settings → Danger Zone → Change visibility | 安全／盲測 | 持有人決定 |
+| K-015 | 格式 | `app/` 部分檔案為 CRLF／LF 混合行尾（交接包原樣），線上版為 LF；內容相同。暫不轉換，避免無功能差異的大範圍改動 | 差異比對 | 已知 |
 | K-013 | 文件 | `research/proposals` 內部分早期規格已被正式版取代，引用前請對照 `docs/PROJECT_MEMORY.md` | 研究資料 | 已知 |

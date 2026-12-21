@@ -63,6 +63,10 @@ npm run test:candidate   # 候選核心 17 套（L1 + L2）
 - 3 個 job 的每個 step 都 success：hygiene（npm ci、npm audit、語法、敏感資訊含歷史）、production（7 個類別）、candidate-core（17 套）。
 - `pull_request` 觸發尚未實際驗證（本次依持有人指示直接推送，未開 PR）；設定與 push 相同的 jobs。
 
+### 2026-12-21｜正式服務唯讀檢查（只發 GET，未寫入）
+- `/`、`/family.html`、`/walk.html` 均 HTTP 200；`GET /api/line` 回 405（預期：只收 POST）且標頭 `X-Pet-UI: 2.3-family-walk`。
+- 線上 7 個前端檔與 `app/` 比對：去除行尾差異（CRLF/LF）後內容完全相同；`review31.js` 位元組相同。`api/*.js` 為伺服器端，無法從外部比對。
+
 交接時（交接包 `docs/handover/TEST_RESULTS_交接時.txt`）：`node test.cjs` 8/8 PASS。
 
 ### 歷史成績（引用自交接包，未在本次重跑）
