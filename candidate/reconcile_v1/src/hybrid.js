@@ -9,7 +9,7 @@ const { extractMessage, normalize, cnToNumber, ITEM_NOUNS, PERSONS, unitNorm } =
 const R = require('./reconcile.js')
 
 const LIMITS = { callsPerMessage: 1, maxContextChars: 1500, maxCandidates: 5 }
-const KEYS = [...new Set(ITEM_NOUNS.map(x => x[1]))]
+const KEYS = [...new Set([...ITEM_NOUNS.map(x => x[1]), 'other'])] // other：詞典外的人類食物等，熱量一律未知
 const UNITS = ['g', '罐', '包', '條', '塊', '匙', '湯匙', '茶匙', '杯', '顆', '粒', '片', '根', '份', '碗', '袋', '支']
 
 function buildContext (state, msg) {
@@ -57,7 +57,7 @@ function toMention (c, msg) {
   const feeder = c.feeder === '我' || !c.feeder ? (c.role === 'eaten' ? null : msg.sender) : c.feeder
   const qty = c.qty_value != null ? { value: c.qty_value, unit: unitNorm(c.qty_unit) } : null
   return {
-    kind: 'feeding', msgId: msg.id, sender: msg.sender, pet: c.pet || null, item: { noun: c.item_noun || c.item_key, key: c.item_key, brand: null },
+    kind: 'feeding', msgId: msg.id, sender: msg.sender, pet: c.pet || null, petExplicit: !!c.pet, item: { noun: c.item_noun || c.item_key, key: c.item_key, brand: null },
     qty: c.role === 'eaten' ? null : qty, eatenQty: c.role === 'eaten' ? qty : null, role: c.role, feeder, feederSelf: feeder === msg.sender, feederStated: !!feeder && c.role !== 'eaten',
     label: null, ratio: null, leftover: null, planned: !!c.planned, fromModel: true,
     evidence: [{ quote: c.quote, start, end: start + c.quote.length }]

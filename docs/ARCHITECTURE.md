@@ -47,6 +47,19 @@
 - 部署根目錄只有 `app/`。其他目錄（tests、candidate、research、design、docs）不部署。
 - 目前 Vercel 專案非 Git 連動；若未來連動，必須設 Root Directory = `app` 且只由 `main` 部署（ADR-006，待持有人決定）。
 
-## 6. 候選核心介面（供未來整合）
+## 6. 家庭營養對帳候選層 reconcile_v1（未上線）
+
+```
+訊息（文字／語音轉字／照片辨識 label）
+ → extract.js（規則抽取，附原文位置）
+ → [殘留才] hybrid.js → Gemini（≤1 次／則、≤1500 字元、候選逐欄驗證）
+ → reconcile.js（事件比對：新增／重複／可能重複／補充／更正／矛盾／撤回／打算；狀態；最少追問）
+ → ledger.js（已確認／待確認／矛盾／份量未知；LINE 文字與網頁共用 view）
+```
+
+事件資料：`pet, item{key,brand,noun}, feeder, reporters[], given, served, eatenStated, leftover, ratio, eaten, eatenBasis, label, kcal, status, flags, evidence[{msgId,sender,quote,start,end,role}], relations[], history[]`。
+與正式版的關係：目前無任何連接。未來整合點預定在 `app/api/line.js` 寫入家庭手帳之前（盲測通過且持有人核可後另案設計）。
+
+## 7. 候選核心介面（供未來整合）
 
 `reviewInput(text, options)`，`options.pets`（帳號寵物清單）、`options.modelCall`（依賴注入的模型呼叫）；輸出 `renderWeb`／`renderLine` 共用 headline。路由：非餵食→多寵／重述追問→本地正規化→缺欄追問→本地計算；殘留才交模型，每題最多一次。詳見 `candidate/core_patch_v3/README.md`。

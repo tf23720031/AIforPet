@@ -6,8 +6,7 @@
 ## 進行中
 | ID | 任務 | 分支 | 負責 | 狀態 | 備註 |
 |---|---|---|---|---|---|
-| T-011 | 家庭營養對帳候選核心 reconcile_v1（跨成員跨訊息事件比對、五類關係、證據與投放/實吃、最少追問、四狀態手帳、規則優先＋受限 Gemini） | feature/ai-core | Claude | 進行中 | 新資料夾 `candidate/reconcile_v1/`，不改 core_patch_v3 與 app/ |
-| T-012 | 純規則／純 LLM／混合三臂對照實驗工具與離線結果 | feature/ai-core | Claude | 進行中 | 真實 API 臂需持有人授權執行 |
+| — | — | — | — | — | — |
 
 ## 待辦
 | ID | 任務 | 分支 | 負責 | 狀態 | 備註 |
@@ -21,11 +20,17 @@
 | T-007 | 48 題獨立盲測出題（任務 B，`02_Muse_Blind.md`） | — | 隔離出題者 | 待辦 | **答案不進 repo** |
 | T-008 | 決定是否把 Vercel 連到 Git（ADR-006） | — | 持有人 | 待辦 | |
 | T-009 | 營養紀錄分析需求與資料格式草案 | feature/analytics | Gemini + Claude | 待辦 | |
+| T-013 | reconcile_v1 L3 真實 Gemini 三臂實測（混合式、純 LLM），結果寫 TEST_REPORT | feature/ai-core | 持有人授權後執行 | 待辦 | `candidate/reconcile_v1/EXPERIMENT.md` §2 |
+| T-014 | reconcile_v1 多訊息獨立盲測 40 段（隔離出題者），公開包與答案包都不進 repo | — | 隔離出題者＋持有人 | 待辦 | `candidate/reconcile_v1/BLIND_SPEC.md` |
+| T-015 | 盲測通過後：reconcile 與正式版整合設計（LINE 呈現、Blob 格式、按鈕回答） | feature/line-ui、feature/database | 待定 | 待辦 | 需持有人核可，不得自行整合 |
+| T-016 | 評估 core_patch_v3 單句解析在跨訊息句型的漏判（K-016）是否需在 v4 修正 | feature/ai-core | Gemini | 待辦 | |
 | T-010 | 研究候選測試會改寫 `candidate/*/results` 隨機 ID 的問題，讓結果可重現 | feature/ai-core | Claude | 待辦 | 見 KNOWN_ISSUES K-008 |
 
 ## 待驗收
 | ID | 任務 | 分支 | 負責 | 狀態 | 備註 |
 |---|---|---|---|---|---|
+| T-011 | 家庭營養對帳候選核心 reconcile_v1 0.3.0（離線） | feature/ai-core | Claude | 待驗收 | 分支已推送，尚未開 PR；見 `candidate/reconcile_v1/README.md` |
+| T-012 | 三臂對照實驗工具與離線結果（純規則已跑；純 LLM、混合式真實模型未執行） | feature/ai-core | Claude | 待驗收 | 同上 |
 
 ## 已完成
 | ID | 任務 | 分支 | 負責 | 完成日 | 備註 |

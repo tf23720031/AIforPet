@@ -3,6 +3,12 @@
 格式參考 Keep a Changelog。正式版本號以 LINE 介面版本（`X-Pet-UI`）＋交接 commit 標示。
 
 ## [Unreleased]
+### Added（feature/ai-core，未合併、未上線）
+- `candidate/reconcile_v1` 0.3.0：家庭營養對帳候選核心（跨成員跨訊息事件比對、五類關係、原文證據、投放／實吃、最少追問、四狀態手帳、規則優先＋受限 Gemini、三臂對照實驗工具、離線示範頁）。
+- 三份合成題集（開發集、兩份同作者保留集）與首跑原始結果；多訊息盲測出題規格。
+- CI 新增 `reconcile-candidate` job；`npm run test:reconcile`。
+### Docs
+- 產品定位升級為「AI 家庭營養對帳系統」（ADR-008～012）；KNOWN_ISSUES K-016～K-019。
 
 ## [repo-init] - 2026-12-21
 ### Added

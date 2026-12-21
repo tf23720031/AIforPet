@@ -1,0 +1,158 @@
+#!/usr/bin/env node
+/*
+ * reconcile_v1 測試（L1 離線模擬 + L2 已開卷回歸）。不呼叫任何真實 API。
+ * 失敗時 exit 1。執行：node candidate/reconcile_v1/tests/run_all.cjs
+ */
+'use strict'
+const assert = require('node:assert/strict')
+const path = require('node:path')
+const root = path.join(__dirname, '..')
+const R = require(path.join(root, 'src/reconcile.js'))
+const V = require(path.join(root, 'src/ledger.js'))
+const H = require(path.join(root, 'src/hybrid.js'))
+const LLM = require(path.join(root, 'src/llm_only.js'))
+const { predictionFromState } = require(path.join(root, 'src/predict.js'))
+const { scoreScenario, summarize } = require(path.join(root, 'experiment/score.js'))
+
+let pass = 0; let fail = 0
+async function t (name, fn) {
+  try { await fn(); pass++; console.log('PASS', name) } catch (e) { fail++; console.log('FAIL', name, '\n  ', e.message.split('\n').slice(0, 6).join('\n   ')) }
+}
+const msg = (id, sender, hhmm, text, extra = {}) => ({ id, sender, ts: `2026-12-21T${hhmm}:00+08:00`, text, ...extra })
+const run = (pets, msgs) => { const st = R.newState({ pets }); const out = msgs.map(m => R.applyMessage(st, m)); return { st, out, view: V.buildView(st) } }
+
+;(async () => {
+  // ---------- L2：三份題集回歸（皆已開卷） ----------
+  for (const f of ['dev_scenarios', 'holdout_paraphrase', 'holdout2']) {
+    await t(`回歸 ${f}（已開卷，非準確率）`, () => {
+      const data = require(path.join(root, 'data', f + '.json'))
+      const rows = data.scenarios.map(sc => { const st = R.newState({ pets: sc.pets }); for (const m of sc.messages) R.applyMessage(st, m); return scoreScenario(sc, predictionFromState(sc.id, st)) })
+      const s = summarize(rows)
+      assert.equal(s.falseWrites, 0, '錯誤入帳必須為 0')
+      assert.equal(s.mainPass, s.scenarios, '主要結論：' + rows.filter(r => !r.main).map(r => r.id).join(','))
+    })
+  }
+
+  // ---------- L1：手帳不變量 ----------
+  await t('待確認、矛盾不計入已確認合計', () => {
+    const { view } = run(['小橘'], [msg('m1', '媽媽', '08:00', '我餵小橘乾糧40克，每公斤3600大卡'), msg('m2', '爸爸', '08:10', '小橘吃了乾糧40克')])
+    assert.equal(view.byPet['小橘'].confirmedKcal, 144)
+    assert.equal(view.byPet['小橘'].sections.pending.length, 1)
+    assert.equal(view.byPet['小橘'].pendingKcalMax, 144)
+  })
+  await t('每則最多顯示 2 個問題、依影響排序', () => {
+    const st = R.newState({ pets: ['小橘', '小黑'] })
+    R.applyMessage(st, msg('m1', '媽媽', '08:00', '我放了小橘乾糧40克，也放了小黑乾糧40克，每公斤3600大卡'))
+    R.applyMessage(st, msg('m2', '爸爸', '08:05', '小橘吃了乾糧40克'))
+    const r = R.applyMessage(st, msg('m3', '哥哥', '08:30', '剩下10克沒吃'))
+    assert.ok(r.ask.length <= R.CFG.maxQuestionsPerMessage)
+  })
+  await t('按鈕回答：可能重複 → 同一次，合併後只算一次', () => {
+    const { st } = run(['小橘'], [msg('m1', '媽媽', '08:00', '我餵小橘乾糧40克，每公斤3600大卡'), msg('m2', '爸爸', '08:10', '小橘吃了乾糧40克')])
+    const q = R.openQuestions(st)[0]
+    assert.equal(q.code, 'possible_duplicate')
+    assert.ok(R.answer(st, q.id, 'same'))
+    const v = V.buildView(st)
+    assert.equal(v.byPet['小橘'].confirmedKcal, 144); assert.equal(v.questions.length, 0)
+    const e = st.events.find(x => R.visible(x)); assert.deepEqual(e.reporters.sort(), ['媽媽', '爸爸'].sort())
+    assert.ok(e.evidence.some(x => x.sender === '爸爸' && x.role === 'duplicate'), '保留第二位回報者的原文證據')
+  })
+  await t('按鈕回答：矛盾 → 選定份量並留歷程', () => {
+    const { st } = run(['小橘'], [msg('m1', '媽媽', '08:00', '我早上餵小橘乾糧40克，每公斤3600大卡'), msg('m2', '爸爸', '08:30', '媽媽早上餵小橘的乾糧是30克')])
+    const q = R.openQuestions(st).find(x => x.code === 'conflict')
+    R.answer(st, q.id, 1)
+    const e = st.events[0]; assert.equal(e.status, 'confirmed'); assert.equal(e.kcal, 108); assert.ok(e.history.some(h => h.resolvedBy))
+  })
+  await t('按鈕回答：投放或吃下 → 投放量時以相減計', () => {
+    const { st } = run(['小橘'], [msg('m1', '媽媽', '08:00', '小橘吃了乾糧30克，每公斤3600大卡'), msg('m2', '媽媽', '09:00', '還剩10克沒吃')])
+    const q = R.openQuestions(st).find(x => x.code === 'served_or_eaten'); R.answer(st, q.id, 'served')
+    assert.equal(st.events[0].eaten.value, 20); assert.equal(st.events[0].kcal, 72)
+  })
+  await t('克重回答後可換算以克計的標示', () => {
+    const { st } = run(['小黑'], [msg('m1', '媽媽', '19:00', '我餵小黑罐頭一罐'), msg('m2', '媽媽', '19:05', '罐頭每100克80大卡')])
+    const q = R.openQuestions(st).find(x => x.code === 'label_basis'); R.answer(st, q.id, 85)
+    assert.equal(st.events[0].kcal, 68)
+  })
+  await t('證據位置對得回原文', () => {
+    const text = '呃 那個 我剛剛 餵小黑 罐頭 半罐 喔 每罐九十大卡'
+    const { st } = run(['小黑'], [msg('m1', '爸爸', '19:00', text, { source: 'voice' })])
+    for (const ev of st.events[0].evidence) if (ev.end > ev.start) assert.equal(text.slice(ev.start, ev.end), ev.quote)
+  })
+  await t('未知不當零：份量未知不產生熱量、不計入', () => {
+    const { view } = run(['小黑'], [msg('m1', '阿嬤', '15:00', '我給小黑吃了肉乾')])
+    assert.equal(view.byPet['小黑'].confirmedKcal, 0); assert.equal(view.byPet['小黑'].sections.quantity_unknown.length, 1)
+    assert.equal(view.byPet['小黑'].sections.quantity_unknown[0].kcal, null)
+  })
+  await t('LINE 呈現含四種狀態標示與「不計入合計」說明', () => {
+    const { view } = run(['小橘'], [msg('m1', '媽媽', '08:00', '我餵小橘乾糧40克，每公斤3600大卡'), msg('m2', '爸爸', '08:10', '小橘吃了乾糧40克')])
+    const s = V.renderLine(view)
+    assert.match(s, /已確認 144 kcal/); assert.match(s, /待確認/); assert.match(s, /不計入合計/)
+  })
+
+  // ---------- L1：混合式模型路由（mock，只驗證機制，不代表模型準確度） ----------
+  const residualMsg = msg('m1', '媽媽', '08:00', '小橘剛剛吃了一些我們吃剩的白飯')
+  await t('規則能解者不呼叫模型', async () => {
+    const st = R.newState({ pets: ['小橘'] }); let calls = 0
+    await H.applyMessageHybrid(st, msg('m1', '媽媽', '08:00', '我餵小橘乾糧40克'), { modelCall: async () => { calls++; return '{}' } })
+    assert.equal(calls, 0)
+  })
+  await t('殘留子句才呼叫模型，每則最多 1 次，上下文 ≤ 1500 字元', async () => {
+    const st = R.newState({ pets: ['小橘'] })
+    for (let i = 0; i < 12; i++) R.applyMessage(st, msg('p' + i, '爸爸', '07:' + String(10 + i), `我餵小橘乾糧${10 + i}克`))
+    let calls = 0; let len = 0
+    const res = await H.applyMessageHybrid(st, msg('m9', '媽媽', '08:00', '小橘剛剛偷吃了桌上的東西'), { modelCall: async (text) => { calls++; len = text.length; return { mentions: [] } } })
+    assert.equal(calls, 1); assert.ok(len <= H.LIMITS.maxContextChars, 'context ' + len); assert.equal(res.audit.route, 'model_no_valid_candidate')
+  })
+  await t('模型候選：引句不在訊息中 → 拒絕', () => {
+    const v = H.validateCandidate({ quote: '小橘吃了50克白飯', pet: '小橘', item_key: 'other', qty_value: 50, qty_unit: 'g', role: 'eaten' }, residualMsg, { pets: ['小橘'] })
+    assert.equal(v.ok, false); assert.ok(v.why.includes('quote_not_in_message'))
+  })
+  await t('模型候選：數字不在引句中（補造） → 拒絕', () => {
+    const v = H.validateCandidate({ quote: '吃了一些我們吃剩的白飯', pet: '小橘', item_key: 'other', item_noun: '白飯', qty_value: 40, qty_unit: 'g', role: 'eaten' }, residualMsg, { pets: ['小橘'] })
+    assert.equal(v.ok, false); assert.ok(v.why.includes('qty_not_in_quote'))
+  })
+  await t('模型候選：寵物不在清單、品項類別不合法 → 拒絕', () => {
+    const v = H.validateCandidate({ quote: '吃剩的白飯', pet: '旺財', item_key: 'pizza', role: 'eaten' }, residualMsg, { pets: ['小橘'] })
+    assert.ok(v.why.includes('pet_not_in_list')); assert.ok(v.why.includes('item_key_invalid'))
+  })
+  await t('模型候選合格 → 併入，仍由規則決定狀態與熱量', async () => {
+    const st = R.newState({ pets: ['小橘'] })
+    const mock = async () => ({ mentions: [{ quote: '小橘剛剛吃了一些我們吃剩的白飯', pet: '小橘', item_key: 'other', item_noun: '白飯', qty_value: null, qty_unit: null, role: 'eaten', feeder: null, planned: false }] })
+    const res = await H.applyMessageHybrid(st, residualMsg, { modelCall: mock })
+    assert.equal(res.audit.route, 'model_merged'); assert.equal(res.audit.accepted, 1)
+    const e = st.events.find(R.visible); assert.equal(e.status, 'quantity_unknown', '模型沒給份量就是份量未知，不補造'); assert.equal(e.kcal, null)
+    assert.ok(R.openQuestions(st).some(q => q.code === 'quantity_unknown'))
+  })
+  await t('模型錯誤／格式錯誤 → 降級為規則結果並記錄，不重試', async () => {
+    const st = R.newState({ pets: ['小橘'] }); let calls = 0
+    const r1 = await H.applyMessageHybrid(st, residualMsg, { modelCall: async () => { calls++; throw Error('gemini_http_503') } })
+    const r2 = await H.applyMessageHybrid(st, msg('m2', '媽媽', '08:01', '小橘又偷吃了一口人吃的東西'), { modelCall: async () => { calls++; return 'not json' } })
+    assert.equal(r1.audit.route, 'model_error'); assert.equal(r2.audit.route, 'model_error'); assert.equal(calls, 2)
+  })
+  await t('未提供模型時標記需要模型但不呼叫（離線降級）', async () => {
+    const st = R.newState({ pets: ['小橘'] })
+    const r = await H.applyMessageHybrid(st, residualMsg, {})
+    assert.equal(r.audit.route, 'model_needed'); assert.equal(st.modelCalls, 0)
+  })
+
+  // ---------- L1：純 LLM 臂格式檢查 ----------
+  await t('純 LLM：格式錯誤記為無效回答（保留分母）', async () => {
+    const sc = require(path.join(root, 'data/dev_scenarios.json')).scenarios[0]
+    const p = await LLM.runLlmOnly(sc, async () => '{"events":[{"pet":"小橘","item":"kibble","status":"ok"}],"confirmedKcal":{}}')
+    assert.ok(p.error); const r = scoreScenario(sc, p); assert.equal(r.valid, false); assert.equal(r.main, false)
+  })
+  await t('純 LLM：提示包含整段對話，與混合式使用相同評分', async () => {
+    const sc = require(path.join(root, 'data/dev_scenarios.json')).scenarios.find(s => s.id === 'R03')
+    const prompt = LLM.buildPrompt(sc)
+    for (const m of sc.messages) assert.ok(prompt.includes(m.text))
+    const p = await LLM.runLlmOnly(sc, async () => JSON.stringify({ actions: { m1: ['new'], m2: ['possible_duplicate'] }, events: [{ pet: '小橘', item: 'dry', status: 'confirmed', eaten: { value: 40, unit: 'g' }, kcal: 144 }, { pet: '小橘', item: 'dry', status: 'pending' }], confirmedKcal: { 小橘: 144 }, openQuestions: ['possible_duplicate'], alerts: [] }))
+    assert.equal(scoreScenario(sc, p).main, true, '評分器對 LLM 臂與規則臂一視同仁')
+  })
+  await t('gemini 介面：沒有金鑰時拒絕建立（不會默默用假資料）', () => {
+    const { makeGemini } = require(path.join(root, 'src/gemini.js'))
+    assert.throws(() => makeGemini({ apiKey: '' }), /GEMINI_API_KEY/)
+  })
+
+  console.log(fail ? `FAIL ${fail} / ${pass + fail}` : `PASS ${pass}/${pass}`)
+  process.exit(fail ? 1 : 0)
+})()

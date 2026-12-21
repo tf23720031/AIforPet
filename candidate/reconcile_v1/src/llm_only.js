@@ -7,7 +7,7 @@
 const STATUSES = ['confirmed', 'pending', 'conflict', 'quantity_unknown']
 const ACTIONS = ['new', 'duplicate', 'possible_duplicate', 'supplement', 'correction', 'conflict', 'retraction', 'planned', 'answer', 'label_info']
 const QCODES = ['possible_duplicate', 'conflict', 'served_or_eaten', 'target_ambiguous', 'pet_unknown', 'quantity_unknown', 'label_basis', 'label_unknown']
-const ITEMS = ['dry', 'can', 'jerky', 'puree', 'freeze_dried', 'treat', 'meat', 'milk']
+const ITEMS = ['dry', 'can', 'jerky', 'puree', 'freeze_dried', 'treat', 'meat', 'milk', 'other']
 
 const INSTRUCTIONS = [
   '你是家庭寵物飲食對帳助手。家人會陸續傳訊息回報餵食。請把整段對話對帳成一本手帳。',

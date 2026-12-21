@@ -80,3 +80,20 @@ jobs:
           node-version: 22
       - name: core_patch_v3 全套 17 套（含 renderWeb / renderLine 一致性）
         run: node candidate/core_patch_v3/tests/run_all_patch.cjs
+
+  reconcile-candidate:
+    name: 家庭營養對帳候選核心 reconcile_v1（L1 模擬＋L2 已開卷）
+    runs-on: ubuntu-latest
+    needs: hygiene
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 單元與回歸測試（mock 模型，不呼叫真實 API）
+        run: node candidate/reconcile_v1/tests/run_all.cjs
+      - name: 純規則臂三份題集評分（已開卷）
+        run: |
+          for f in dev_scenarios holdout_paraphrase holdout2; do
+            node candidate/reconcile_v1/experiment/run.cjs --arm rules --data candidate/reconcile_v1/data/$f.json
+          done
