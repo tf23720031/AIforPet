@@ -1,0 +1,167 @@
+{
+  "suite": "regression_v4",
+  "pass": 31,
+  "total": 31,
+  "structuredExtractAll": {
+    "status": "未測",
+    "reason": "本輪無線上權限；mock 模型注入另表，不宣稱線上抽取成績"
+  },
+  "mockModel": "mock 注入（候選形狀同既有 extract 離線重播），非本輪線上呼叫",
+  "rows": [
+    {
+      "name": "T1 已吃252不含預計",
+      "pass": true,
+      "detail": "已吃合計 252 kcal（另有預計 30 kcal，未計入已吃）"
+    },
+    {
+      "name": "T1 planned另列30",
+      "pass": true,
+      "detail": "30"
+    },
+    {
+      "name": "T1 status/canWrite/標題",
+      "pass": true,
+      "detail": "ready 已吃合計 252 kcal（另有預計 30 kcal，未計入已吃）"
+    },
+    {
+      "name": "T1 無多餘追問",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "T1b 準備餵不計入",
+      "pass": true,
+      "detail": "已吃合計 210 kcal（另有預計 40 kcal，未計入已吃）"
+    },
+    {
+      "name": "T1c 明天僅預計",
+      "pass": true,
+      "detail": "planned 尚未餵食：預計 280 kcal（未計入已吃）"
+    },
+    {
+      "name": "T1d 否定confirmed_none",
+      "pass": true,
+      "detail": "當天合計 210 kcal[\"主食known\",\"肉乾confirmed_none\"]"
+    },
+    {
+      "name": "T1e 更正改預計",
+      "pass": true,
+      "detail": "已吃合計 252 kcal（另有預計 30 kcal，未計入已吃）"
+    },
+    {
+      "name": "T4 每餐25克一天3餐=270",
+      "pass": true,
+      "detail": "當天合計 270 kcal"
+    },
+    {
+      "name": "T4 basis/meals綁定",
+      "pass": true,
+      "detail": "{\"id\":\"ev9_1uiv2\",\"who\":\"我\",\"when\":\"不確定\",\"item\":\"乾糧\",\"category\":\"main\",\"qtyMin\":25,\"qtyMax\":25,\"unit\":\"g\",\"basis\":\"per_meal\",\"meals\":3,\"kcalPerUnit\":3.6,\"kcalMin\":null,\"kcalMax\":null,\"energyPerWeight\":true,\"gramsPerUnit\":null,\"energyDesc\":\"包裝標示 3600 kcal/kg\",\"rawText\":\"乾糧每餐25克，一天3餐，包裝每公斤3600大卡\",\"freq\":\"daily\",\"eatenRatio\":1,\"unknownReason\":null,\"distinct\":false,\"dupStatus\":\"none\",\"dupResolvedWith\":[],\"tense\":\"eaten\",\"scope\":\"individual\",\"allocation\":null,\"certainty\":\"known\",\"evidence\":{\"quote\":\"乾糧每餐25克，\",\"start\":0,\"end\":8,\"mentionStart\":0,\"mentionEnd\":2},\"quantityEvidence\":{\"quote\":\"每餐25克\",\"start\":2,\"end\":7},\"labelEvidence\":{\"quote\":\"每公斤3600大卡\",\"start\":15,\"end\":24},\"ambiguities\":[],\"pet\":null,\"petEvidence\":null,\"quantityKnown\":true,\"kcalConvertible\":true,\"missingFields\":[],\"missingCode\":null,\"missingReason\":null,\"completeness\":\"complete\",\"stableId\":\"ev_1nwupby\"}"
+    },
+    {
+      "name": "T4 status/canWrite",
+      "pass": true,
+      "detail": "ready 當天合計 270 kcal"
+    },
+    {
+      "name": "T4b 每餐餐數不明追問不猜",
+      "pass": true,
+      "detail": "needs_confirmation 無法估算總量（沒有可換算的項目，另有 1 項未計入）"
+    },
+    {
+      "name": "M9 全體合計375",
+      "pass": true,
+      "detail": "{\"min\":375,\"max\":375} 全體合計 375 kcal（多寵共食，分配不明，未推定單隻份量）"
+    },
+    {
+      "name": "M9 status/canWrite/perPet",
+      "pass": true,
+      "detail": "needs_confirmation"
+    },
+    {
+      "name": "M9 個別未知追問",
+      "pass": true,
+      "detail": "[{\"type\":\"allocation_unknown\",\"eventId\":\"ev11_1mcq5\",\"question\":\"每隻各吃了多少？確認個別份量前不入帳，也不會平均分配。\",\"options\":[\"我知道個別份量\",\"還不確定\"]}]"
+    },
+    {
+      "name": "M9 標題與LINE兩列",
+      "pass": true,
+      "detail": "全體合計 375 kcal（多寵共食，分配不明，未推定單隻份量） | 全體合計 375 kcal（多寵共食，分配不明，未推定單隻份量）\n・主食（整碗）：全體合計 375 kcal\n・主食（個別）：未知，未計入個別合計（不平分）\n？ 每隻各吃了多少？確認個別份量前不入帳，也不會平均分配。\n注意：共食分配不明：僅列全體合計，未確認不得入帳\n寫入需經確認卡：ready 只是可確認狀態，不等同已同意；按下確認後才寫入。\n僅供輔助參考，不能取代獸醫師"
+    },
+    {
+      "name": "T6 合併後210",
+      "pass": true,
+      "detail": "當天合計 210 kcal"
+    },
+    {
+      "name": "T6 替換未知不重複加總",
+      "pass": true,
+      "detail": "[\"主食50\",\"鬆餅0.5\"]"
+    },
+    {
+      "name": "T6 status/canWrite/追問",
+      "pass": true,
+      "detail": "ready/model"
+    },
+    {
+      "name": "T6 採納與重複紀錄",
+      "pass": true,
+      "detail": "{\"candidates\":[{\"item\":\"主食\",\"who\":null,\"when\":\"全天\",\"unit\":\"g\",\"basis\":\"daily\",\"freq\":\"daily\",\"cat\":\"main\",\"raw\":\"主食全天50克，3600 kcal/kg\",\"warning\":null,\"label\":\"3600 kcal/kg\",\"qmin\":50,\"qmax\":50,\"meals\":null,\"grams\":null,\"qtyMin\":50,\"qtyMax\":50,\"evidence\":{\"quote\":\"主食全天50克，3600 kcal/kg\"}},{\"item\":\"鬆餅\",\"who\":null,\"when\":null,\"unit\":\"塊\",\"basis\":null,\"freq\":\"daily\",\"cat\":\"treat\",\"raw\":\"偷吃了半塊鬆餅，每塊60大卡\",\"warning\":null,\"label\":\"每塊60大卡\",\"qmin\":0.5,\"qmax\":0.5,\"meals\":null,\"grams\":null,\"qtyMin\":0.5,\"qtyMax\":0.5,\"evidence\":{\"quote\":\"偷吃了半塊鬆餅，每塊60大卡\"}}],\"adopted\":[{\"item\":\"鬆餅\",\"action\":\"replaced_unknown\",\"tense\":\"eaten\"}],\"rejected\":[],\"conflicts\":[],\"duplicates\":[{\"item\":\"主食\",\"reason\":\"already_counted_local\"}],\"retained\":[],\"missed\":[],\"removedFragments\":[],\"mergeAudit\":{\"candidateSource\":\"model_candidates_injected\",\"beforeSubtotal\":{\"min\":180,\"max\":180},\"afterSubtotal\":{\"min\":210,\"max\":210},\"adopted\":[{\"item\":\"鬆餅\",\"action\":\"replaced_unknown\",\"tense\":\"eaten\"}],\"rejected\":[],\"conflicts\":[],\"duplicates\":[{\"item\":\"主食\",\"reason\":\"already_counted_local\"}],\"removedFragments\":[]},\"remainingUnknown\":[]}"
+    },
+    {
+      "name": "T6 無模型保留未知180",
+      "pass": true,
+      "detail": "partial/fallback 已知項目小計 180 kcal（另有 1 項未計入：鬆餅）"
+    },
+    {
+      "name": "T3 蛋糕未知保留140",
+      "pass": true,
+      "detail": "已知項目小計 140 kcal（另有 1 項未計入：蛋糕）"
+    },
+    {
+      "name": "T3 未採納未知候選",
+      "pass": true,
+      "detail": "{\"candidates\":[{\"item\":\"乾糧\",\"who\":null,\"when\":\"全天\",\"unit\":\"克\",\"basis\":\"daily\",\"freq\":\"daily\",\"cat\":\"main\",\"raw\":\"乾糧全天40克\",\"warning\":null,\"label\":\"3500 kcal/kg\",\"qmin\":40,\"qmax\":40,\"meals\":null,\"grams\":1,\"qtyMin\":40,\"qtyMax\":40,\"evidence\":{\"quote\":\"乾糧全天40克\"}},{\"item\":\"蛋糕\",\"who\":null,\"when\":null,\"unit\":null,\"basis\":null,\"freq\":\"daily\",\"cat\":\"treat\",\"raw\":\"偷吃了一些蛋糕，我不知道多少\",\"warning\":\"食用量未知\",\"label\":null,\"qmin\":null,\"qmax\":null,\"meals\":null,\"grams\":null,\"qtyMin\":null,\"qtyMax\":null,\"evidence\":{\"quote\":\"偷吃了一些蛋糕，我不知道多少\"}}],\"adopted\":[],\"rejected\":[],\"conflicts\":[],\"duplicates\":[{\"item\":\"乾糧\",\"reason\":\"already_counted_local\"}],\"retained\":[{\"item\":\"蛋糕\",\"reason\":\"qty_unknown_retained_local\"}],\"missed\":[],\"removedFragments\":[],\"mergeAudit\":{\"candidateSource\":\"model_candidates_injected\",\"beforeSubtotal\":{\"min\":140,\"max\":140},\"afterSubtotal\":{\"min\":140,\"max\":140},\"adopted\":[],\"rejected\":[],\"conflicts\":[],\"duplicates\":[{\"item\":\"乾糧\",\"reason\":\"already_counted_local\"}],\"removedFragments\":[]},\"remainingUnknown\":[{\"item\":\"蛋糕\",\"reason\":\"未知食物事件：份量與熱量不明，不猜重、不估算\"}]}"
+    },
+    {
+      "name": "衝突 主食60與證據50衝突待確認",
+      "pass": true,
+      "detail": "needs_confirmation [{\"item\":\"主食\",\"localQty\":50,\"modelQty\":60,\"reason\":\"qty_conflict_with_evidence\",\"action\":\"呈現疑點供確認，不默默選一方\"}]"
+    },
+    {
+      "name": "衝突 本地值不被覆寫",
+      "pass": true,
+      "detail": "50"
+    },
+    {
+      "name": "衝突 標示80與原文60衝突不採納待確認",
+      "pass": true,
+      "detail": "已知項目小計 180 kcal（另有 1 項未計入：鬆餅）[{\"item\":\"鬆餅\",\"errs\":[\"label_conflict_with_evidence\"]}]"
+    },
+    {
+      "name": "衝突 半塊誤報一塊不採納待確認",
+      "pass": true,
+      "detail": "已知項目小計 180 kcal（另有 1 項未計入：鬆餅）"
+    },
+    {
+      "name": "漏項 模型漏鬆餅保留未知",
+      "pass": true,
+      "detail": "已知項目小計 180 kcal（另有 1 項未計入：鬆餅）[{\"item\":\"鬆餅\",\"reason\":\"model_omitted_local_unknown\"}]"
+    },
+    {
+      "name": "重複候選 不重複加總210",
+      "pass": true,
+      "detail": "當天合計 210 kcal[{\"item\":\"主食\",\"reason\":\"already_counted_local\"},{\"item\":\"鬆餅\",\"reason\":\"duplicate_candidate\"},{\"item\":\"主食\",\"reason\":\"duplicate_candidate\"}]"
+    },
+    {
+      "name": "漏項 本地漏模型補採納新增",
+      "pass": true,
+      "detail": "[{\"item\":\"布丁\",\"action\":\"adopted_new\",\"tense\":\"eaten\"}] 225"
+    },
+    {
+      "name": "預計合併 採納為planned不計入",
+      "pass": true,
+      "detail": "已吃合計 180 kcal（另有預計 30 kcal，未計入已吃）"
+    }
+  ]
+}

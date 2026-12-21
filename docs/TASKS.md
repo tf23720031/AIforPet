@@ -1,0 +1,32 @@
+# TASKS｜任務看板
+
+狀態：`待辦` → `進行中`（認領後立刻提交）→ `待驗收`（附 PR）→ `已完成`。
+欄位：ID｜任務｜分支｜負責｜狀態｜備註／PR
+
+## 進行中
+| ID | 任務 | 分支 | 負責 | 狀態 | 備註 |
+|---|---|---|---|---|---|
+| — | — | — | — | — | — |
+
+## 待辦
+| ID | 任務 | 分支 | 負責 | 狀態 | 備註 |
+|---|---|---|---|---|---|
+| T-001 | GitHub 分支保護：`main`、`develop` 需 PR + CI 通過；`main` 需持有人核可 | — | 持有人 | 待辦 | GitHub Settings → Branches |
+| T-002 | 真人雙帳號實測（家庭共享、撤回、重複提醒、網站配對），結果記 TEST_REPORT | feature/database | 持有人 + Claude | 待辦 | 不得把真人資料放進 repo |
+| T-003 | 手機錄音與包裝照片辨識實測 | feature/ai-core | 持有人 + Gemini | 待辦 | 需同意流程 |
+| T-004 | 戶外 GPS 運動實測 | feature/line-ui | 持有人 + Codex | 待辦 | |
+| T-005 | 補齊 v3 16 題逐題 JSON，或在授權下重跑 | feature/ai-core | Codex | 待辦 | 目前只有摘要 8/16 |
+| T-006 | 候選核心 v4（任務 A，`01_Core_v4.md`） | feature/ai-core | Gemini | 待辦 | 新資料夾 `candidate/core_v4/` |
+| T-007 | 48 題獨立盲測出題（任務 B，`02_Muse_Blind.md`） | — | 隔離出題者 | 待辦 | **答案不進 repo** |
+| T-008 | 決定是否把 Vercel 連到 Git（ADR-006） | — | 持有人 | 待辦 | |
+| T-009 | 營養紀錄分析需求與資料格式草案 | feature/analytics | Gemini + Claude | 待辦 | |
+| T-010 | 研究候選測試會改寫 `candidate/*/results` 隨機 ID 的問題，讓結果可重現 | feature/ai-core | Claude | 待辦 | 見 KNOWN_ISSUES K-008 |
+
+## 待驗收
+| ID | 任務 | 分支 | 負責 | 狀態 | 備註 |
+|---|---|---|---|---|---|
+
+## 已完成
+| ID | 任務 | 分支 | 負責 | 完成日 | 備註 |
+|---|---|---|---|---|---|
+| T-000 | 建立 repo、目錄結構、分支、共用記憶、CI | main | Claude | 2026-12-21 | 初始提交 |

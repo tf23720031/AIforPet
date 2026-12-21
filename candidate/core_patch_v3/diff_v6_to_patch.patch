@@ -1,0 +1,862 @@
+--- V6 feeding_parser.js
++++ patch feeding_parser.js
+@@ -23,15 +23,15 @@
+ })(typeof globalThis !== "undefined" ? globalThis : this, function () {
+   "use strict";
+ 
+-  const VERSION = "1.3.1"; // core v6：數量+量詞+半完整片語（凍結前修正）
++  const VERSION = "1.4.0"; // core v6 patch：品牌前綴/複合品名/省略指涉/多寵各吃/時態覆蓋
+   const DEFAULT_MEMBERS = ["阿嬤", "阿公", "爸爸", "媽媽", "弟弟", "妹妹", "哥哥", "姊姊", "姐姐", "我"];
+   const DEFAULT_PETS = ["小寶", "花花", "咪咪"];
+   const TIME_WORDS = ["清晨", "早上", "上午", "中午", "下午", "傍晚", "晚上", "晚間", "睡前", "夜裡", "昨天", "前天", "今天", "明天", "後天", "晚點"];
+-  const UNITS = ["公斤", "公克", "克", "g", "kg", "杯", "罐", "條", "根", "片", "塊", "包", "顆", "粒", "匙", "湯匙", "茶匙", "份", "碗"];
++  const UNITS = ["公斤", "公克", "克", "g", "kg", "杯", "罐", "條", "根", "片", "塊", "包", "顆", "粒", "匙", "湯匙", "茶匙", "份", "碗", "碟", "盒", "毫升", "ml"];
+   const TREAT_WORDS = [
+     "雞肉乾", "牛肉乾", "豬肉乾", "魚肉乾", "羊肉乾", "雞肉條", "牛肉條", "豬肉條",
+     "潔牙骨", "潔牙棒", "肉乾", "肉條", "肉泥", "餅乾", "凍乾", "起司", "優格",
+-    "地瓜", "南瓜", "蘋果", "香蕉", "雞肉", "牛肉", "羊肉", "豬肉", "魚肉", "鮭魚",
++    "地瓜", "南瓜", "蘋果", "香蕉", "雞肉", "牛肉", "羊肉", "豬肉", "魚肉", "鮭魚", "羊奶", "牛奶",
+     "雞蛋", "蛋黃", "零食", "點心"
+   ];
+   const MAIN_WORDS = ["濕糧", "乾糧", "主食", "飼料", "鮮食", "罐頭"];
+@@ -142,7 +142,7 @@
+    * 只認明示未來標記，不把「晚上給了」「先給了一條」這類過去式誤判預計。 */
+   function plannedClause(s) {
+     s = String(s || "");
+-    return /(準備|打算|預計|計畫|計劃)(要|再)?(餵|給|吃|加)/.test(s) ||
++    return /(準備|打算|預計|計畫|計劃)(要|再)?(餵|給|吃|加|開|拿|倒|裝)/.test(s) ||
+       /(還要|還會|還想)(再)?(給|餵|吃)/.test(s) ||
+       /(晚點|待會兒|待會|等一下|等會|稍後|之後|明天|後天|明早|今晚|睡前|晚上|下午|傍晚)[^，。；]{0,10}?(才要|才會|要再|再給|再餵|要給|要餵|會給|會餵|準備|打算)/.test(s) ||
+       /(明天|後天|明早)[^，。；]{0,12}?(餵|給|吃)/.test(s) ||
+@@ -163,6 +163,14 @@
+     const idx = clause && clauses ? clauses.indexOf(clause) : -1;
+     const next = idx >= 0 && clauses[idx + 1] ? clauses[idx + 1].text : "";
+     if (finalNegationClause(s)) return "negated";
++    if (clauses && idx >= 0) {
++      const ahead = clauses.slice(idx + 1, idx + 4).map(c => c.text).join("，");
++      // 後續明示吃完覆蓋先前計畫；後續還沒吃/還沒餵覆蓋為未吃（計畫），不抹掉其他已吃事件
++      if (plannedClause(s) && /(吃完了|吃完|吃掉了|已經吃|餵完了|給完了)/.test(ahead) &&
++          !/(還沒|尚未)(吃|餵|給)/.test(ahead)) return "eaten";
++      if ((plannedClause(s) || /(準備|打算|預計)/.test(s)) && /(還沒|尚未)(吃|餵|給)/.test(ahead)) return "planned";
++      if (/(後來|最後|結果)[^，。；]{0,8}?(沒餵|沒給|沒吃|不餵了|不給了|取消)/.test(ahead) && plannedClause(s)) return "negated";
++    }
+     if (plannedClause(s)) return "planned";
+     // 「肉乾還沒給，晚點才要給」：本子句否定、下一子句明示未來 → 預計而非確認沒有
+     if (/(還沒|尚未)(給|餵|吃)/.test(s) && plannedClause(next)) return "planned";
+@@ -257,14 +265,14 @@
+         start: m.index, end: m.index + m[0].length, raw: m[0]
+       });
+     }
+-    const unitRangeRe = new RegExp("(" + NUM + ")\\s*(?:到|-|~|–|—)\\s*(" + NUM + ")\\s*(?:kcal|大卡)(?:\\s*\\/\\s*(條|根|片|塊|包|顆|粒|份|罐))?", "gi");
++    const unitRangeRe = new RegExp("(" + NUM + ")\\s*(?:到|-|~|–|—)\\s*(" + NUM + ")\\s*(?:kcal|大卡)(?:\\s*\\/\\s*(條|根|片|塊|包|顆|粒|份|罐|碟|盒))?", "gi");
+     while ((m = unitRangeRe.exec(text))) {
+       labels.push({
+         kind: "unit_range", kcalMin: num(m[1]), kcalMax: num(m[2]), unit: m[3] || null,
+         desc: `約 ${m[1]}–${m[2]} kcal`, start: m.index, end: m.index + m[0].length, raw: m[0]
+       });
+     }
+-    const unitRe = new RegExp("(?:每|一|整)?\\s*(條|根|片|塊|包|顆|粒|份|罐)\\s*(" + NUM + ")\\s*(?:kcal|大卡)|(" + NUM + ")\\s*(?:kcal|大卡)\\s*\\/\\s*(條|根|片|塊|包|顆|粒|份|罐)", "gi");
++    const unitRe = new RegExp("(?:每|一|整)?\\s*(條|根|片|塊|包|顆|粒|份|罐|碟|盒)\\s*(" + NUM + ")\\s*(?:kcal|大卡)|(" + NUM + ")\\s*(?:kcal|大卡)\\s*\\/\\s*(條|根|片|塊|包|顆|粒|份|罐|碟|盒)", "gi");
+     while ((m = unitRe.exec(text))) {
+       const unit = m[1] || m[4], value = num(m[2] || m[3]);
+       if (value == null) continue;
+@@ -321,7 +329,30 @@
+         mentions.push({ item: m[0], baseItem: word, category: "treat", start, end });
+       }
+     }
++    // 容器複合品名：半罐<品牌>罐、一包<品牌>包等，數量+量詞後的名詞以同量詞/糧結尾時建提及，
++    // 不把寵物名或標示數字當食物（每罐九十大卡的「九十大卡」不符結尾規則）。
++    const containerRe = new RegExp("(?:半|" + NUM + ")\\s*(罐|包|盒)\\s*([一-鿿]{1,5}?(?:罐|包|盒|糧))", "g");
++    while ((m = containerRe.exec(text))) {
++      const noun = m[2];
++      const start = m.index + m[0].length - noun.length, end = start + noun.length;
++      if (/^(大卡|熱量|包裝)/.test(noun)) continue;
++      if (mentions.some(x => start < x.end && end > x.start)) continue;
++      mentions.push({ item: noun, category: "main", start, end, containerCompound: true });
++    }
+     mentions.sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
++    // 相鄰複合品名合併：兩個品項提及零間隔相鄰（鮭魚+起司、優格+凍乾）視為單一複合品項，
++    // 後接餅/糕等食物後綴一併納入；有數量/動詞/標點間隔者不合併（分開品項保留）。
++    for (let i = 0; i < mentions.length - 1; i++) {
++      const a = mentions[i], b = mentions[i + 1];
++      if (b.start === a.end && a.category === b.category) {
++        let end = b.end;
++        const suffix = text.slice(end, end + 1);
++        if (/[餅糕乾條棒骨泥粉]/.test(suffix) && !mentions.some((y, j) => j !== i && j !== i + 1 && y.start === end)) end += 1;
++        mentions.splice(i, 2, { item: text.slice(a.start, end), baseItem: b.baseItem || b.item,
++          category: a.category, start: a.start, end, compound: true });
++        i--;
++      }
++    }
+     // 原文位置防重（core v5）：重疊提及只保留最長 span。複合品項「雞肉乾」
+     // 同時含「雞肉」「肉乾」子字串，若各建事件會把同一份量重算兩次；
+     // 真正分開吃（雞肉及肉乾，span 不重疊）則保留兩筆，不合併。
+@@ -388,6 +419,42 @@
+     }
+     return options.speaker || "我";
+   }
++  /* 寵物歸屬：明示名單優先；否則子句主詞「X吃/X也吃」或接收者「給/餵X」通用偵測。
++   * 人名（家人）、時間、食物、代詞不當寵物；缺證據不補造，pet=null。 */
++  function detectPet(text, mention, clauses, options) {
++    const clause = clauseAt(clauses, mention.start);
++    const local = text.slice(clause.start, clause.end);
++    const members = options.members || DEFAULT_MEMBERS;
++    for (const name of (options.pets || [])) {
++      const i = local.indexOf(name);
++      if (i >= 0) return { pet: name, evidence: { quote: name, start: clause.start + i, end: clause.start + i + name.length } };
++    }
++    const bad = x => !x || members.includes(x) || TIME_WORDS.includes(x) ||
++      /^(牠|它|他|她|我|兩隻|三隻|四隻|多隻|今天|昨天|明天|早上|晚上|下午|中午|另外|又|再|也|包裝|標示|熱量|主食|乾糧|濕糧|飼料|零食)$/.test(x) ||
++      /(吃|餵|給|說|的|了|和|與|跟)$/.test(x);
++    let m = local.match(/^([一-鿿]{2,3}?)(?:剛剛|剛才|已經|也|就)?(?:吃掉|吃完|吃了|吃)/);
++    if (m && !bad(m[1])) {
++      // 主詞後接合吃/一起吃是多寵，不指派單隻
++      if (!/(合吃|一起吃|共食)/.test(local.slice(m[1].length, m[1].length + 8)))
++        return { pet: m[1], evidence: { quote: m[1], start: clause.start, end: clause.start + m[1].length } };
++    }
++    m = local.match(/(?:給|餵)([一-鿿]{2,3}?)(?=[一-鿿]{0,6}?(?:半|[一二兩三四五六七八九十\d])|，|。|；|$)/);
++    if (m && !bad(m[1]) && !/(肉乾|肉條|餅乾|飼料|乾糧|濕糧|零食|罐|包|塊|條|根|片|杯|碗|碟)/.test(m[1]) &&
++        !/^[一二兩三四五六七八九十半\d]/.test(m[1])) {
++      const i = local.indexOf(m[1], m.index);
++      const absStart = clause.start + i, absEnd = absStart + m[1].length;
++      // 接收者候選與食物提及重疊時是食物本身，不是寵物
++      if (!(mention && absStart < mention.end && absEnd > mention.start))
++        return { pet: m[1], evidence: { quote: m[1], start: absStart, end: absEnd } };
++    }
++    return { pet: null, evidence: null };
++  }
++  function petCountIn(text) {
++    const m = String(text).match(/([二兩三四五六])隻/);
++    if (m) return parseChineseNumber(m[1]);
++    if (/多隻/.test(text)) return null;
++    return null;
++  }
+   function findWhen(text, mention, clauses) {
+     const clause = clauseAt(clauses, mention.start);
+     const local = text.slice(clause.start, Math.min(clause.end, mention.end + 12));
+@@ -444,8 +511,11 @@
+     }
+     m = null;
+     // 品項前：一條肉乾 / 三塊餅乾 / 40 克主食
+-    const beforeRe = new RegExp("(半|" + NUM + ")\\s*(小)?\\s*(" + unitAlt + ")(半)?\\s*(小|大)?\\s*(?:的)?\\s*$"); // 兩塊小餅乾/一罐半濕糧
++    // 品項前數量可隔品牌/修飾前綴（數量+品牌前綴+品名）：
++    // 前綴限 1-4 字且不得含標示/動詞/總量詞，避免借用標示或他項數量。
++    const beforeRe = new RegExp("(半|" + NUM + ")\\s*(小)?\\s*(" + unitAlt + ")(半)?\\s*(小|大)?\\s*(?:的)?\\s*([一-鿿]{0,4})\\s*$");
+     m = before.match(beforeRe);
++    if (m && m[5] && /(大卡|包裝|標示|熱量|每|吃|餵|給|共|總|另外|又|再|也)/.test(m[5])) m = null;
+     if (m) { const v = qtyPhraseValue(m[1], m[4]); const absStart = beforeStart + m.index;
+       return { qtyMin: v, qtyMax: v, unit: normalizeUnit(m[3]), raw: m[0],
+         evidence: { quote: text.slice(absStart, absStart + m[0].length), start: absStart, end: absStart + m[0].length } }; }
+@@ -526,7 +596,8 @@
+       perMax *= Number(ev.gramsPerUnit);
+     }
+     if (ev.energyPerWeight && ev.unit === "kg") { perMin *= 1000; perMax *= 1000; }
+-    const meals = ev.basis === "per_meal" ? (Number(ev.meals) || 1) : 1;
++    const meals = (ev.basis === "per_meal" ? (Number(ev.meals) || 1) : 1) *
++      (ev.scope === "each" && Number(ev.petCount) > 1 ? Number(ev.petCount) : 1);
+     const ratio = Number(ev.eatenRatio) > 0 ? Number(ev.eatenRatio) : 1;
+     const a = Number(ev.qtyMin) * meals;
+     const b = (ev.qtyMax == null ? Number(ev.qtyMin) : Number(ev.qtyMax)) * meals;
+@@ -639,8 +710,25 @@
+         ifDiff: kb.known ? { min: min + kb.min, max: max + kb.max } : null
+       };
+     });
++    // 多寵各吃/分寵已知：全體合計與每隻分列，不均分未知分配
++    const perPetBreakdown = [];
++    for (const x of counted) {
++      if (x.ev.scope === "each" && Number(x.ev.petCount) > 1) {
++        perPetBreakdown.push({ pet: null, each: true, petCount: Number(x.ev.petCount),
++          min: x.kcal.min / Number(x.ev.petCount), max: x.kcal.max / Number(x.ev.petCount), item: x.ev.item });
++      } else if (x.ev.pet) {
++        const row = perPetBreakdown.find(r => r.pet === x.ev.pet);
++        if (row) { row.min += x.kcal.min; row.max += x.kcal.max; }
++        else perPetBreakdown.push({ pet: x.ev.pet, min: x.kcal.min, max: x.kcal.max });
++      }
++    }
++    const distinctPets = new Set(perPetBreakdown.filter(r => r.pet).map(r => r.pet));
++    const hasEach = perPetBreakdown.some(r => r.each);
++    const knownGroupTotal = (distinctPets.size >= 2 || hasEach) && counted.length
++      ? { min, max } : null;
+     return {
+-      min, max, occMin, occMax,
++      min, max, occMin, occMax, perPetBreakdown,
++      knownGroupTotal,
+       hasOccasional: occasional.length > 0, occasional,
+       unknown, counted, pending: pendingDetail, hasUnknown: unknown.length > 0,
+       unknownItems: unknown.map(u => ({ item: u.ev.item, reason: u.reason, code: u.code,
+@@ -649,8 +737,8 @@
+       planned, plannedMin, plannedMax, plannedUnknown,
+       hasPlanned: planned.length > 0 || plannedUnknown.length > 0,
+       groupCounted,
+-      groupTotal: groupCounted.length ? { min: groupMin, max: groupMax } : null,
+-      perPet: groupCounted.length ? null : undefined,
++      groupTotal: groupCounted.length ? { min: groupMin, max: groupMax } : knownGroupTotal,
++      perPet: groupCounted.length ? null : (perPetBreakdown.length ? perPetBreakdown : undefined),
+       individualUnknown: groupCounted.length > 0
+     };
+   }
+@@ -687,6 +775,12 @@
+     if (!c.counted.length && c.planned && c.planned.length) {
+       return `尚未餵食：預計 ${fmtRange(c.plannedMin, c.plannedMax)} kcal（未計入已吃）`;
+     }
++    if (c.knownGroupTotal && c.perPetBreakdown && c.perPetBreakdown.length) {
++      const parts = c.perPetBreakdown.map(r => r.each
++        ? `每隻 ${fmtRange(r.min, r.max)} kcal（共 ${r.petCount} 隻）`
++        : `${r.pet} ${fmtRange(r.min, r.max)} kcal`).join("、");
++      return `全體合計 ${fmtRange(c.min, c.max)} kcal（${parts}）` + plannedSuffix;
++    }
+     if (c.planned && c.planned.length) return `已吃合計 ${fmtRange(c.min, c.max)} kcal` + plannedSuffix;
+     return `當天合計 ${fmtRange(c.min, c.max)} kcal`;
+   }
+@@ -744,6 +838,11 @@
+         if (trail && nounRaw.length > trail[0].length) { qty = num(trail[1]); unit = normalizeUnit(trail[3]); }
+       }
+       if (/^(但|可是|後來|最後|結果|還是|就|決定|取消|沒|不)/.test(rest)) continue;
++      // 受詞含數量+量詞片語（寵物名+半包+品牌）是已建事件的殘片，不是新食物
++      if (new RegExp("(半|" + NUM + ")\\s*(小)?\\s*(克|公克|g|杯|罐|條|根|片|塊|包|顆|粒|份|碗|碟)").test(nounRaw)) continue;
++      // 「<數量食物>給<受詞>」受詞是寵物接收者，不是食物
++      if ((verb === "給" || verb === "餵" || verb === "給了" || verb === "餵了") &&
++          new RegExp("(半|" + NUM + ")\\s*(小)?\\s*(克|公克|g|杯|罐|條|根|片|塊|包|顆|份|碗)").test(text.slice(clause.start, m.index))) continue;
+       let noun = cleanUnknownNoun(nounRaw);
+       // 受詞後接動詞敘述（小寶吃了／雞腿吃完了）：切在動詞前再判定
+       noun = noun.split(/(吃|餵|給)/)[0];
+@@ -834,7 +933,7 @@
+       const who = findWho(t, mention, clauses, options);
+       const when = findWhen(t, mention, clauses);
+       const qty = extractQuantity(t, mention, clauses, mentions, labels);
+-      const isWet = /濕糧|罐頭/.test(mention.item);
++      const isWet = /濕糧|罐頭/.test(mention.item) || mention.containerCompound || /罐$/.test(mention.item.trim());
+       const mealsCount = findMeals(t, clauses, clause);
+       const perMeal = mention.category === "main" &&
+         (/每餐|(?<![同這那])一餐|每頓|(?<![同這那])一頓|早晚各|各\s*(?:半|[一二兩三四五六七八九十\d.]+)\s*(?:克|公克|g|杯)/.test(local) ||
+@@ -860,11 +959,12 @@
+         }
+       } else if (isWet) {
+         label = nearestLabel(labels, mention, clauses, l => (l.kind === "unit" || l.kind === "bare") &&
+-          (!l.unit || l.unit === "罐") && !labelBlocked(l));
++          (!l.unit || l.unit === (qty && qty.unit) || l.unit === "罐" || l.unit === "包") && !labelBlocked(l));
+       } else {
+         // 零食標示只取同子句附近，避免主食密度誤配零食（6-2 回歸教訓）。
+         label = nearestLabel(labels, mention, clauses, l =>
+-          l.start >= clause.start - 4 && l.start < Math.min(text.length, mention.end + 56) && !labelBlocked(l));
++          l.start >= clause.start - 4 && l.start < Math.min(text.length, mention.end + 56) && !labelBlocked(l) &&
++          (l.kind !== "unit" || !qty || !l.unit || l.unit === qty.unit));
+         if (label && label.kind === "density" && mention.category === "treat" &&
+             !new RegExp(escapeRegExp(mention.baseItem || mention.item) + "[^，。；]{0,24}$").test(t.slice(clause.start, label.start))) {
+           // 密度若不是緊跟在零食品項後，多半屬於主食。
+@@ -888,6 +988,12 @@
+         quantityEvidence: qty && qty.evidence ? qty.evidence : null
+       });
+ 
++      const petInfo = detectPet(t, mention, clauses, options);
++      ev.pet = petInfo.pet; ev.petEvidence = petInfo.evidence;
++      const pc = petCountIn(t);
++      if (pc && pc > 1 && /(隻)[^，。；]{0,10}各(吃|餵|給)/.test(t) && tense === "eaten") {
++        ev.scope = "each"; ev.petCount = pc; ev.allocation = "each_known";
++      }
+       if (label) {
+         ev.labelEvidence = { quote: t.slice(label.start, label.end), start: label.start, end: label.end };
+         ev.energyDesc = "包裝標示 " + label.desc + (label.needsConfirmation ? "，待確認單位" : "");
+@@ -925,7 +1031,7 @@
+         ev.ambiguities.push({ type: "meals_unknown",
+           question: `「${ev.item}」每餐 ${ev.qtyMin} ${ev.unit === "g" ? "克" : ev.unit}，一天吃幾餐？`,
+           options: ["一天2餐", "一天3餐", "一天4餐"] });
+-      } else if (allocationUnknown && tense === "eaten" &&
++      } else if (allocationUnknown && tense === "eaten" && ev.scope !== "each" &&
+           (/(一起吃|一起餵|共食|共同吃|合吃|分著吃|分吃|共用|共享|合用|同碗|分一罐|分一碗|分一包)/.test(local) ||
+            mentions.filter(y => !y.negated && !y.isLabelMention).length === 1)) {
+         ev.unknownReason = "多寵共食，分配不明，不平分";
+@@ -958,6 +1064,22 @@
+       events.push(ev);
+     }
+ 
++    // 後置同單位標示共享：標示子句無品項（如句末「一塊十大卡」）時，
++    // 同單位且缺標示的先前事件共用此標示；單位不同不借用。
++    for (const l of labels) {
++      if (l.kind !== "unit" || !l.unit) continue;
++      const lc = clauseAt(clauses, l.start);
++      if (mentions.some(y => y.start >= lc.start && y.start < lc.end && !y.isLabelMention)) continue;
++      for (const ev of events) {
++        if (ev.unit === l.unit && ev.kcalPerUnit == null && ev.kcalMin == null && !ev.unknownReason &&
++            !/(不知道多少|份量不明|熱量不明|沒寫|無包裝)/.test(ev.evidence ? ev.evidence.quote : "") &&
++            ev.evidence && ev.evidence.start < l.start) {
++          ev.kcalPerUnit = l.kcalPerUnit; ev.energyPerWeight = false;
++          ev.energyDesc = "包裝標示 " + l.desc + "（後置同單位標示）";
++          ev.labelEvidence = { quote: t.slice(l.start, l.end), start: l.start, end: l.end };
++        }
++      }
++    }
+     // 同品項標示繼承（前後提及皆可）：「爸爸餵肉乾，阿嬤也餵肉乾，一條25大卡」
+     for (const ev of events) {
+       if (ev.kcalPerUnit == null && ev.kcalMin == null && !ev.unknownReason) {
+@@ -1028,13 +1150,13 @@
+       // 子句已有未知食物受詞時由未知食物事件處理，不再繼承前項品項重複建構
+       if (unknownFoods.some(f => !f.negated && f.clause.start === clause.start)) continue;
+       const hasTime = TIME_STARTERS.some(tw => clause.text.includes(tw));
+-      const additive = /也|又|再/.test(clause.text);
++      const additive = /也|又|再|另外/.test(clause.text);
+       if (!hasTime && !additive) continue;
+       if (/包裝|標示/.test(clause.text)) continue;
+       const sorted = events.slice().sort((a, b) => (a.evidence.start - b.evidence.start));
+       const prev = sorted.filter(e => e.evidence.end <= clause.start).pop();
+       const next = sorted.find(e => e.evidence.start >= clause.end);
+-      const ref = prev || next;
++      let ref = prev || next;
+       if (!ref || ref.unknownReason) continue;
+       const qtyM = clause.text.match(new RegExp("(半|" + NUM + ")\\s*(小)?\\s*(克|公克|g|杯|罐|條|根|片|塊|包|顆|份|碗)", "i"));
+       const qtyInLabel = qtyM && labels.some(l => clause.start + qtyM.index >= l.start &&
+@@ -1042,6 +1164,28 @@
+       const isDefinition = /(一|每)(杯|罐|條|根|片|塊|包|顆)[^，。；]{0,6}(克|公克|g)/.test(clause.text) && !additive;
+       const memberInClause = (options.members || DEFAULT_MEMBERS).find(w => clause.text.includes(w));
+       const whenInClause = TIME_WORDS.filter(w => clause.text.includes(w)).pop() || ref.when;
++      // 省略品項指涉：同單位先行品項不唯一時不默認，保留未知追問
++      if (qtyM && !qtyInLabel && !isDefinition) {
++        const unit0 = normalizeUnit(qtyM[3]);
++        const antecedents = [];
++        for (const e of sorted.filter(e => e.evidence.end <= clause.start && e.unit === unit0 && e.tense === "eaten"))
++          if (!antecedents.some(a => normalizeName(a.item) === normalizeName(e.item))) antecedents.push(e);
++        if (antecedents.length === 1) ref = antecedents[0];
++        if (antecedents.length !== 1 && antecedents.length > 0) {
++          events.push(makeEvent({
++            who: memberInClause || null, when: whenInClause, item: "未明示品項", category: "treat",
++            pet: (antecedents[0] && antecedents[0].pet) || null,
++            qtyMin: num(qtyM[1]), qtyMax: num(qtyM[1]), unit: unit0, basis: "daily", meals: 1,
++            rawText: t, tense: classifyTense(clause.text), certainty: "low",
++            unknownReason: "省略品項指涉不明，多個先行詞待確認",
++            ambiguities: [{ type: "antecedent_ambiguous",
++              question: `這一${unit0}是指${antecedents.map(a => "「" + a.item.trim() + "」").join("還是")}？確認前不入帳。`,
++              options: antecedents.map(a => a.item.trim()).concat("還不確定") }],
++            evidence: { quote: clause.text, start: clause.start, end: clause.end }
++          }));
++          continue;
++        }
++      }
+       if (qtyM && !qtyInLabel && !isDefinition && num(qtyM[1]) != null) {
+         let unit = normalizeUnit(qtyM[3]);
+         let qtyVal = num(qtyM[1]);
+@@ -1052,8 +1196,10 @@
+           qtyVal = Number(ref.qtyMin) * qtyVal;
+           unit = ref.unit;
+         }
++        const petInClause = detectPet(t, { start: clause.start }, clauses, options);
+         const ev = makeEvent({
+           who: memberInClause || ref.who, when: whenInClause,
++          pet: petInClause.pet || ref.pet || null, petEvidence: petInClause.evidence || ref.petEvidence || null,
+           item: ref.item, category: ref.category,
+           qtyMin: qtyVal, qtyMax: qtyVal, unit,
+           basis: "daily", meals: 1, rawText: t, tense: classifyTense(clause.text),
+@@ -1209,7 +1355,7 @@
+     }
+     // 無標示餐桌食物已由詞彙表建立事件；補上未知原因，避免被當一般缺標示。
+     for (const ev of events) {
+-      if (/雞肉|牛肉|羊肉|豬肉|魚肉|蘋果|香蕉|地瓜|南瓜/.test(ev.item) &&
++      if (/雞肉|牛肉|羊肉|豬肉|魚肉|蘋果|香蕉|地瓜|南瓜|羊奶|牛奶/.test(ev.item) &&
+           ev.kcalPerUnit == null && ev.kcalMin == null && !ev.unknownReason) {
+         ev.unknownReason = "無包裝標示，份量與熱量不明，不估算";
+         ev.energyDesc = "無包裝標示";
+@@ -1313,6 +1459,11 @@
+             ? `「${u.ev.item.trim()}」份量已記 ${u.ev.qtyMin} ${u.ev.unit === "g" ? "克" : u.ev.unit}，只缺包裝熱量標示：標示是多少（kcal/kg 或每份大卡）？不知道會列未計入。`
+             : `「${u.ev.item}」大概多少、包裝熱量多少？不知道也沒關係，會列未計入。`
+         });
++      } else if (/指涉不明/.test(u.reason)) {
++        const amb = (u.ev.ambiguities || []).find(a => a.type === "antecedent_ambiguous");
++        questions.push({ type: "antecedent_ambiguous", eventId: u.ev.id,
++          question: amb ? amb.question : "這一項是指哪個品項？確認前不入帳。",
++          options: amb ? amb.options : ["還不確定"] });
+       } else if (u.code === "sanity") {
+         questions.push({ type: "sanity_check", eventId: u.ev.id, question: u.reason });
+       }
+@@ -1413,7 +1564,7 @@
+     eventKcal, sanityReason, detectDuplicates, dupScore,
+     applyCorrection, resolveDuplicate, applyBasisAnswer,
+     extractLabels, splitClauses, parseChineseNumber, toPrototypeEvents,
+-    buildQuestions, classifyTense, plannedClause, parseMeals, annotateEvent, finalNegationClause,
++    buildQuestions, classifyTense, plannedClause, parseMeals, annotateEvent, finalNegationClause, detectPet, petCountIn,
+     _internals: { extractMentions, extractQuantity, normalizeName, timeSlot }
+   };
+ });
+
+--- V6 review_core.js
++++ patch review_core.js
+@@ -14,7 +14,7 @@
+   if (root) root.FeedingReviewCore = api;
+ })(typeof globalThis !== "undefined" ? globalThis : this, function (P) {
+   "use strict";
+-  const VERSION = "3.2.5"; // core v6 凍結前修正
++  const VERSION = "3.3.0"; // core v6 patch：P0 合併防誤計 + P1 路由順序
+   const MAX_LEN = 2000;
+ 
+   function clone(x) { return JSON.parse(JSON.stringify(x)); }
+@@ -58,7 +58,7 @@
+     if (sanity) return { status: "invalid", reasons: ["sanity_rejected"] };
+     if ((c.pending || []).length || parsed.questions.some(q =>
+         q.type === "basis_ambiguous" || q.type === "possible_duplicate" || q.type === "qty_unaccounted" ||
+-        q.type === "meals_unknown" || q.type === "allocation_unknown" || q.type === "model_conflict"))
++        q.type === "meals_unknown" || q.type === "allocation_unknown" || q.type === "model_conflict" || q.type === "antecedent_ambiguous" || q.type === "residual_unaccounted"))
+       return { status: "needs_confirmation", reasons: ["pending_confirmation"] };
+     if ((c.unknown || []).length) return { status: "partial", reasons: ["unknown_items_retained"] };
+     const evs = parsed.events || [];
+@@ -72,35 +72,107 @@
+     return { status: "ready", reasons: [] };
+   }
+ 
+-  /* 路由（任務書第3節）：本地明確不呼叫LLM；資料不存在問人；
+-   * 原文有資料但指涉不清才考慮模型；敏感/非餵食/超長/共食分配不明不送模型。 */
+-  function decideRoute(text, parsed, cls, options) {
++  /* P1 路由順序（先 P0 決定什麼可算，再擴大路由）：
++   * 1 非餵食/全句未餵/取消 → 本地結束
++   * 2 多寵分配不明/多人重述待確認 → 本地追問（資訊本來就沒有，不叫模型猜）
++   * 3 已辨識但有未歸屬數量/人物、複合品名殘片、未知食物子句 → 先本地正規化，
++   *   仍有殘留才交模型（每題最多一次）；無模型降級保留未知，ready 也攔截
++   * 4 資訊明確缺失（標示/杯重/份量）→ 只問缺欄位
++   * 5 算式證據完整 → 本地計算（中文數字/公克/包裝標示/量詞前置已正規化） */
++  function residualScan(text, parsed) {
+     const t = String(text || "");
+-    if (cls.status === "invalid" || cls.status === "out_of_scope") return { route: "local", escalate: false, why: "不送模型：" + cls.reasons.join(",") };
+-    if (cls.status === "planned") return { route: "local", escalate: false, why: "預計未餵，不計入已吃，不送模型" };
+-    if (cls.status === "confirmed_none") return { route: "local", escalate: false, why: "確認沒有餵食，不送模型" };
+-    if (/一起吃|一起餵|共食|共同吃|合吃|分著吃|分吃|共用|共享|同碗|兩隻|三隻|多隻/.test(t) && /不知道|不確定|不清楚|分配|誰吃多少|各吃多少/.test(t)) return { route: "local", escalate: false, why: "共食分配不明，問人，不送模型" };
+-    const undigested = undigestedClauses(t, parsed);
+-    if (cls.status === "ready" && !undigested.length) return { route: "local", escalate: false, why: "本地明確，不呼叫 LLM" };
+-    if (undigested.length) {
+-      return options && options.modelCall
+-        ? { route: "model", escalate: true, why: "有餵食子句未消化，語意指涉不清", undigested }
+-        : { route: "fallback", escalate: false, why: "有未消化子句但無模型，降級保留未知並追問", undigested };
++    const clauses = P.splitClauses ? P.splitClauses(t) : [];
++    const labels = P.extractLabels ? P.extractLabels(t) : [];
++    const events = parsed.events || [];
++    const residualQty = [], residualClauses = [], compoundResidual = [];
++    for (const e of events) {
++      if (e.unknownFood && events.some(o => o !== e && !o.unknownFood &&
++          (String(o.item).includes(String(e.item).trim()) || String(e.item).includes(String(o.item).trim()))))
++        compoundResidual.push(e.item);
++    }
++    const qtyRe = new RegExp("(半|" + "-?(?:\\d[\\d,]*(?:\\.\\d+)?|[一二兩三四五六七八九十百千萬]+分之[一二兩三四五六七八九十百千萬]+|半|[零一二兩三四五六七八九十百千萬]+(?:點[零一二兩三四五六七八九]+)?)" + ")\\s*(小)?\\s*(克|公克|g|kg|公斤|杯|罐|條|根|片|塊|包|顆|粒|份|碗|碟|盒|個)", "gi");
++    let m;
++    while ((m = qtyRe.exec(t)) !== null) {
++      const start = m.index, end = start + m[0].length;
++      const qty = P.parseChineseNumber(m[1]);
++      const unit = normUnit(m[3]);
++      if (qty == null) continue;
++      if (labels.some(l => start < l.end && end > l.start)) continue;
++      const around = t.slice(Math.max(0, start - 6), Math.min(t.length, end + 8));
++      if (/隻|餐|頓|次|小時|分鐘|天|週|月|歲/.test(t.slice(end, end + 2))) continue;
++      if (/(一天|每日|每天|分|共|每餐|一餐)\s*$/.test(t.slice(Math.max(0, start - 4), start)) && /餐|頓|次/.test(t.slice(end, end + 2))) continue;
++      // 疑問/重複確認子句的量詞不是新份量（不知道是不是同一條）
++      if (/(不知道|不確定|不清楚|是不是|是否)[^，。；]{0,8}同一/.test(t.slice(Math.max(0, start - 12), end + 4))) continue;
++      // 單位重定義：一杯六十公克 / 一罐八十五克（定義不是第二份）
++      if (/^(一|每)(杯|罐|條|根|片|塊|包|顆|碗)$/.test(m[0].replace(/\s/g, "")) &&
++          new RegExp("^\\s*(大概|約|是|重)?\\s*(?:半|[一二兩三四五六七八九十百千萬\\d.]+)\\s*(克|公克|g)").test(t.slice(end, end + 14))) continue;
++      if (/(一|每)(杯|罐|條|根|片|塊|包|顆|碗)\s*$/.test(t.slice(Math.max(0, start - 4), start)) && unit === "g") continue;
++      if (unit !== "g" && new RegExp("^\\s*(大概|約|是|重)?\\s*(?:半|[一二兩三四五六七八九十百千萬\\d.]+)\\s*(克|公克|g)").test(t.slice(end, end + 14)) &&
++          /(一|每)\s*$/.test(t.slice(Math.max(0, start - 3), start))) continue;
++      if (/(不知道|不確定|不清楚)[^，。；]{0,8}(幾克|杯重|幾公克)/.test(t.slice(Math.max(0, start - 8), end + 8))) continue;
++      const accounted = events.some(e => {
++        if (e.quantityEvidence && start < e.quantityEvidence.end && end > e.quantityEvidence.start) return true;
++        const sameClause = e.evidence && start >= e.evidence.start && start < e.evidence.end;
++        if (!sameClause) return false;
++        if (e.unknownFood || e.unknownReason) return true; // 已列未知並追問，不重複攔截
++        if (unit === "份" && e.qtyMin != null) return true; // 一份指涉前項份量
++        return e.qtyMin != null && qty >= Math.min(Number(e.qtyMin), Number(e.qtyMax == null ? e.qtyMin : e.qtyMax)) - 0.001 &&
++          qty <= Math.max(Number(e.qtyMin), Number(e.qtyMax == null ? e.qtyMin : e.qtyMax)) + 0.001 &&
++          normUnit(e.unit) === unit;
++      });
++      if (!accounted) residualQty.push({ raw: m[0], qty, unit, start, end,
++        clause: (clauses.find(c => start >= c.start && start < c.end) || {}).text || "" });
++    }
++    for (const c of clauses) {
++      if (!/(餵|給|吃)/.test(c.text)) continue;
++      if (!new RegExp("(半|[一二兩三四五六七八九十百千萬\\d.]+)\\s*(小)?\\s*(克|公克|g|杯|罐|條|根|片|塊|包|顆|份|碗|碟)").test(c.text)) continue;
++      if (/包裝|標示|每公斤|每100|大卡|kcal/i.test(c.text) && !/(餵|給了|吃了|吃掉)/.test(c.text)) continue;
++      const covered = events.some(e => e.evidence && e.evidence.start === c.start);
++      if (!covered) residualClauses.push(c.text);
+     }
+-    return { route: "local", escalate: false, why: "缺資料屬資料不存在，問人或保留未知" };
++    return { residualQty, residualClauses, compoundResidual,
++      hasResidual: residualQty.length > 0 || residualClauses.length > 0 || compoundResidual.length > 0 };
+   }
+   function undigestedClauses(text, parsed) {
+-    const clauses = P.splitClauses ? P.splitClauses(text) : [];
+-    // 未知食物事件（詞彙表外攝食受詞）屬未消化子句：有模型時升級模型
+-    // 結構化候選，無模型時降級保留未知並追問，絕不猜重量/熱量。
+     const fromUnknown = (parsed.events || []).filter(e => e.undigested || e.unknownFood)
+       .map(e => (e.evidence && e.evidence.quote) || e.item);
+-    const fromClauses = clauses.filter(c => /餵|吃|給/.test(c.text) && /克|條|根|罐|杯|塊|片/.test(c.text) &&
+-      !parsed.events.some(e => c.text.includes(String(e.item).split(" ")[0])) &&
+-      // 省略子句事件（證據子句即本子句）已消化，不再列未消化
+-      !parsed.events.some(e => !e.unknownFood && e.evidence && e.evidence.start === c.start))
+-      .map(c => c.text);
+-    return Array.from(new Set(fromUnknown.concat(fromClauses)));
++    const scan = residualScan(text, parsed);
++    return Array.from(new Set(fromUnknown.concat(scan.residualClauses,
++      scan.residualQty.map(r => r.clause || r.raw))));
++  }
++  function decideRoute(text, parsed, cls, options) {
++    const t = String(text || "");
++    const base = { escalate: false, undigested: [], residual: null };
++    if (cls.status === "invalid" || cls.status === "out_of_scope")
++      return Object.assign(base, { route: "local", category: "non_feeding_or_cancelled", why: "非餵食/無效，本地結束，不送模型：" + cls.reasons.join(",") });
++    if (cls.status === "planned")
++      return Object.assign(base, { route: "local", category: "non_feeding_or_cancelled", why: "全句未餵/計畫，本地結束，不計入已吃，不送模型" });
++    if (cls.status === "confirmed_none")
++      return Object.assign(base, { route: "local", category: "non_feeding_or_cancelled", why: "明確否定/已取消，本地結束，不送模型" });
++    const scan = residualScan(t, parsed);
++    const undigested = undigestedClauses(t, parsed);
++    const pendingTypes = (parsed.questions || []).map(q => q.type);
++    const allocOrDup = pendingTypes.includes("allocation_unknown") || pendingTypes.includes("possible_duplicate") ||
++      ((parsed.calc && parsed.calc.pending || []).length > 0) ||
++      (/(都說|都餵了|都給了)/.test(t) && /(不知道|不確定|不清楚)[^。；，]*同一|是不是同一|是否同一/.test(t)) ||
++      (/(一起吃|合吃|共用|共食|分著吃)/.test(t) && /(不知道|不確定|不清楚|分配)/.test(t));
++    if (allocOrDup && !scan.compoundResidual.length)
++      return Object.assign(base, { route: "local", category: "multi_pet_or_duplicate_ask",
++        why: "多寵分配/多人重述資訊本來就沒有，本地追問是否同一次/各吃或合吃，不叫模型猜", residual: scan });
++    if (undigested.length || scan.hasResidual) {
++      const category = scan.compoundResidual.length ? "compound_overlap" : "residual_reference";
++      return options && options.modelCall
++        ? { route: "model", escalate: true, category, why: "本地正規化後仍有未歸屬數量/人物或複合殘片，需解指涉才交模型（每題最多一次）", undigested, residual: scan }
++        : { route: "fallback", escalate: false, category, why: "有未歸屬殘留但無模型，降級保留未知並追問，ready 攔截不寫入", undigested, residual: scan };
++    }
++    if (cls.status === "partial" || cls.status === "needs_confirmation")
++      return Object.assign(base, { route: "local", category: "missing_info_ask",
++        why: "資訊明確缺失，只問缺少欄位，不叫模型猜測", residual: scan });
++    const normalized = /[一二兩三四五六七八九十百千萬]/.test(t) || /公克/.test(t);
++    return Object.assign(base, { route: "local",
++      category: normalized ? "normalized_local" : "complete_local",
++      why: normalized ? "中文數字/公克/包裝標示/量詞前置已本地正規化，算式證據完整，本地計算" : "算式和證據完整，本地計算，先做一致性檢查",
++      residual: scan });
+   }
+ 
+   /* 模型候選驗證：只收事件候選，引述須回溯原文，型別/範圍/單位檢查，不採信心算 */
+@@ -110,9 +182,12 @@
+       const errs = [];
+       if (!c || typeof c.item !== "string" || !c.item) errs.push("item_missing");
+       if (!c.evidence || typeof c.evidence.quote !== "string" || !String(text).includes(c.evidence.quote)) errs.push("evidence_not_in_input");
+-      if (c.qtyMin != null && (typeof c.qtyMin !== "number" || c.qtyMin < 0 || c.qtyMin > 2000)) errs.push("qty_out_of_range");
+-      if (c.meals != null && ![1, 2, 3, 4].includes(c.meals)) errs.push("meals_invalid");
+-      if (c.unit && !["g", "克", "杯", "罐", "條", "根", "片", "塊", "包", "顆", "份", "碗", "個"].includes(c.unit)) errs.push("unit_invalid");
++      const qmin = c.qtyMin != null ? c.qtyMin : c.qmin, qmax = c.qtyMax != null ? c.qtyMax : c.qmax;
++      if (qmin != null && (typeof qmin !== "number" || !Number.isFinite(qmin) || qmin <= 0 || qmin > 2000)) errs.push("qty_out_of_range");
++      if (qmax != null && (typeof qmax !== "number" || !Number.isFinite(qmax) || qmax < qmin)) errs.push("qty_range_invalid");
++      if (c.meals != null && ![1, 2, 3, 4, 5, 6].includes(c.meals)) errs.push("meals_invalid");
++      if (c.eatenRatio != null && (!(Number(c.eatenRatio) > 0) || Number(c.eatenRatio) > 1)) errs.push("eaten_ratio_invalid");
++      if (c.unit && !["g", "克", "公克", "kg", "公斤", "杯", "罐", "條", "根", "片", "塊", "包", "顆", "粒", "份", "碗", "個", "碟", "盒", "毫升", "ml"].includes(c.unit)) errs.push("unit_invalid");
+       (errs.length ? rejected : ok).push(errs.length ? { candidate: c, errs } : c);
+     }
+     return { ok, rejected };
+@@ -132,7 +207,7 @@
+   function normItem(x) { return String(x || "").replace(/[\s　的了給餵吃測試小]/g, "").toLowerCase(); }
+   function qtyTokens(quote) {
+     const labels = P.extractLabels(quote);
+-    const re = new RegExp("(半|" + NUM_RE + ")\\s*(小)?\\s*(克|公克|g|kg|公斤|杯|罐|條|根|片|塊|包|顆|粒|份|碗|個)", "gi");
++    const re = new RegExp("(半|" + NUM_RE + ")\\s*(小)?\\s*(克|公克|g|kg|公斤|杯|罐|條|根|片|塊|包|顆|粒|份|碗|個|碟|盒|毫升|ml)", "gi");
+     const out = []; let m;
+     while ((m = re.exec(quote)) !== null) {
+       if (labels.some(l => m.index >= l.start && m.index < l.end)) continue;
+@@ -142,6 +217,18 @@
+     return out;
+   }
+   function deriveLabel(cand, quote, text, unit) {
++    // 本次總量標示（半包三十大卡）與每單位標示（一包六十大卡）分清，半只乘一次：
++    // 引句中「<本次數量><單位><熱量>」是總量，換算每單位 = 總量/本次數量。
++    const qty0 = cand.qtyMin != null ? cand.qtyMin : cand.qmin;
++    if (qty0 > 0 && unit) {
++      const totalRe = new RegExp("(半|" + NUM_RE + ")\\s*(小)?\\s*" + unit + "\\s*(" + NUM_RE + ")\\s*(?:kcal|大卡)", "i");
++      const tm = String(quote).match(totalRe);
++      if (tm && Math.abs(P.parseChineseNumber(tm[1]) - qty0) < 0.001) {
++        const total = P.parseChineseNumber(tm[3]);
++        if (total != null) return { kcalPerUnit: total / qty0, kcalMin: null, kcalMax: null,
++          energyPerWeight: false, desc: `本次 ${total} kcal（總量標示，半只乘一次）`, totalBasis: true };
++      }
++    }
+     let labels = P.extractLabels(quote);
+     if (!labels.length && cand.label &&
+         String(text).replace(/\s+/g, "").includes(String(cand.label).replace(/\s+/g, "")))
+@@ -172,7 +259,9 @@
+     options = options || {};
+     const t = String(text || "");
+     const events = clone(eventsIn || []);
+-    const adopted = [], rejected = [], conflicts = [], duplicates = [], retained = [];
++    const adopted = [], rejected = [], conflicts = [], duplicates = [], retained = [], removedFragments = [];
++    const beforeCalc = P.calculateReview(clone(events), options);
++    const clausesAll = P.splitClauses ? P.splitClauses(t) : [];
+     const seenCand = new Set();
+     const candItems = [];
+     for (const cand of candidates || []) {
+@@ -182,37 +271,83 @@
+       const qtyMax = cand && cand.qtyMax != null ? cand.qtyMax : (cand ? cand.qmax : null);
+       const unit = normUnit(cand && cand.unit);
+       if (item) candItems.push(item);
+-      const key = [item, qtyMin, qtyMax, unit, quote].join("|");
++      const key = [qtyMin, qtyMax, unit, quote].join("|"); // 同一證據只能計入一次（品名寫法不同亦然）
+       if (seenCand.has(key)) { duplicates.push({ item, reason: "duplicate_candidate" }); continue; }
+       seenCand.add(key);
+       const errs = [];
+       if (!item || typeof item !== "string") errs.push("item_missing");
+       if (!quote || !t.includes(quote)) errs.push("evidence_not_in_input");
+-      else if (item && !quote.includes(item)) errs.push("item_not_in_evidence");
+-      if (qtyMin != null && (typeof qtyMin !== "number" || qtyMin < 0 || qtyMin > 2000)) errs.push("qty_out_of_range");
+-      if (unit && !["g", "kg", "杯", "罐", "條", "根", "片", "塊", "包", "顆", "粒", "份", "碗", "個"].includes(unit)) errs.push("unit_invalid");
++      if (qtyMin != null && (typeof qtyMin !== "number" || !Number.isFinite(qtyMin) || qtyMin <= 0 || qtyMin > 2000)) errs.push("qty_out_of_range");
++      if (qtyMax != null && (typeof qtyMax !== "number" || !Number.isFinite(qtyMax) || qtyMax < qtyMin)) errs.push("qty_range_invalid");
++      if (cand.eatenRatio != null && (!(Number(cand.eatenRatio) > 0) || Number(cand.eatenRatio) > 1)) errs.push("eaten_ratio_invalid");
++      if ((cand.gramsPerUnit != null || cand.grams != null) &&
++          !(Number(cand.gramsPerUnit || cand.grams) > 0 && Number.isFinite(Number(cand.gramsPerUnit || cand.grams)))) errs.push("grams_invalid");
++      if (unit && !["g", "kg", "杯", "罐", "條", "根", "片", "塊", "包", "顆", "粒", "份", "碗", "個", "碟", "盒", "毫升", "ml"].includes(unit)) errs.push("unit_invalid");
++      const qi = quote ? t.indexOf(quote) : -1;
++      // 寵物名不能變食物：品名等於接收者/主詞寵物或明示寵物名單時拒絕
++      const petNames = (options.pets || []).concat(events.map(e => e.pet).filter(Boolean));
++      if (item && petNames.includes(item)) errs.push("pet_as_item");
++      // 時態門（合併前檢查）：最終否定覆蓋計畫時模型不可把未餵變攝取；
++      // 計畫未吃只能列 planned，不計入已吃。
++      const tenseAtQuote = qi >= 0 && P.classifyTense
++        ? P.classifyTense(t, clausesAll, { start: qi }) : "eaten";
++      if (tenseAtQuote === "negated") errs.push("tense_negated_not_eaten");
++      // 省略品名指涉：引句只有數量時，單一同單位先行詞才可繼承品名（保存兩段證據）；
++      // 多個先行詞保留情境問人，禁止默認。
++      let antecedent = null, antecedentAmbiguous = null;
++      if (item && quote && !quote.includes(item) && !errs.length) {
++        const cands = [];
++        for (const e of events) {
++          if (e.evidence && e.evidence.end <= qi && normUnit(e.unit) === unit && e.tense === "eaten" &&
++              !cands.some(a => normItem(a.item) === normItem(e.item))) cands.push(e);
++        }
++        const named = cands.filter(e => normItem(e.item) === normItem(item) ||
++          normItem(item).includes(normItem(e.item)) || normItem(e.item).includes(normItem(item)));
++        if (cands.length === 1 && named.length === 1) antecedent = cands[0];
++        else if (cands.length > 1) antecedentAmbiguous = cands;
++        else errs.push("item_not_in_evidence");
++      }
++      if (antecedentAmbiguous) {
++        conflicts.push({ item, reason: "antecedent_ambiguous",
++          antecedents: antecedentAmbiguous.map(e => e.item),
++          action: "多個先行詞，保留情境問人，禁止寫入" });
++        rejected.push({ item, errs: ["antecedent_ambiguous"] });
++        continue;
++      }
+       if (errs.length) { rejected.push({ item: item || null, errs }); continue; }
+ 
+-      const qi = t.indexOf(quote);
+       const matches = events.filter(e => {
+         const a = normItem(e.item), b = normItem(item);
+         return a && b && (a === b || a.includes(b) || b.includes(a));
+       });
+-      const local = matches.find(e => e.evidence && qi >= 0 &&
++      let local = matches.find(e => e.evidence && qi >= 0 &&
+           qi < e.evidence.end && (qi + quote.length) > e.evidence.start) ||
+         matches.find(e => e.certainty === "unknown" || e.certainty === "planned_unknown" || e.unknownReason) ||
+         matches[0] || null;
++      // 省略指涉的第二筆是新事件，不可併回先行詞事件本身
++      if (antecedent && local === antecedent) local = null;
++      // 重疊殘片：候選證據覆蓋的本地未知殘片（複合品名被拆）一併移除，不留假未知
++      const overlapFragments = events.filter(e => e !== local && e.evidence &&
++        qi < (e.evidence.mentionEnd || e.evidence.end) && (qi + quote.length) > (e.evidence.mentionStart != null ? e.evidence.mentionStart : e.evidence.start) &&
++        (e.unknownReason || e.unknownFood || normItem(item).length > normItem(e.item).length) &&
++        (normItem(item).includes(normItem(e.item)) || normItem(e.item).includes(normItem(item)) ||
++         String(e.item).includes(quote.slice(0, 4))));
++      for (const frag of overlapFragments) {
++        events.splice(events.indexOf(frag), 1);
++        removedFragments.push({ item: frag.item, reason: "candidate_covers_same_span" });
++      }
+ 
+       if (qtyMin == null) {
+         // 份量未知候選（如 T3 蛋糕）：不採納為已知，本地未知保留；本地漏項則補未知事件
+         if (local) retained.push({ item, reason: "qty_unknown_retained_local" });
+         else {
+           const ev = { id: "ev_model_" + hash(item + quote), stableId: "ev_model_" + hash(item + quote),
+-            who: "我", when: "不確定", item, category: cand.cat || cand.category || "treat",
++            who: cand.who && (options.members || DEFAULT_MEMBERS).includes(cand.who) && t.includes(cand.who) ? cand.who : null,
++            when: cand.when && t.includes(cand.when) ? cand.when : "不確定", item, category: cand.cat || cand.category || "treat",
+             qtyMin: null, qtyMax: null, unit: unit || "份", basis: "daily", meals: 1,
+             kcalPerUnit: null, kcalMin: null, kcalMax: null, energyPerWeight: false,
+             gramsPerUnit: null, energyDesc: "無包裝標示", rawText: t, freq: "daily",
+-            eatenRatio: 1, tense: P.classifyTense(quote), scope: "individual", allocation: null,
++            eatenRatio: 1, tense: tenseAtQuote, scope: "individual", allocation: null,
+             unknownReason: "未知食物事件：份量與熱量不明，不猜重、不估算",
+             unknownFood: true, undigested: true, certainty: "unknown", source: "model_merged",
+             evidence: { quote, start: qi, end: qi + quote.length }, ambiguities: [] };
+@@ -235,7 +370,7 @@
+       const label = deriveLabel(cand, quote, t, unit);
+       if (!label) { rejected.push({ item, errs: ["label_not_in_evidence"] }); continue; }
+       // 模型自報標示與原文標示不一致（如原文每塊60、模型報每塊80）：衝突呈現，不採納
+-      if (cand.label) {
++      if (cand.label && !label.totalBasis) {
+         const claimed = deriveLabel({ label: cand.label }, String(cand.label), String(cand.label), unit);
+         const mismatch = claimed && ((claimed.kcalPerUnit != null && label.kcalPerUnit != null &&
+             Math.abs(claimed.kcalPerUnit - label.kcalPerUnit) > 0.01) ||
+@@ -254,16 +389,21 @@
+         rejected.push({ item, errs: ["label_conflict"] });
+         continue;
+       }
+-      const basis = cand.basis || (local && local.basis) || "daily";
+-      let meals = 1;
++      // 餐數與寵物數分開：無餐數證據的 per_meal 不採用，降為 daily 並留稽核；
++      // 「兩隻各吃」是每隻份量（scope=each），不是餐數。
++      let basis = cand.basis || (local && local.basis) || "daily";
++      let meals = 1, basisDowngraded = null;
++      const textMeals = P.parseMeals(t);
+       if (basis === "per_meal") {
+-        meals = cand.meals != null ? cand.meals : P.parseMeals(t);
+-        const textMeals = P.parseMeals(t);
+-        if (!meals || (textMeals != null && meals !== textMeals)) {
+-          rejected.push({ item, errs: ["meals_not_in_evidence"] }); continue;
+-        }
++        const claimed = cand.meals != null ? cand.meals : textMeals;
++        if (!claimed || (textMeals != null && claimed !== textMeals) ||
++            !/(每餐|一餐|每頓|一天.{0,4}餐|分.{0,3}餐|早晚各)/.test(t)) {
++          basis = "daily"; meals = 1; basisDowngraded = "meals_not_in_evidence_basis_downgraded";
++        } else meals = claimed;
+       }
+-      const tense = P.classifyTense(quote);
++      const petCount = P.petCountIn ? P.petCountIn(t) : null;
++      const eachScope = !!(petCount && petCount > 1 && /隻[^，。；]{0,10}各(吃|餵|給)/.test(t));
++      const tense = tenseAtQuote;
+       const fields = {
+         qtyMin, qtyMax: qtyMax == null ? qtyMin : qtyMax, unit: unit || (local && local.unit) || "份",
+         basis, meals, tense,
+@@ -274,6 +414,13 @@
+         energyDesc: "包裝標示 " + label.desc,
+         unknownReason: null, unknownFood: false, undigested: false,
+         certainty: tense === "planned" ? "planned" : "known", source: "model_merged",
++        scope: eachScope ? "each" : ((local && local.scope) || "individual"),
++        petCount: eachScope ? petCount : (local ? local.petCount : null),
++        allocation: eachScope ? "each_known" : (local ? local.allocation : null),
++        eatenRatio: cand.eatenRatio != null ? Number(cand.eatenRatio) : 1,
++        distinct: !!(antecedent || /另外|不同/.test(quote)),
++        basisDowngraded,
++        antecedentEvidence: antecedent ? antecedent.evidence : null,
+         modelEvidence: { quote, start: qi, end: qi + quote.length }
+       };
+       if (local && !local.unknownReason && local.qtyMin != null &&
+@@ -281,7 +428,8 @@
+         const sameQty = Math.abs(local.qtyMin - qtyMin) < 0.001 && normUnit(local.unit) === fields.unit;
+         const sameKcal = label.kcalPerUnit == null || local.kcalPerUnit == null ||
+           Math.abs(local.kcalPerUnit - label.kcalPerUnit) < 0.01;
+-        if (sameQty && sameKcal && (local.tense || "eaten") === tense) {
++        if (sameQty && sameKcal && (local.tense || "eaten") === tense &&
++            (local.scope || "individual") === fields.scope) {
+           duplicates.push({ item, reason: "already_counted_local" });
+         } else {
+           conflicts.push({ item, localQty: local.qtyMin, modelQty: qtyMin,
+@@ -295,8 +443,10 @@
+       } else {
+         const ev = Object.assign({
+           id: "ev_model_" + hash(item + quote), stableId: "ev_model_" + hash(item + quote),
+-          who: cand.who && t.includes(cand.who) ? cand.who : "我",
+-          when: cand.when || "不確定", item,
++          who: cand.who && (options.members || DEFAULT_MEMBERS).includes(cand.who) && t.includes(cand.who) ? cand.who
++            : (antecedent ? null : null),
++          pet: cand.pet && t.includes(cand.pet) ? cand.pet : (antecedent ? antecedent.pet || null : null),
++          when: cand.when && t.includes(cand.when) ? cand.when : "不確定", item,
+           category: cand.cat || cand.category || "treat",
+           rawText: t, freq: cand.freq || "daily", eatenRatio: 1,
+           scope: "individual", allocation: null, distinct: false,
+@@ -304,7 +454,8 @@
+           evidence: { quote, start: qi, end: qi + quote.length }, ambiguities: []
+         }, fields);
+         events.push(ev);
+-        adopted.push({ item, action: "adopted_new", tense });
++        adopted.push({ item, action: antecedent ? "adopted_antecedent_inherited" : "adopted_new", tense,
++          evidenceSpans: antecedent ? [antecedent.evidence, { quote, start: qi, end: qi + quote.length }] : undefined });
+       }
+     }
+     if (P.annotateEvent) events.forEach(e => P.annotateEvent(e, options));
+@@ -318,6 +469,10 @@
+         normItem(u.ev.item).includes(normItem(ci))))
+       .map(u => ({ item: u.ev.item, reason: "model_omitted_local_unknown" }));
+     return { events, calc, questions, adopted, rejected, conflicts, duplicates, retained, missed,
++      removedFragments,
++      audit: { candidateSource: "model_candidates_injected", beforeSubtotal: { min: beforeCalc.min, max: beforeCalc.max },
++        afterSubtotal: { min: calc.min, max: calc.max },
++        adopted, rejected, conflicts, duplicates, removedFragments },
+       remainingUnknown: calc.unknown.map(u => ({ item: u.ev.item, reason: u.reason })) };
+   }
+ 
+@@ -434,6 +589,7 @@
+         model = { candidates: (cand && cand.events) || [], adopted: merged.adopted,
+           rejected: merged.rejected, conflicts: merged.conflicts, duplicates: merged.duplicates,
+           retained: merged.retained, missed: merged.missed,
++          removedFragments: merged.removedFragments, mergeAudit: merged.audit,
+           remainingUnknown: merged.remainingUnknown };
+         if (model.conflicts.length) warnings.push("本地與模型衝突，需確認");
+         if (model.missed.length) warnings.push("模型漏項，本地未知保留：" + model.missed.map(m => m.item).join("、"));
+@@ -444,6 +600,14 @@
+         routing.route = "fallback";
+       }
+     }
++    // 合併後再檢查一次殘留（P0 合併前後各檢查）：仍有未歸屬數量/子句時 ready 攔截
++    const postScan = residualScan(t, { events, calc, questions });
++    const residualUnresolved = routing.route === "fallback" && cls0.status === "ready" &&
++      (routing.undigested || []).length > 0 && !(model && model.adopted && model.adopted.length);
++    if (residualUnresolved && !questions.some(q => q.type === "residual_unaccounted"))
++      questions = questions.concat({ type: "residual_unaccounted",
++        question: "有一段餵食敘述還沒對應到品項/份量，請確認是另外一筆還是同一筆，確認前不入帳。",
++        residual: routing.undigested });
+     const cls = classify(t, { events, calc, questions, confirmedNone: parsed.confirmedNone });
+     const gate = readyGate(t, { calc }, events, options);
+     if (gate.statusOverride) { cls.status = gate.statusOverride; cls.reasons = cls.reasons.concat("ready_gate"); }
+@@ -463,17 +627,19 @@
+       (cls.status === "confirmed_none" ? "確認沒有餵食（未計入任何熱量）"
+         : sameMealEv && !(calc.pending || []).length
+           ? `已知小計 ${calc.min === calc.max ? calc.min : calc.min + "–" + calc.max} kcal，待確認是否同一次餵食（未假定第二位餵食者份量）`
+-          : (model && !model.error ? P.reviewHeadline(calc)
++          : ((model && !model.error) || residualUnresolved ? P.reviewHeadline(calc)
+             : (noData && cls.status === "out_of_scope"
+               ? "無法估算總量（沒有可換算的項目）" : parsed.headline)));
+     return {
+-      version: VERSION, status: cls.status, route: routing.route, routeWhy: routing.why,
++      version: VERSION, status: cls.status, route: routing.route, routeCategory: routing.category || null,
++      routeWhy: routing.why,
+       events, questions: dedupedQuestions, calc,
+       unknownItems: calc.unknownItems || [],
+       planned: events.filter(e => e.tense === "planned"),
+       groupTotal: calc.groupTotal || null,
+       perPet: calc.perPet === undefined ? null : calc.perPet,
+-      canWrite: cls.status === "ready",
++      canWrite: cls.status === "ready" && !residualUnresolved &&
++        !(model && model.conflicts && model.conflicts.length),
+       // ready 只表示可進入確認卡，不等同使用者同意；確認卡按下確認後才寫入
+       confirmationRequired: true,
+       readyIsNotConsent: true,
+@@ -482,6 +648,15 @@
+       ambiguities: parsed.ambiguities, scenario: parsed.scenario,
+       warnings, model,
+       audit: { inputHash: hash(t), reasons: cls.reasons, undigested: routing.undigested || [],
++        route: routing.route, routeCategory: routing.category || null,
++        routeReason: routing.why, pendingClauses: routing.undigested || [],
++        residual: routing.residual || null, postMergeResidual: postScan,
++        candidateSource: model ? (model.error ? "model_unavailable_degraded" : "model_candidates_injected") : "local_only",
++        adopted: model ? model.adopted || [] : [], rejected: model ? model.rejected || [] : [],
++        conflicts: model ? model.conflicts || [] : [],
++        removedFragments: model ? model.removedFragments || [] : [],
++        beforeSubtotal: model && model.mergeAudit ? model.mergeAudit.beforeSubtotal : { min: calc.min, max: calc.max },
++        afterSubtotal: { min: calc.min, max: calc.max },
+         triggerReason: routing.why,
+         note: "跨訊息追問無可靠狀態儲存時，要求完整更正同一則重送；ready 不等同使用者同意，確認卡按下確認後才寫入；預計不計入已吃，試算不自動寫入" }
+     };
+@@ -544,7 +719,9 @@
+       calcMin: c.min, calcMax: c.max,
+       plannedMin: c.plannedMin || 0, plannedMax: c.plannedMax || 0,
+       groupTotal: c.groupTotal || null, perPet: c.perPet === undefined ? null : c.perPet,
+-      events: result.events.map(e => ({ item: e.item, who: e.who || null, certainty: e.certainty,
++      perPetBreakdown: c.perPetBreakdown || [],
++      events: result.events.map(e => ({ item: e.item, who: e.who || null, pet: e.pet || null,
++        petCount: e.petCount || null, certainty: e.certainty,
+         tense: e.tense || "eaten", scope: e.scope || "individual", allocation: e.allocation || null,
+         quantityKnown: e.quantityKnown, kcalConvertible: e.kcalConvertible,
+         missingFields: e.missingFields || [], completeness: e.completeness || null,
+@@ -564,7 +741,7 @@
+       }
+       else if (e.tense === "planned") lines.push(`・預計：${e.item} ${e.qtyMin === e.qtyMax ? e.qtyMin : e.qtyMin + "–" + e.qtyMax} ${e.unit}（未計入已吃）${e.who ? "（" + e.who + "）" : ""}`);
+       else if (e.certainty === "unknown") lines.push(`・${e.item}：未計入（${e.unknownReason || e.missingReason || "資料不足"}${e.quantityKnown && !e.kcalConvertible ? "；份量已知、熱量不可換算" : ""}）`);
+-      else lines.push(`・${e.item} ${e.qtyMin === e.qtyMax ? e.qtyMin : e.qtyMin + "–" + e.qtyMax} ${e.unit}${e.who ? "（" + e.who + "）" : ""}`);
++      else lines.push(`・${e.item} ${e.qtyMin === e.qtyMax ? e.qtyMin : e.qtyMin + "–" + e.qtyMax} ${e.unit}${e.scope === "each" ? "（每隻，共 " + e.petCount + " 隻）" : ""}${e.pet ? "（" + e.pet + "）" : ""}${e.who ? "（" + e.who + "餵）" : ""}`);
+     }
+     for (const q of result.questions) lines.push("？ " + q.question);
+     for (const w of result.warnings) lines.push("注意：" + w);
+@@ -575,5 +752,5 @@
+ 
+   return { VERSION, parseFeedingText: P.parseFeedingText, reviewInput, renderWeb, renderLine,
+     applyCorrection, resolveDuplicate, applyBasisAnswer, readPetNutritionV2,
+-    validateModelEvents, mergeModelCandidates, adaptEvent, _parser: P };
++    validateModelEvents, mergeModelCandidates, adaptEvent, residualScan, decideRoute, _parser: P };
+ });

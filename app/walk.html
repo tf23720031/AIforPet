@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>一起動一動｜牠吃對了嗎？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffaf2;color:#49372c;font:17px/1.6 system-ui,sans-serif}main{margin:auto;max-width:520px;padding:18px}section{background:white;border:1px solid #eddfcf;border-radius:24px;padding:18px;margin:14px 0}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.row>*{flex:1;min-width:0}h1,h2,p{margin:5px 0}h1{font-size:29px}h2{font-size:20px}a,small{color:#256451}small{display:block;font-size:15px}button,input,select{font:inherit;padding:12px;width:100%;border-radius:14px;border:1px solid #decebf;background:white;color:inherit;margin:5px 0}button{font-weight:700;background:#256451;color:white;border:none;cursor:pointer}button.alt{background:#ffe8c4;color:#50392f}input[type=checkbox]{width:22px;height:22px;vertical-align:middle;accent-color:#256451}label{display:block;margin:6px 0}.timer{text-align:center;background:#d6ede2;color:#174e41}.digits{font-size:clamp(36px,11vw,56px);font-weight:bold;font-variant-numeric:tabular-nums}#result{font-weight:bold}article{padding:12px 0;border-top:1px solid #eddfcf}[hidden]{display:none!important}button:disabled{opacity:.55}summary{cursor:pointer}img{border-radius:50%}
+</style>
+<main><header><div><small>牠吃對了嗎？ · 運動手帳</small><h1>一起動一動</h1></div><img src="/home20.png" width="64" height="64" alt=""></header>
+<section class="timer"><div id="clock" class="digits">00:00:00</div><b id="km">尚未定位</b><small id="notice" role="status">只計時也可以</small>
+<div class="row"><button id="start">開始運動</button><button id="end" class="alt" hidden>結束</button></div></section>
+<section><label>這次做什麼？<select id="mode"><option>狗狗散步</option><option>狗狗快走</option><option>貓咪玩耍</option><option>其他運動</option></select></label>
+<label><input type="checkbox" id="gps"> 這次使用手機定位</label>
+<small>只有按開始後才會請求權限。請保持畫面開啟，鎖屏或切換程式會暫停。只計算距離，不儲存或上傳座標。</small>
+</section>
+<section id="edit"><h2>核對或補登</h2><small>沒開定位也可直接填寫。只計入毛孩實際同行的路程。</small>
+<div class="row"><label>時間（分鐘）<input id="mins" type="number" step="any" inputmode="decimal" placeholder="必填"></label><label>距離（公里）<input id="dist" type="number" step="any" inputmode="decimal" placeholder="可略過"></label></div>
+<label id="weight" hidden>狗狗體重（公斤）<input id="kg" type="number" step="any" inputmode="decimal" placeholder="估算快走熱量時填寫"></label>
+<p id="result" aria-live="polite"></p><small>估算值不會抵扣飲食熱量，也不代表可增加餵食的份量。</small>
+<button id="shareWalk" hidden>確認分享給家人</button><small>分享時間、活動、距離與估算值。快走體重只用於伺服器換算，不存入家庭紀錄。兩種儲存方式擇一。</small><button id="save" class="alt">確認存到這台裝置</button><details><summary>怎麼估算？</summary><small>僅限狗狗每公里 10 至 10.5 分鐘的快走。估計大卡約為 1.1 × 體重公斤 × 距離公里。手機定位有誤差，請先核對實際路程。其他活動只記時間和距離。<a href="https://assets.ctfassets.net/rt5zmd3ipxai/2DmtaQQfCNmdUSJI8KMR6o/e870542d515ec9e619ee32f661bc590a/2014-AAHA-Weight-Management-Guidelines-for-Dogs-and-Cats.pdf#page=6" target="_blank" rel="noopener">AAHA 估算依據</a></small></details></section>
+<section><h2>家庭運動紀錄</h2><p id="walkOwner">正在確認家庭…</p><small>最近 30 筆 · 台灣時間 · 每 30 秒更新</small><p role="status" id="walkNote"></p><a href="/family.html" id="pairWalk" hidden>連結家庭手帳</a><div id="sharedList"></div><button class="alt" id="reloadWalk">更新家庭紀錄</button><button class="alt" id="removeWalk" hidden>撤回我最後一筆運動</button></section><section><h2>本機運動</h2><small>僅保留此瀏覽器最近 30 筆，未與家庭手帳同步。</small><div id="list"></div><button class="alt" id="undo" hidden>刪除最後一筆</button></section><a href="/">回到網站</a></main>
+<script src="/walk-init.js"></script><script src="/walk.js"></script><script src="/activities.js"></script></html>

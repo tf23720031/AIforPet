@@ -1,0 +1,147 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>牠吃對了嗎？</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#e8e2d6;color:#493D35;font-size:20px}
+#app{max-width:410px;margin:0 auto;min-height:100dvh;background:#dfe8e2;display:flex;flex-direction:column}
+header{background:#225A47;color:#FFF9EF;padding:16px 20px;font-size:24px;font-weight:700;position:sticky;top:0;z-index:3}
+#chat{flex:1;overflow-y:auto;padding:16px 14px 20px}
+.card{background:#FFF9EF;border-radius:20px;padding:18px;margin:0 0 14px;box-shadow:0 2px 8px rgba(73,61,53,.15)}
+.card h2{font-size:26px;margin:0 0 8px}.sub{font-size:17px;color:#6b5d52;line-height:1.5}
+.hero{display:flex;gap:14px;align-items:center}.hero svg{flex:0 0 96px}
+.btn{display:block;width:100%;min-height:60px;margin:10px 0 0;border:2px solid #739B87;background:#fff;color:#225A47;border-radius:16px;font-size:21px;font-weight:700;cursor:pointer;padding:12px}
+.btn.primary{background:#225A47;color:#FFF9EF}.btn.warn{border-color:#F3AC72;color:#493D35}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+#menu{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#493D35;padding:2px;position:sticky;bottom:0}
+#menu button{min-height:96px;border:0;background:#FFF9EF;color:#493D35;font-size:21px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+#menu button:active{background:#F3AC72}
+details{background:#FFF9EF;padding:10px 16px;font-size:17px}details label{display:block;margin:10px 0}
+.list{font-size:19px;line-height:1.7}.small{font-size:17px;color:#6b5d52}.ok{color:#225A47;font-weight:800}
+@media(max-width:360px){body{font-size:19px}#menu button{font-size:19px;min-height:88px}}
+</style></head><body><div id="app">
+<header>牠吃對了嗎？</header>
+<details id="settings"><summary>展示設定（主要飼主）</summary>
+<label><input type="checkbox" id="cfg" checked> 已設定平常一份（乾糧 40 克）</label>
+<label><input type="checkbox" id="fail"> 模擬儲存失敗</label>
+<button class="btn warn" onclick="dispatch('home',{reset:true})">清空展示資料</button>
+<p class="small">這是 HTML 模擬，不是 LINE 官方畫面，未經真人或 LINE 官方驗證。虛構展示資料，不是推薦份量。</p></details>
+<main id="chat" aria-live="polite"></main>
+<nav id="menu" aria-label="圖文選單">
+<button onclick="dispatch('meal')"><span>🍚</span>餵過飯了</button>
+<button onclick="dispatch('snack')"><span>🍖</span>給了零食</button>
+<button onclick="dispatch('today')"><span>📒</span>今天吃了啥</button>
+<button onclick="dispatch('undo')"><span>↩️</span>我按錯了</button>
+</nav></div>
+<script>
+"use strict";
+const KEY="petDemo8";
+let nowOverride=null;
+const now=()=>nowOverride||Date.now();
+let state={records:[],configured:true,fail:false,seenOps:{},pending:null,seq:0};
+let storageOK=true;
+function save(){ if(state.fail) throw new Error("save fail");
+ try{localStorage.setItem(KEY,JSON.stringify({records:state.records,configured:state.configured}));}
+ catch(e){storageOK=false;} }
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d){state.records=d.records||[];state.configured=d.configured!==false;}}catch(e){storageOK=false;}}
+const fmtT=t=>new Date(t).toLocaleTimeString("zh-TW",{hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Asia/Taipei"});
+const dayKey=t=>new Date(t).toLocaleDateString("en-CA",{timeZone:"Asia/Taipei"});
+const todayRecords=()=>state.records.filter(r=>!r.void&&dayKey(r.time)===dayKey(now()));
+function summary(){const rs=todayRecords();const known=rs.filter(r=>r.kcal!=null);const unknown=rs.length-known.length;
+ return {count:rs.length,knownKcal:known.length?known.reduce((a,r)=>a+r.kcal,0):null,unknown};}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function card(html){const d=document.createElement("section");d.className="card";d.innerHTML=html;
+ document.getElementById("chat").appendChild(d);d.scrollIntoView({behavior:"smooth",block:"end"});return d;}
+function hero(){const rs=todayRecords();const last=rs[rs.length-1];
+ card(`<div class="hero"><svg width="96" height="80" viewBox="0 0 96 80" role="img" aria-label="小狗趴在碗邊"><!-- 插圖替換位置：手繪小狗 -->
+ <ellipse cx="48" cy="58" rx="34" ry="14" fill="#F3AC72"/><circle cx="34" cy="34" r="20" fill="#FFF9EF" stroke="#493D35" stroke-width="3"/>
+ <circle cx="27" cy="30" r="3" fill="#493D35"/><circle cx="42" cy="30" r="3" fill="#493D35"/><ellipse cx="34" cy="40" rx="6" ry="4" fill="#493D35"/>
+ <path d="M14 24 Q4 8 18 12 Q26 18 20 32Z" fill="#739B87"/><path d="M54 24 Q64 8 50 12 Q42 18 48 32Z" fill="#739B87"/></svg>
+ <div><h2>一起照顧小寶</h2><div class="sub">餵過了，點下面記一筆就好。</div>
+ ${last?`<div class="sub">上次記錄 ${fmtT(last.time)}・${esc(last.food)}${esc(last.qtyText||"")}</div>`:""}
+ ${storageOK?"":'<div class="sub">瀏覽器禁止儲存，本次暫存。</div>'}</div></div>`);}
+function successCard(r){card(`<h2 class="ok">✓ 幫你記好囉！</h2><div class="list">${fmtT(r.time)}・${esc(r.food)}・${esc(r.qtyText)}</div>
+ <div class="sub">謝謝你照顧小寶</div>
+ <button class="btn primary" onclick="dispatch('today')">看今天</button>
+ <button class="btn" onclick="dispatch('revoke',{id:'${r.id}'})">撤回這筆</button>
+ <button class="btn" onclick="dispatch('home')">回到選單</button>`);}
+function errorCard(){card(`<h2>還沒記好</h2><div class="sub">還沒記好，先看看今天的紀錄</div>
+ <button class="btn primary" onclick="dispatch('today')">看今天</button><button class="btn" onclick="dispatch('home')">回到選單</button>`);}
+function expiredCard(){card(`<h2>這張卡片過期了</h2><div class="sub">請從下面選單重新開始，沒有新增紀錄。</div>
+ <button class="btn primary" onclick="dispatch('home')">回到選單</button>`);}
+function checkCard(p){ if(p&&p.cardIssuedAt){ if(now()-p.cardIssuedAt>10*60*1000) return false;
+ if(dayKey(p.cardIssuedAt)!==dayKey(now())) return false;} return true;}
+function addRecord(food,qty,unit,kcal,qtyText){
+ const r={id:"r"+(++state.seq)+"-"+now(),time:now(),food,qty,unit,kcal:state.configured?kcal:null,void:false,qtyText};
+ state.records.push(r);
+ try{save();}catch(e){state.records.pop();errorCard();return null;}
+ successCard(r);return r;}
+function recentSame(food){return todayRecords().filter(r=>r.food===food&&now()-r.time<=5*60*1000).pop();}
+function duplicateCard(food,payload){const last=recentSame(food);
+ card(`<h2>剛才有記過</h2><div class="sub">剛才 ${fmtT(last.time)} 有記過這一份，是同一次嗎？</div>
+ <button class="btn primary" onclick="dispatch('same')">同一次</button>
+ <button class="btn" onclick="dispatch('another')">又餵了一次</button>
+ <button class="btn warn" onclick="dispatch('unsure')">不確定</button>`);
+ state.pending={food,payload};}
+function doRecord(p){
+ if(!checkCard(p)){expiredCard();return {ok:false,reason:"expired"};}
+ const dup=recentSame(p.food);
+ if(dup&&!p.confirmedDuplicate){duplicateCard(p.food,p);return {ok:false,reason:"duplicate-check"};}
+ const r=addRecord(p.food,p.qty,p.unit,p.kcal,p.qtyText);
+ return r?{ok:true,record:r}:{ok:false,reason:"save-failed"};}
+function dispatch(action,payload){
+ payload=payload||{};
+ if(payload.opId){if(state.seenOps[payload.opId])return{ok:false,reason:"duplicate-op"};state.seenOps[payload.opId]=1;}
+ const issued=now();
+ switch(action){
+  case "home":
+   if(payload.reset){state.records=[];state.pending=null;try{save();}catch(e){}document.getElementById("chat").innerHTML="";}
+   hero();return{ok:true};
+  case "meal":
+   card(`<h2>這次餵了多少？</h2>
+   <button class="btn primary" onclick="dispatch('record',{food:'乾糧',qty:1,unit:'份',kcal:150,qtyText:'平常一份',cardIssuedAt:${issued}})">平常一份</button>
+   <button class="btn" onclick="dispatch('record',{food:'乾糧',qty:0.5,unit:'份',kcal:75,qtyText:'半份',cardIssuedAt:${issued}})">半份</button>
+   <button class="btn" onclick="dispatch('record',{food:'乾糧',qty:null,unit:'份',kcal:null,qtyText:'份量不確定',cardIssuedAt:${issued}})">不太確定</button>
+   <button class="btn warn" onclick="dispatch('home')">回到選單</button>`);return{ok:true};
+  case "snack":
+   card(`<h2>給了什麼呢？</h2>
+   <button class="btn primary" onclick="snackQty('雞肉乾','條',25)">雞肉乾</button>
+   <button class="btn" onclick="snackQty('小餅乾','塊',12)">小餅乾</button>
+   <button class="btn" onclick="snackOther()">其他／不確定</button>
+   <button class="btn warn" onclick="dispatch('home')">回到選單</button>`);return{ok:true};
+  case "record":return doRecord(payload);
+  case "same":state.pending=null;card(`<h2>好，沒有重複記</h2><div class="sub">還是剛才那一筆。</div>
+   <button class="btn primary" onclick="dispatch('today')">看今天</button><button class="btn" onclick="dispatch('home')">回到選單</button>`);return{ok:true};
+  case "another":if(!state.pending)return{ok:false};{const p=Object.assign({},state.pending.payload,{confirmedDuplicate:true});state.pending=null;return doRecord(p);}
+  case "unsure":state.pending=null;card(`<h2>先不記這一筆</h2><div class="sub">原來的紀錄有保留。</div>
+   <button class="btn primary" onclick="dispatch('today')">看今天</button><button class="btn" onclick="dispatch('home')">回到選單</button>`);return{ok:true};
+  case "today":{const rs=todayRecords().slice().reverse();const s=summary();
+   if(!rs.length)card(`<h2>今天吃了啥</h2><div class="sub">今天還沒有記錄</div><button class="btn" onclick="dispatch('home')">回到選單</button>`);
+   else card(`<h2>今天吃了啥</h2><div class="list">${rs.map(r=>`${fmtT(r.time)}・${esc(r.food)}・${esc(r.qtyText)}`).join("<br>")}</div>
+    <div class="sub">${s.knownKcal!=null?"已知小計 "+s.knownKcal+" 大卡":"還算不出大卡"}${s.unknown?"，還有 "+s.unknown+" 筆沒算進去":""}</div>
+    <button class="btn" onclick="dispatch('home')">回到選單</button>`);
+   return{ok:true,summary:s};}
+  case "undo":{const rs=todayRecords();const last=rs[rs.length-1];
+   if(!last){card(`<h2>我按錯了</h2><div class="sub">今天還沒有記錄</div><button class="btn primary" onclick="dispatch('home')">回到選單</button>`);return{ok:true};}
+   card(`<h2>最後一筆是這個</h2><div class="list">${fmtT(last.time)}・${esc(last.food)}・${esc(last.qtyText)}</div>
+   <button class="btn warn" onclick="dispatch('revoke',{id:'${last.id}'})">撤回這一筆</button>
+   <button class="btn primary" onclick="dispatch('home')">保留</button>`);return{ok:true};}
+  case "revoke":{const r=state.records.find(x=>x.id===payload.id);
+   if(!r||r.void){expiredCard();return{ok:false,reason:"already-void"};}
+   r.void=true;try{save();}catch(e){r.void=false;errorCard();return{ok:false};}
+   const s=summary();card(`<h2>已撤回這一筆</h2><div class="sub">${s.knownKcal!=null?"已知小計 "+s.knownKcal+" 大卡":"今天還沒有已知小計"}${s.unknown?"，還有 "+s.unknown+" 筆沒算進去":""}</div>
+   <button class="btn primary" onclick="dispatch('today')">看今天</button><button class="btn" onclick="dispatch('home')">回到選單</button>`);
+   return{ok:true,summary:s};}
+ }
+ return{ok:false,reason:"unknown-action"};}
+function snackQty(food,unit,per){const issued=now();const opts=unit==="條"?[[0.5,"半條"],[1,"一條"],[2,"兩條"]]:[[1,"一塊"],[2,"兩塊"]];
+ card(`<h2>${food}給了多少？</h2>`+opts.map(o=>`<button class="btn primary" onclick="dispatch('record',{food:'${food}',qty:${o[0]},unit:'${unit}',kcal:${o[0]*per},qtyText:'${o[1]}',cardIssuedAt:${issued}})"> ${o[1]}</button>`).join("")+
+ `<button class="btn" onclick="dispatch('record',{food:'${food}',qty:null,unit:'${unit}',kcal:null,qtyText:'份量不確定',cardIssuedAt:${issued}})">不確定</button>
+ <button class="btn warn" onclick="dispatch('home')">回到選單</button>`);}
+function snackOther(){const issued=now();card(`<h2>只記有吃零食，好嗎？</h2>
+ <button class="btn primary" onclick="dispatch('record',{food:'零食',qty:null,unit:'份',kcal:null,qtyText:'有吃零食',cardIssuedAt:${issued}})">好，記一筆</button>
+ <button class="btn warn" onclick="dispatch('home')">不要，回到選單</button>`);}
+document.getElementById("cfg").addEventListener("change",e=>{state.configured=e.target.checked;try{save();}catch(_){}});
+document.getElementById("fail").addEventListener("change",e=>{state.fail=e.target.checked;});
+load();document.getElementById("cfg").checked=state.configured;hero();
+window.dispatch=dispatch;window.snackQty=snackQty;window.snackOther=snackOther;
+window.__petDemo={dispatch,getState:()=>state,summary,setNow:t=>{nowOverride=t;},
+ reset:()=>{state.records=[];state.pending=null;state.seenOps={};document.getElementById("chat").innerHTML="";hero();}};
+</script></body></html>

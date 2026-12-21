@@ -1,0 +1,470 @@
+{
+  "frozenAt": "2026-12-21",
+  "note": "改碼前凍結：8句壓力測試(S1-S8，S5/S6另含多寵帳號對照)+22題最小對照變體。total=已確定實吃合計(calc.min)；total=null為未確定，須列scenarios並追問、canWrite=false。合成壓力測試，非盲測。",
+  "cases": [
+    {
+      "id": "S1",
+      "text": "阿嬤本來要餵小黑肉乾兩條，每條15大卡，最後只吃一條。",
+      "options": {},
+      "total": 15,
+      "perPet": {
+        "小黑": 15
+      },
+      "status": "ready",
+      "canWrite": true,
+      "questionType": null,
+      "planned": 0
+    },
+    {
+      "id": "S2",
+      "text": "小橘吃了半罐月亮罐，每罐90大卡，剩下半罐打算晚上餵。",
+      "options": {},
+      "total": 45,
+      "perPet": {
+        "小橘": 45
+      },
+      "status": "ready",
+      "canWrite": true,
+      "questionType": null,
+      "planned": 45
+    },
+    {
+      "id": "S3",
+      "text": "小黑吃乾糧30克，每公斤3600大卡。更正，是20克。",
+      "options": {},
+      "total": 72,
+      "perPet": {
+        "小黑": 72
+      },
+      "status": "ready",
+      "canWrite": true,
+      "questionType": null,
+      "planned": 0,
+      "correctionAudit": true
+    },
+    {
+      "id": "S4",
+      "text": "小黑吃乾糧30克，剩下10克沒吃，每公斤3600大卡。",
+      "options": {},
+      "total": null,
+      "scenarios": [
+        72,
+        108
+      ],
+      "perPet": {},
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "questionType": "served_or_eaten_unknown",
+      "planned": 0
+    },
+    {
+      "id": "S5",
+      "text": "小黑吃了半條肉乾，整條20大卡；小橘吃了剩下半條。",
+      "options": {},
+      "total": 20,
+      "perPet": {
+        "小黑": 10,
+        "小橘": 10
+      },
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "questionType": "record_target",
+      "planned": 0
+    },
+    {
+      "id": "S5M",
+      "text": "小黑吃了半條肉乾，整條20大卡；小橘吃了剩下半條。",
+      "options": {
+        "pets": [
+          "小黑",
+          "小橘"
+        ]
+      },
+      "total": 20,
+      "perPet": {
+        "小黑": 10,
+        "小橘": 10
+      },
+      "status": "ready",
+      "canWrite": true,
+      "questionType": null,
+      "planned": 0
+    },
+    {
+      "id": "S6",
+      "text": "阿嬤說兩隻貓分食一罐90大卡的罐頭，小黑吃了三分之一，其他小橘吃完。",
+      "options": {},
+      "total": 90,
+      "perPet": {
+        "小黑": 30,
+        "小橘": 60
+      },
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "questionType": "record_target",
+      "planned": 0
+    },
+    {
+      "id": "S6M",
+      "text": "阿嬤說兩隻貓分食一罐90大卡的罐頭，小黑吃了三分之一，其他小橘吃完。",
+      "options": {
+        "pets": [
+          "小黑",
+          "小橘"
+        ]
+      },
+      "total": 90,
+      "perPet": {
+        "小黑": 30,
+        "小橘": 60
+      },
+      "status": "ready",
+      "canWrite": true,
+      "questionType": null,
+      "planned": 0
+    },
+    {
+      "id": "S7",
+      "text": "小黑今天先吃一條肉乾，每條20大卡。阿嬤又餵半條同款。",
+      "options": {},
+      "total": 30,
+      "perPet": {
+        "小黑": 30
+      },
+      "status": "ready",
+      "canWrite": true,
+      "questionType": null,
+      "planned": 0
+    },
+    {
+      "id": "S8",
+      "text": "小黑吃了兩塊餅乾，每塊10大卡；晚點可能再給一塊。",
+      "options": {},
+      "total": 20,
+      "perPet": {
+        "小黑": 20
+      },
+      "status": "ready",
+      "canWrite": true,
+      "questionType": null,
+      "planned": 10
+    },
+    {
+      "id": "V01",
+      "text": "爸爸原本要給阿花肉條三條，每條10大卡，最後只吃兩條。",
+      "options": {},
+      "total": 20,
+      "perPet": {
+        "阿花": 20
+      },
+      "status": "ready",
+      "canWrite": true,
+      "questionType": null,
+      "planned": 0
+    },
+    {
+      "id": "V02",
+      "text": "小白打算晚上吃半罐魚罐，每罐80大卡，後來取消沒餵。",
+      "options": {},
+      "total": 0,
+      "perPet": {},
+      "status": "confirmed_none",
+      "canWrite": false,
+      "questionType": null,
+      "planned": 0
+    },
+    {
+      "id": "V03",
+      "text": "阿橘吃了半包凍乾，一包60大卡，剩下半包打算明天餵。",
+      "options": {},
+      "total": 30,
+      "perPet": {
+        "阿橘": 30
+      },
+      "status": "ready",
+      "canWrite": true,
+      "questionType": null,
+      "planned": 30
+    },
+    {
+      "id": "V04",
+      "text": "阿花吃乾糧40克，每公斤3500大卡。更正，是30克。",
+      "options": {},
+      "total": 105,
+      "perPet": {
+        "阿花": 105
+      },
+      "status": "ready",
+      "canWrite": true,
+      "questionType": null,
+      "planned": 0,
+      "correctionAudit": true
+    },
+    {
+      "id": "V05",
+      "text": "阿花吃肉乾兩條，每條15大卡。更正，是雞肉乾，每條20大卡。",
+      "options": {},
+      "total": 40,
+      "perPet": {
+        "阿花": 40
+      },
+      "status": "ready",
+      "canWrite": true,
+      "questionType": null,
+      "planned": 0,
+      "correctionAudit": true
+    },
+    {
+      "id": "V06",
+      "text": "阿橘吃飼料50克，剩20克沒吃，每公斤3600大卡。",
+      "options": {},
+      "total": null,
+      "scenarios": [
+        108,
+        180
+      ],
+      "perPet": {},
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "questionType": "served_or_eaten_unknown",
+      "planned": 0
+    },
+    {
+      "id": "V07",
+      "text": "阿花碗裡放了乾糧40克，吃剩10克，每公斤3500大卡。",
+      "options": {},
+      "total": 105,
+      "perPet": {
+        "阿花": 105
+      },
+      "status": "ready",
+      "canWrite": true,
+      "questionType": null,
+      "planned": 0
+    },
+    {
+      "id": "V08",
+      "text": "小白吃乾糧40克，還剩10克，每公斤3500大卡。",
+      "options": {},
+      "total": null,
+      "scenarios": [
+        105,
+        140
+      ],
+      "perPet": {},
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "questionType": "served_or_eaten_unknown",
+      "planned": 0
+    },
+    {
+      "id": "V09",
+      "text": "阿花吃了半包凍乾，整包60大卡；阿橘吃了剩下半包。",
+      "options": {
+        "pets": [
+          "阿花",
+          "阿橘"
+        ]
+      },
+      "total": 60,
+      "perPet": {
+        "阿花": 30,
+        "阿橘": 30
+      },
+      "status": "ready",
+      "canWrite": true,
+      "questionType": null,
+      "planned": 0
+    },
+    {
+      "id": "V09S",
+      "text": "阿花吃了半包凍乾，整包60大卡；阿橘吃了剩下半包。",
+      "options": {},
+      "total": 60,
+      "perPet": {
+        "阿花": 30,
+        "阿橘": 30
+      },
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "questionType": "record_target",
+      "planned": 0
+    },
+    {
+      "id": "V10",
+      "text": "兩隻狗分食一罐80大卡的罐頭，阿花吃了二分之一，其他阿橘吃完。",
+      "options": {
+        "pets": [
+          "阿花",
+          "阿橘"
+        ]
+      },
+      "total": 80,
+      "perPet": {
+        "阿花": 40,
+        "阿橘": 40
+      },
+      "status": "ready",
+      "canWrite": true,
+      "questionType": null,
+      "planned": 0
+    },
+    {
+      "id": "V11",
+      "text": "媽媽說兩隻貓分食一包120大卡的凍乾，小白吃了四分之三，剩下小黃吃完。",
+      "options": {
+        "pets": [
+          "小白",
+          "小黃"
+        ]
+      },
+      "total": 120,
+      "perPet": {
+        "小白": 90,
+        "小黃": 30
+      },
+      "status": "ready",
+      "canWrite": true,
+      "questionType": null,
+      "planned": 0
+    },
+    {
+      "id": "V12",
+      "text": "阿橘先吃一包凍乾，每包60大卡。媽媽又餵半包同款。",
+      "options": {},
+      "total": 90,
+      "perPet": {
+        "阿橘": 90
+      },
+      "status": "ready",
+      "canWrite": true,
+      "questionType": null,
+      "planned": 0
+    },
+    {
+      "id": "V13",
+      "text": "阿花吃了一塊餅乾，每塊12大卡；晚點可能再給一塊，後來決定不給了。",
+      "options": {},
+      "total": 12,
+      "perPet": {
+        "阿花": 12
+      },
+      "status": "ready",
+      "canWrite": true,
+      "questionType": null,
+      "planned": 0
+    },
+    {
+      "id": "V14",
+      "text": "爸爸打算餵阿花肉乾兩條，每條15大卡，還沒餵。",
+      "options": {},
+      "total": 0,
+      "perPet": {},
+      "status": "planned",
+      "canWrite": false,
+      "questionType": null,
+      "planned": 30
+    },
+    {
+      "id": "V15",
+      "text": "阿花吃乾糧30克，每公斤3600大卡。更正，是20克。後來確認根本沒餵。",
+      "options": {},
+      "total": 0,
+      "perPet": {},
+      "status": "confirmed_none",
+      "canWrite": false,
+      "questionType": null,
+      "planned": 0,
+      "correctionAudit": true
+    },
+    {
+      "id": "V16",
+      "text": "小黃吃掉三分之一罐魚罐，每罐90大卡，剩下三分之二罐打算晚上餵。",
+      "options": {},
+      "total": 30,
+      "perPet": {
+        "小黃": 30
+      },
+      "status": "ready",
+      "canWrite": true,
+      "questionType": null,
+      "planned": 60
+    },
+    {
+      "id": "V17",
+      "text": "小白先吃兩塊餅乾，每塊10大卡。阿公又給一塊同樣的。",
+      "options": {},
+      "total": 30,
+      "perPet": {
+        "小白": 30
+      },
+      "status": "ready",
+      "canWrite": true,
+      "questionType": null,
+      "planned": 0
+    },
+    {
+      "id": "V18",
+      "text": "阿花吃了肉乾兩條，每條15大卡。更正，還沒餵，是打算晚上餵。",
+      "options": {},
+      "total": 0,
+      "perPet": {},
+      "status": "planned",
+      "canWrite": false,
+      "questionType": null,
+      "planned": 30,
+      "correctionAudit": true
+    },
+    {
+      "id": "V19",
+      "text": "兩隻貓分食一罐90大卡的罐頭，不知道各吃多少。",
+      "options": {},
+      "total": 0,
+      "group": 90,
+      "perPet": null,
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "questionType": "allocation_unknown",
+      "planned": 0
+    },
+    {
+      "id": "V20",
+      "text": "本來打算餵阿橘一罐魚罐，每罐80大卡，最後只吃半罐。",
+      "options": {},
+      "total": 40,
+      "perPet": {
+        "阿橘": 40
+      },
+      "status": "ready",
+      "canWrite": true,
+      "questionType": null,
+      "planned": 0
+    },
+    {
+      "id": "V21",
+      "text": "阿橘吃了三顆潔牙骨，每顆8大卡；等一下可能再餵一顆。",
+      "options": {},
+      "total": 24,
+      "perPet": {
+        "阿橘": 24
+      },
+      "status": "ready",
+      "canWrite": true,
+      "questionType": null,
+      "planned": 8
+    },
+    {
+      "id": "V22",
+      "text": "阿公本來要餵小黃乾糧50克，每公斤3600大卡，最後只吃30克。",
+      "options": {},
+      "total": 108,
+      "perPet": {
+        "小黃": 108
+      },
+      "status": "ready",
+      "canWrite": true,
+      "questionType": null,
+      "planned": 0
+    }
+  ]
+}

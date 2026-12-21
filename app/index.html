@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>牠吃對了嗎？｜AI 家庭餵食與營養檢視</title>
+<style>
+:root{--bg:#f6f3ee;--card:#fffdf9;--ink:#33302b;--muted:#8a8175;--accent:#c96f3b;--accent2:#5b7a5e;--warn:#b3261e;--line:#e7ded2}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:64px}
+body.senior{font-size:20px}body.senior button,body.senior input,body.senior select{font-size:20px;padding:14px}
+header{max-width:720px;margin:0 auto;padding:32px 20px 4px}
+header h1{margin:0;font-size:26px;font-weight:700}
+header p{margin:6px 0 0;color:var(--muted);font-size:15px}
+nav{max-width:720px;margin:14px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:6px}
+nav button{margin:0;padding:7px 13px;background:#fff;color:var(--ink);border:1px solid #d9d0c2;border-radius:99px;font-size:14px}
+nav button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+main{max-width:720px;margin:0 auto;padding:14px 20px 8px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 22px}
+.card h2{margin:0 0 4px;font-size:17px;font-weight:700}
+.hint{color:var(--muted);font-size:13px;line-height:1.7}
+label{display:block;margin:14px 0 4px;font-size:14px;color:#5c554b}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid #d9d0c2;border-radius:6px;font-size:16px;background:#fff;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{margin:14px 8px 0 0;padding:10px 18px;border:1px solid var(--accent);border-radius:6px;background:var(--accent);color:#fff;font-size:15px;cursor:pointer}
+button.secondary{background:#fff;color:var(--accent2);border-color:var(--accent2)}
+button.ghost{background:#fff;color:var(--ink);border-color:#d9d0c2}
+button.small{padding:5px 10px;font-size:13px;margin:0 0 0 8px}
+.result{background:#faf5ec;border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-top:16px;line-height:1.9;font-size:15px}
+.big{font-size:24px;font-weight:700;color:var(--accent)}
+.progress{height:10px;background:#ece4d6;border-radius:99px;overflow:hidden;margin:8px 0}.progress>div{height:100%;background:var(--accent2);width:0;transition:width .3s}
+.progress.over>div{background:var(--warn)}
+.alert{display:none;background:#fdf0ef;color:var(--warn);border:1px solid #f0cfcc;padding:12px 14px;border-radius:6px;margin-top:12px;font-size:15px}
+ul{padding-left:20px;line-height:1.9;margin:8px 0}
+.linebox{background:#f2f7f0;border:1px solid #d7e4d2;border-radius:6px;padding:12px 14px;margin-top:12px;line-height:1.8;font-size:15px;white-space:pre-line}
+img.preview{max-width:100%;border-radius:6px;margin-top:10px;display:none}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+.petbtn{display:inline-block;margin:6px 6px 0 0;padding:8px 14px;border:1px solid #d9d0c2;border-radius:99px;background:#fff;cursor:pointer;font-size:15px}
+.petbtn.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+#disclaimerBar{position:fixed;left:0;right:0;bottom:0;background:#fffdf9;border-top:1px solid var(--line);padding:9px 16px;font-size:13px;color:#5c554b;text-align:center;z-index:9}
+footer{max-width:720px;margin:0 auto;padding:4px 20px 20px;color:var(--muted);font-size:13px;line-height:1.8}
+canvas{width:100%;height:220px;background:#fff;border:1px solid var(--line);border-radius:6px;margin-top:10px}
+
+.tag{display:inline-block;padding:1px 8px;border:1px solid #d9d0c2;border-radius:99px;font-size:12px;color:#5c554b;background:#fff;margin-right:4px}
+.tag.warnTag{border-color:#e3b3ae;color:var(--warn);background:#fdf0ef}
+.tag.okTag{border-color:#b9cfb4;color:var(--accent2);background:#f2f7f0}
+.dupbox{background:#fdf6ec;border:1px solid #ecd9ae;border-radius:6px;padding:14px 16px;margin-top:12px;line-height:1.8}
+.diffbox{background:#f2f7f0;border:1px solid #cfe0c8;border-radius:6px;padding:14px 16px;margin-top:12px;line-height:1.8;white-space:pre-line}
+.srcbox{display:none;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:8px 0 4px;line-height:1.8;font-size:14px;white-space:pre-line}
+.evrow{border-bottom:1px solid var(--line);padding:12px 0}
+.evrow:last-child{border-bottom:none}
+.kcalnum{cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}
+.headline{font-size:20px;font-weight:700;line-height:1.6}
+@media print{nav,button,input[type=file],#disclaimerBar{display:none}body{background:#fff;padding-bottom:0}.card{break-inside:avoid}}
+
+.ai31{background:#f3f7f2;border-radius:15px;padding:clamp(12px,3vw,24px);margin:18px 0;color:#233f39;overflow-wrap:anywhere}
+.ai31 small{font-size:12px;letter-spacing:1.5px;color:#386250;font-weight:700}
+.ai31 h2{font-size:clamp(20px,3vw,26px);margin:8px 0}.ai31 p{font-size:14px;line-height:1.65}.ai31 textarea{font:inherit;padding:14px;border:1px solid #b9cbbf;border-radius:9px;min-height:105px;resize:vertical;width:100%;box-sizing:border-box}
+.ai31 button:not(.ghost){background:#225744;color:white;border-color:#225744}.ai31 button:disabled{opacity:.5}
+.ai31 .hint{color:#59665d}.gate31{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.gate31 input{flex:1;min-width:175px}.gate31 button{margin:0}
+.draft31 article{border:1px solid #dbe4db;padding:15px;margin:10px 0;border-radius:10px;background:white;line-height:1.75}
+.draft31 details{margin:14px 0;cursor:pointer}.draft31 label{font-size:14px}.draft31 h3{font-size:19px;margin:8px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>牠吃對了嗎？</h1>
+<p id="subtitle">全家都知道自己餵了什麼，誰知道牠一天總共吃了多少？</p>
+<a href="/family.html" style="display:block;margin-top:14px;background:#215c49;color:white;padding:14px 18px;border-radius:16px;text-decoration:none;font-weight:bold">LINE 家庭手帳　·　查看與記錄全家餵食　›</a></header>
+<nav id="tabs"></nav>
+<main id="app"></main>
+<footer>公式依據：RER = 70 × 體重(kg)^0.75；MER = RER × 生命階段係數（AAHA 2021 Nutrition and Weight Management Guidelines 係數範圍，Demo 取中段值）。零食預算以每日熱量 10% 為上限參考（AAHA 2021）。高齡係數為整合 AAHA/AAFP 生命階段指引之估計。餵食檢視的示範品項為虛構測試資料（測試主食 A 等），非任何品牌數據或餵食建議。影像估算（剩食、BCS）與台語語音為概念驗證，誤差目標 ±15% 為開發目標值，非醫療級量測。</footer>
+<div id="disclaimerBar">本系統提供的熱量與營養資訊僅供輔助參考，不能取代獸醫師診斷；食慾、體重或行為異常時請諮詢合格獸醫師。</div>
+<script src="/review31.js?v=31d"></script>
+<script src="/bench.js?v=31c"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- 資料層（localStorage） ---------- */
+const KEY="petNutritionV2";
+let DB=load();
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.pets){d.reviewEvents=d.reviewEvents||[];d.reviewRevisions=d.reviewRevisions||[];return d}}catch(e){}return{pets:[],feeds:[],weights:[],reviewEvents:[],reviewRevisions:[],currentPetId:null,seniorMode:false}}
+function save(){localStorage.setItem(KEY,JSON.stringify(DB))}
+function pet(){return DB.pets.find(p=>p.id===DB.currentPetId)||DB.pets[0]||null}
+function ageYears(p){if(!p||!p.birth)return null;const ms=Date.now()-new Date(p.birth).getTime();return ms>0?ms/31557600000:null}
+function ageText(p){const a=ageYears(p);if(a===null)return"年齡未填";if(a<1)return Math.max(1,Math.round(a*12))+" 個月";return a.toFixed(1).replace(/\.0$/,"")+" 歲"}
+function isSenior(p){const a=ageYears(p);if(a===null)return false;return p.species==="cat"?a>=11:a>=8}
+
+/* ---------- AAHA 2021 係數 ---------- */
+const STAGES={
+ dog:[["growth_young","幼犬未滿 4 個月",3.0],["growth","幼犬 4 個月以上",2.0],["neutered","絕育成犬（一般活動）",1.5],["intact","未絕育成犬",1.7],["inactive","活動量低／易胖",1.1],["senior","高齡犬（估計值）",1.3],["weightloss","減重中（以理想體重計，請依獸醫師指示）",1.0]],
+ cat:[["growth","幼貓",2.5],["neutered","絕育成貓（一般活動）",1.3],["intact","未絕育成貓",1.5],["inactive","室內／活動量低",1.0],["senior","高齡貓 11 歲以上（估計值）",1.15],["weightloss","減重中（以理想體重計，請依獸醫師指示）",0.8]]
+};
+function stageOf(p){return STAGES[p.species].find(s=>s[0]===p.stage)||STAGES[p.species][2]||STAGES[p.species][0]}
+function calcPlan(p){
+ const w=parseFloat(p.stage==="weightloss"&&p.idealWeight>0?p.idealWeight:p.weight);
+ const k=parseFloat(p.foodKcal);
+ if(!(w>0&&k>0))return null;
+ const rer=70*Math.pow(w,0.75),factor=stageOf(p)[2],mer=rer*factor;
+ const treatKcal=mer*0.1,foodKcal=mer-treatKcal,grams=foodKcal/(k/100);
+ return{rer,mer,factor,treatKcal,grams,meals:p.meals||2,perMeal:grams/(p.meals||2)};
+}
+function todayFeeds(p){return DB.feeds.filter(f=>f.petId===p.id&&f.date===todayStr())}
+function feedTotals(p){
+ const plan=calcPlan(p),list=todayFeeds(p);
+ const grams=list.filter(f=>f.kind!=="treat").reduce((a,f)=>a+f.grams,0);
+ const treatKcal=list.filter(f=>f.kind==="treat").reduce((a,f)=>a+(f.kcal||0),0);
+ const kcal=plan?grams*(p.foodKcal/100)+treatKcal:0;
+ return{plan,list,grams,treatKcal,kcal,pct:plan?kcal/plan.mer*100:0};
+}
+
+/* ---------- 分頁 ---------- */
+let tab="review";
+const TABS=[["home","本機今日"],["review","餵食檢視"],["pets","毛孩檔案"],["plan","餵食計畫"],["bowl","碗盤剩食"],["body","體態與體重"],["report","就醫報告"],["settings","設定"]];
+function renderTabs(){$("tabs").innerHTML=TABS.map(t=>`<button class="${tab===t[0]?"on":""}" onclick="go('${t[0]}')">${t[1]}</button>`).join("")}
+function go(t){tab=t;render()}
+function render(){
+ document.body.classList.toggle("senior",!!DB.seniorMode);
+ renderTabs();
+ const p=pet();
+ $("subtitle").textContent=p?`全家都知道自己餵了什麼，誰知道${p.name}一天總共吃了多少？`:"全家都知道自己餵了什麼，誰知道牠一天總共吃了多少？";
+ ({home:viewHome,review:viewReview,pets:viewPets,plan:viewPlan,bowl:viewBowl,body:viewBody,report:viewReport,settings:viewSettings}[tab])();
+}
+function petSwitcher(){
+ if(!DB.pets.length)return"";
+ return `<div>${DB.pets.map(p=>`<span class="petbtn ${pet()&&p.id===pet().id?"on":""}" onclick="switchPet('${p.id}')">${esc(p.name)}（${p.species==="dog"?"犬":"貓"}）</span>`).join("")}</div>`;
+}
+function switchPet(id){DB.currentPetId=id;save();render()}
+function needPet(){
+ $("app").innerHTML=`<section class="card"><h2>先建立毛孩檔案</h2><p class="hint">還沒有毛孩資料。可以自己新增，或先載入示範資料看看系統怎麼運作。</p><button onclick="go('pets')">新增毛孩</button><button class="secondary" onclick="loadDemo()">載入示範資料</button></section>`;
+}
+
+/* ---------- 今日：共餵紀錄 ---------- */
+function viewHome(){
+ const p=pet();if(!p)return needPet();
+ const t=feedTotals(p);
+ const over=t.pct>=90;
+ $("app").innerHTML=`
+ <section class="card">${petSwitcher()}
+  <h2 style="margin-top:12px">${esc(p.name)}今天的份量</h2>
+  ${t.plan?`<div class="result">每日目標約 <span class="big">${t.plan.mer.toFixed(0)}</span> kcal（主食約 ${t.plan.grams.toFixed(0)} g，分 ${t.plan.meals} 餐，每餐約 ${t.plan.perMeal.toFixed(0)} g；零食預算上限 ${t.plan.treatKcal.toFixed(0)} kcal）<br>今日已攝取約 ${t.kcal.toFixed(0)} kcal（${t.pct.toFixed(0)}%），主食 ${t.grams.toFixed(0)} g、零食 ${t.treatKcal.toFixed(0)} kcal。</div>
+  <div class="progress ${over?"over":""}"><div style="width:${Math.min(t.pct,100)}%"></div></div>
+  <div class="alert" style="display:${over?"block":"none"}">今日份量已接近或超過建議量，請先不要再餵，並確認是否有人重複餵食。</div>`
+  :`<p class="hint">請先到「餵食計畫」確認體重與飼料熱量，才能算出每日份量。</p>`}
+ </section>
+ <section class="card">
+  <h2>記錄這一次餵食</h2>
+  <div class="row">
+   <div><label>餵食者</label><select id="feeder"><option>阿嬤</option><option>媽媽</option><option>爸爸</option><option>我</option><option>其他家人</option></select></div>
+   <div><label>種類</label><select id="feedKind"><option value="food">主食（克）</option><option value="treat">零食（kcal）</option></select></div>
+  </div>
+  <label>份量（主食填克數、零食填 kcal）</label><input id="feedAmount" type="number" min="0" step="1" value="60">
+  <button onclick="addFeed()">加入本機紀錄</button>
+  <button class="secondary" onclick="voiceInput()">用說的記錄</button>
+  <p class="hint" id="voiceHint">語音範例：「我餵了六十克」。目前支援華語；台語辨識為概念驗證目標，本系統不宣稱已支援。</p>
+  <div class="linebox" id="linePreview">${esc(DB.lastLine||"LINE 全家通知（模擬預覽）：尚無新紀錄。家庭共用請開啟上方 LINE 家庭手帳。")}</div>
+ </section>
+ <section class="card">
+  <h2>今日紀錄</h2>
+  ${t.list.length?`<table><tr><th>時間</th><th>餵食者</th><th>份量</th><th>來源</th><th></th></tr>${t.list.map(f=>`<tr><td>${f.time}</td><td>${esc(f.feeder)}</td><td>${f.kind==="treat"?f.kcal+" kcal 零食":f.grams+" g"}</td><td>${esc(f.source||"手動")}</td><td><button class="ghost small" onclick="delFeed('${f.id}')">刪除</button></td></tr>`).join("")}</table>`:`<p class="hint">今天還沒有紀錄。</p>`}
+ </section>`;
+}
+function addFeed(amount,feeder,kind,source){
+ const p=pet();if(!p)return;
+ const a=amount??parseFloat($("feedAmount").value);
+ const who=feeder??$("feeder").value;
+ const kd=kind??$("feedKind").value;
+ if(!(a>0))return;
+ const time=new Date().toLocaleTimeString("zh-TW",{hour:"2-digit",minute:"2-digit"});
+ DB.feeds.push({id:"f"+Date.now()+Math.random().toString(36).slice(2,6),petId:p.id,date:todayStr(),time,feeder:who,kind:kd,grams:kd==="treat"?0:a,kcal:kd==="treat"?a:0,source:source||"手動"});
+ const t=feedTotals(p);
+ DB.lastLine=`LINE 全家通知（模擬預覽）：${who} 已餵${p.name} ${kd==="treat"?a+" kcal 零食":a+" g"}，今日累計約 ${t.kcal.toFixed(0)} kcal（目標 ${t.plan?t.plan.mer.toFixed(0):"—"} kcal，${t.pct.toFixed(0)}%）。${t.pct>=90?"已接近上限，請大家先不要再餵。":""}`;
+ save();render();
+}
+function delFeed(id){DB.feeds=DB.feeds.filter(f=>f.id!==id);save();render()}
+function voiceInput(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$("voiceHint").textContent="此瀏覽器不支援語音辨識，請改用 Chrome 或手動輸入。";return}
+ const r=new SR();r.lang="zh-TW";r.interimResults=false;
+ r.onresult=e=>{
+  const text=e.results[0][0].transcript;
+  const m=text.match(/(\d+(?:\.\d+)?)/);
+  const zh={"一百":100,"九十":90,"八十":80,"七十":70,"六十":60,"五十":50,"四十":40,"三十":30,"二十":20,"十":10};
+  let g=m?parseFloat(m[1]):null;
+  if(!g)for(const k in zh)if(text.includes(k)){g=zh[k];break}
+  const feeder=["阿嬤","媽媽","爸爸"].find(n=>text.includes(n))||$("feeder").value;
+  if(g){addFeed(g,feeder,"food","語音");const h=$("voiceHint");if(h)h.textContent="辨識結果：「"+text+"」，已加入紀錄。"}
+  else $("voiceHint").textContent="辨識結果：「"+text+"」（未聽到克數，請再說一次）";
+ };
+ r.onerror=()=>{const h=$("voiceHint");if(h)h.textContent="語音辨識失敗，請再試一次或手動輸入。"};
+ r.start();$("voiceHint").textContent="聆聽中，請說「我餵了六十克」…";
+}
+
+/* ---------- 毛孩檔案 ---------- */
+function viewPets(){
+ const p=pet();
+ $("app").innerHTML=`
+ <section class="card">${petSwitcher()}
+  <h2 style="margin-top:12px">${p?"編輯":"新增"}毛孩檔案</h2>
+  <div class="row">
+   <div><label>名字</label><input id="pf_name" value="${esc(p?p.name:"")}"></div>
+   <div><label>物種</label><select id="pf_species" onchange="fillStageOptions()"><option value="dog" ${p&&p.species==="dog"?"selected":""}>犬</option><option value="cat" ${p&&p.species==="cat"?"selected":""}>貓</option></select></div>
+  </div>
+  <div class="row">
+   <div><label>品種</label><input id="pf_breed" value="${esc(p?p.breed:"")}" placeholder="例：米克斯、柴犬、英國短毛貓"></div>
+   <div><label>生日（不確定可估）</label><input id="pf_birth" type="date" value="${p?p.birth||"":""}"></div>
+  </div>
+  <div class="row">
+   <div><label>目前體重（kg）</label><input id="pf_weight" type="number" step="0.1" min="0.1" value="${p?p.weight:""}"></div>
+   <div><label>理想體重（kg，減重時填）</label><input id="pf_ideal" type="number" step="0.1" min="0" value="${p&&p.idealWeight?p.idealWeight:""}"></div>
+  </div>
+  <div class="row">
+   <div><label>絕育狀態</label><select id="pf_neutered"><option value="yes" ${p&&p.neutered==="yes"?"selected":""}>已絕育</option><option value="no" ${p&&p.neutered==="no"?"selected":""}>未絕育</option></select></div>
+   <div><label>活動量</label><select id="pf_activity"><option ${p&&p.activity==="低"?"selected":""}>低</option><option ${!p||p.activity==="一般"?"selected":""}>一般</option><option ${p&&p.activity==="高"?"selected":""}>高</option></select></div>
+  </div>
+  <label>生命階段（決定熱量係數）</label><select id="pf_stage"></select>
+  <div class="row">
+   <div><label>BCS 體態分數（1–9，人工確認）</label><input id="pf_bcs" type="number" min="1" max="9" step="1" value="${p&&p.bcs?p.bcs:5}"></div>
+   <div><label>每日餐數</label><input id="pf_meals" type="number" min="1" max="6" step="1" value="${p&&p.meals?p.meals:2}"></div>
+  </div>
+  <label>目前飼料名稱（自行填寫）</label><input id="pf_food" value="${esc(p?p.foodName:"")}" placeholder="例：家中目前吃的乾糧">
+  <label>飼料熱量（kcal / 100g，請依包裝標示輸入）</label><input id="pf_kcal" type="number" min="1" value="${p?p.foodKcal:350}">
+  <p class="hint">預設 350 為示範值，非任何品牌官方數據；正式版將以官方可查證資料建檔，請以自家飼料包裝標示為準。</p>
+  <button onclick="savePet(false)">${p?"儲存修改":"新增毛孩"}</button>
+  ${p?`<button class="secondary" onclick="savePet(true)">另存為新毛孩</button><button class="ghost" onclick="deletePet()">刪除這隻</button>`:""}
+ </section>
+ ${DB.pets.length?`<section class="card"><h2>全部毛孩</h2><table><tr><th>名字</th><th>物種／品種</th><th>年齡</th><th>體重</th><th>BCS</th></tr>${DB.pets.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.species==="dog"?"犬":"貓"}／${esc(x.breed||"—")}</td><td>${ageText(x)}${isSenior(x)?"（高齡）":""}</td><td>${x.weight} kg</td><td>${x.bcs||"—"} / 9</td></tr>`).join("")}</table></section>`:""}`;
+ fillStageOptions(p?p.stage:null);
+}
+function fillStageOptions(selected){
+ const sp=$("pf_species").value;
+ $("pf_stage").innerHTML=STAGES[sp].map(s=>`<option value="${s[0]}" ${s[0]===selected?"selected":""}>${s[1]}（×${s[2]}）</option>`).join("");
+}
+function savePet(asNew){
+ const cur=pet();
+ const data={
+  id:(!asNew&&cur)?cur.id:"p"+Date.now(),
+  name:$("pf_name").value.trim()||"毛孩",species:$("pf_species").value,breed:$("pf_breed").value.trim(),
+  birth:$("pf_birth").value,weight:parseFloat($("pf_weight").value)||0,idealWeight:parseFloat($("pf_ideal").value)||0,
+  neutered:$("pf_neutered").value,activity:$("pf_activity").value,stage:$("pf_stage").value,
+  bcs:Math.min(9,Math.max(1,parseInt($("pf_bcs").value)||5)),meals:parseInt($("pf_meals").value)||2,
+  foodName:$("pf_food").value.trim(),foodKcal:parseFloat($("pf_kcal").value)||350
+ };
+ const i=DB.pets.findIndex(x=>x.id===data.id);
+ if(i>=0)DB.pets[i]=data;else DB.pets.push(data);
+ DB.currentPetId=data.id;
+ if(data.weight>0)DB.weights.push({id:"w"+Date.now(),petId:data.id,date:todayStr(),kg:data.weight});
+ save();tab="plan";render();
+}
+function deletePet(){
+ const p=pet();if(!p)return;
+ if(!confirm("確定刪除"+p.name+"的檔案與紀錄？"))return;
+ DB.pets=DB.pets.filter(x=>x.id!==p.id);
+ DB.feeds=DB.feeds.filter(f=>f.petId!==p.id);
+ DB.weights=DB.weights.filter(w=>w.petId!==p.id);
+ DB.currentPetId=DB.pets[0]?DB.pets[0].id:null;
+ save();render();
+}
+
+/* ---------- 餵食計畫 ---------- */
+function viewPlan(){
+ const p=pet();if(!p)return needPet();
+ const plan=calcPlan(p),t=feedTotals(p);
+ const times=p.meals===1?["18:00"]:p.meals===2?["08:00","18:00"]:p.meals===3?["08:00","13:00","18:00"]:Array.from({length:p.meals},(_,i)=>String(8+i*3).padStart(2,"0")+":00");
+ $("app").innerHTML=`
+ <section class="card">${petSwitcher()}
+  <h2 style="margin-top:12px">${esc(p.name)}的每日餵食計畫</h2>
+  <p class="hint">${p.species==="dog"?"犬":"貓"}／${esc(p.breed||"品種未填")}，${ageText(p)}，${p.weight} kg，${p.neutered==="yes"?"已絕育":"未絕育"}，活動量${esc(p.activity||"一般")}，BCS ${p.bcs||"—"} / 9${isSenior(p)?"，高齡階段":""}。</p>
+  ${plan?`<div class="result">
+   RER（靜止能量需求）約 <b>${plan.rer.toFixed(0)}</b> kcal/日<br>
+   生命階段係數 ×${plan.factor}（${stageOf(p)[1]}）<br>
+   MER 每日目標約 <span class="big">${plan.mer.toFixed(0)}</span> kcal<br>
+   主食（${esc(p.foodName||"目前飼料")}，${p.foodKcal} kcal/100g）約 <b>${plan.grams.toFixed(0)} g/日</b><br>
+   零食預算上限 ${plan.treatKcal.toFixed(0)} kcal/日（每日熱量 10%，已從主食扣除）<br>
+   <span class="hint">係數為起始估計，請依體重與 BCS 趨勢每 1–2 週微調；僅供輔助參考，不能取代獸醫師。</span>
+  </div>
+  <table><tr><th>餐次</th><th>建議時間</th><th>主食份量</th></tr>
+  ${times.map((tm,i)=>`<tr><td>第 ${i+1} 餐</td><td>${tm}</td><td>${plan.perMeal.toFixed(0)} g</td></tr>`).join("")}</table>
+  <p class="hint">今日已攝取約 ${t.kcal.toFixed(0)} kcal（${t.pct.toFixed(0)}%）。${t.pct>=90?"已接近上限，請先不要再餵。":"還可以吃約 "+Math.max(0,plan.mer-t.kcal).toFixed(0)+" kcal。"}</p>`
+  :`<p class="hint">體重或飼料熱量未填正確，請到「毛孩檔案」補齊。</p>`}
+  ${isSenior(p)?`<div class="result"><b>高齡提醒</b><br>少量多餐、留意食慾與飲水變化、每週量體重。高齡犬貓肌肉流失可能被脂肪掩蓋，除了體重也要看 BCS；非預期體重下降是就醫警訊，建議每 3–6 個月做一次營養評估。</div>`:""}
+ </section>`;
+}
+
+/* ---------- 碗盤剩食估算（概念驗證） ---------- */
+function viewBowl(){
+ const p=pet();if(!p)return needPet();
+ const plan=calcPlan(p);
+ $("app").innerHTML=`
+ <section class="card">${petSwitcher()}
+  <h2 style="margin-top:12px">碗盤前後照估剩食</h2>
+  <p class="hint">流程：餵食前記錄倒了多少克，餵食後拍碗盤照片，系統估算剩餘比例，換算實際吃進去的量。影像估算目前為概念驗證示範流程，誤差目標 ±15% 以內為開發目標值，非醫療級量測；正式版規劃以官方產品顆粒尺寸與熱量密度校準。</p>
+  <label>餵食前份量（g）</label><input id="served" type="number" min="0" value="${plan?Math.round(plan.perMeal):80}">
+  <label>餵食前碗盤照片（選填）</label><input type="file" accept="image/*" onchange="preview(this,'bowlBefore')">
+  <img class="preview" id="bowlBefore" alt="餵食前碗盤照片預覽">
+  <label>餵食後碗盤照片</label><input type="file" accept="image/*" onchange="preview(this,'bowlAfter')">
+  <img class="preview" id="bowlAfter" alt="餵食後碗盤照片預覽">
+  <label>AI 估算剩餘比例（概念驗證示範，可手動校正）<span id="remainLabel">25%</span></label>
+  <input id="remain" type="range" min="0" max="100" value="25" oninput="remainLabel.textContent=this.value+'%'">
+  <button onclick="estimateLeftover()">估算實際攝取</button>
+  <div class="result" id="leftoverResult">尚未估算</div>
+ </section>`;
+}
+function preview(input,id){const f=input.files[0];if(!f)return;const img=$(id);img.src=URL.createObjectURL(f);img.style.display="block"}
+function estimateLeftover(){
+ const p=pet(),served=parseFloat($("served").value),remain=parseFloat($("remain").value);
+ if(!(served>=0))return;
+ const eaten=served*(1-remain/100),kcal=eaten*(p.foodKcal/100);
+ $("leftoverResult").innerHTML=`倒了 ${served.toFixed(0)} g，估算剩餘 ${remain}%（約 ${(served*remain/100).toFixed(0)} g）<br>實際攝取約 <b>${eaten.toFixed(0)} g</b>，約 ${kcal.toFixed(0)} kcal<br><button onclick="addFeed(${eaten.toFixed(0)},'我','food','碗盤估算');go('home')">把攝取量加入共餵紀錄</button><br><span class="hint">概念驗證示範，估算值請人工確認後再記錄。</span>`;
+}
+
+/* ---------- 體態與體重 ---------- */
+function viewBody(){
+ const p=pet();if(!p)return needPet();
+ const ws=DB.weights.filter(w=>w.petId===p.id).sort((a,b)=>a.date<b.date?-1:1);
+ const alertMsg=weightAlert(p,ws);
+ $("app").innerHTML=`
+ <section class="card">${petSwitcher()}
+  <h2 style="margin-top:12px">BCS 體態評分（雙角度拍照引導）</h2>
+  <p class="hint">拍兩張：俯視看腰身（理想是沙漏型）、側面看腹線（理想是往上收）。影像自動評分為概念驗證，結果須人工確認；長毛或角度不佳時請以觸摸肋骨為準（輕摸得到、看不到為理想，約 BCS 5）。</p>
+  <div class="row">
+   <div><label>俯視照片</label><input type="file" accept="image/*" onchange="preview(this,'bcsTop')"><img class="preview" id="bcsTop" alt="俯視體態照片預覽"></div>
+   <div><label>側面照片</label><input type="file" accept="image/*" onchange="preview(this,'bcsSide')"><img class="preview" id="bcsSide" alt="側面體態照片預覽"></div>
+  </div>
+  <label>人工確認 BCS（1–9 分）：<span id="bcsLabel">${p.bcs||5} / 9</span></label>
+  <input id="bcsRange" type="range" min="1" max="9" step="1" value="${p.bcs||5}" oninput="bcsLabel.textContent=this.value+' / 9'">
+  <p class="hint" id="bcsHint">${bcsText(p.bcs||5)}</p>
+  <button onclick="saveBcs()">儲存 BCS</button>
+ </section>
+ <section class="card">
+  <h2>體重紀錄與趨勢</h2>
+  ${alertMsg?`<div class="alert" style="display:block">${alertMsg}</div>`:""}
+  <canvas id="wChart" width="640" height="220"></canvas>
+  <div class="row">
+   <div><label>日期</label><input id="wDate" type="date" value="${todayStr()}"></div>
+   <div><label>體重（kg）</label><input id="wKg" type="number" step="0.1" min="0.1" value="${p.weight}"></div>
+  </div>
+  <button onclick="addWeight()">加入體重紀錄</button>
+  ${ws.length?`<table><tr><th>日期</th><th>體重</th><th></th></tr>${ws.slice().reverse().map(w=>`<tr><td>${w.date}</td><td>${w.kg} kg</td><td><button class="ghost small" onclick="delWeight('${w.id}')">刪除</button></td></tr>`).join("")}</table>`:`<p class="hint">尚無體重紀錄。</p>`}
+ </section>`;
+ drawChart(ws);
+}
+function bcsText(b){return b<=3?"BCS 1–3：偏瘦，肋骨明顯可見，建議諮詢獸醫師確認營養是否足夠。":b<=5?"BCS 4–5：理想體態，維持目前餵食量並定期追蹤。":b<=7?"BCS 6–7：偏重，建議與獸醫師討論減重計畫，零食先減量。":"BCS 8–9：肥胖，建議儘快諮詢獸醫師制定減重計畫。"}
+function saveBcs(){const p=pet();p.bcs=parseInt($("bcsRange").value);save();render()}
+function addWeight(){
+ const p=pet(),kg=parseFloat($("wKg").value),date=$("wDate").value||todayStr();
+ if(!(kg>0))return;
+ DB.weights.push({id:"w"+Date.now(),petId:p.id,date,kg});
+ if(date===todayStr())p.weight=kg;
+ save();render();
+}
+function delWeight(id){DB.weights=DB.weights.filter(w=>w.id!==id);save();render()}
+function weightAlert(p,ws){
+ if(ws.length<2)return"";
+ const first=ws[0],last=ws[ws.length-1];
+ const diff=(last.kg-first.kg)/first.kg*100;
+ if(Math.abs(diff)<5)return"";
+ const dir=diff>0?"增加":"下降";
+ let msg=`體重自 ${first.date} 的 ${first.kg} kg ${dir}到 ${last.kg} kg（${diff>0?"+":""}${diff.toFixed(1)}%），變化達 5%，建議諮詢獸醫師確認原因。`;
+ if(isSenior(p)&&diff<0)msg+="高齡毛孩非預期體重下降可能是健康警訊，請儘快就醫檢查，不要只調整餵食量。";
+ return msg;
+}
+function drawChart(ws){
+ const c=$("wChart");if(!c)return;
+ const ctx=c.getContext("2d"),W=c.width,H=c.height,pad=44;
+ ctx.clearRect(0,0,W,H);ctx.font="13px sans-serif";ctx.fillStyle="#8a8175";
+ if(ws.length<2){ctx.fillText("至少兩筆體重紀錄後會畫出趨勢線",pad,H/2);return}
+ const kgs=ws.map(w=>w.kg);let min=Math.min(...kgs),max=Math.max(...kgs);
+ if(max-min<0.5){max+=0.25;min-=0.25}
+ const x=i=>pad+i*(W-pad*2)/(ws.length-1),y=v=>H-pad-(v-min)/(max-min)*(H-pad*2);
+ ctx.strokeStyle="#e7ded2";ctx.beginPath();ctx.moveTo(pad,pad/2);ctx.lineTo(pad,H-pad);ctx.lineTo(W-pad/2,H-pad);ctx.stroke();
+ ctx.fillText(max.toFixed(1)+" kg",6,y(max)+4);ctx.fillText(min.toFixed(1)+" kg",6,y(min)+4);
+ ctx.strokeStyle="#c96f3b";ctx.lineWidth=2;ctx.beginPath();
+ ws.forEach((w,i)=>i?ctx.lineTo(x(i),y(w.kg)):ctx.moveTo(x(i),y(w.kg)));ctx.stroke();
+ ctx.fillStyle="#c96f3b";
+ ws.forEach((w,i)=>{ctx.beginPath();ctx.arc(x(i),y(w.kg),4,0,7);ctx.fill();
+  ctx.fillStyle="#8a8175";ctx.fillText(w.date.slice(5),x(i)-16,H-pad+18);ctx.fillStyle="#c96f3b";});
+}
+
+/* ---------- 就醫報告 ---------- */
+function viewReport(){
+ const p=pet();if(!p)return needPet();
+ const plan=calcPlan(p),t=feedTotals(p);
+ const ws=DB.weights.filter(w=>w.petId===p.id).sort((a,b)=>a.date<b.date?-1:1);
+ const recent=DB.feeds.filter(f=>f.petId===p.id).slice(-20);
+ const lines=[
+  "牠吃對了嗎？ 就醫營養報告",
+  "產出日期："+todayStr(),
+  "",
+  `毛孩：${p.name}（${p.species==="dog"?"犬":"貓"}／${p.breed||"品種未填"}，${ageText(p)}，${p.weight} kg，${p.neutered==="yes"?"已絕育":"未絕育"}，活動量${p.activity||"一般"}）`,
+  `BCS（人工確認）：${p.bcs||"—"} / 9`,
+  `目前飼料：${p.foodName||"未填"}（${p.foodKcal} kcal/100g，依包裝標示自行輸入）`,
+  plan?`每日熱量目標：約 ${plan.mer.toFixed(0)} kcal（RER ${plan.rer.toFixed(0)} × ${plan.factor}，${stageOf(p)[1]}）`:"每日熱量目標：資料不足",
+  plan?`主食建議量：約 ${plan.grams.toFixed(0)} g/日，分 ${plan.meals} 餐；零食預算上限 ${plan.treatKcal.toFixed(0)} kcal/日`:"",
+  `今日攝取：約 ${t.kcal.toFixed(0)} kcal（${t.pct.toFixed(0)}%），主食 ${t.grams.toFixed(0)} g、零食 ${t.treatKcal.toFixed(0)} kcal`,
+  "",
+  "近期餵食紀錄：",
+  ...(recent.length?recent.map(f=>`- ${f.date} ${f.time} ${f.feeder} ${f.kind==="treat"?f.kcal+" kcal 零食":f.grams+" g"}（${f.source||"手動"}）`):["- 尚無紀錄"]),
+  "",
+  "體重紀錄：",
+  ...(ws.length?ws.map(w=>`- ${w.date} ${w.kg} kg`):["- 尚無紀錄"]),
+  weightAlert(p,ws)?"\n提醒："+weightAlert(p,ws):"",
+  "",
+  ...reviewReportLines(p),
+  "備註：本報告為飼主日常紀錄彙整，熱量估計依 AAHA 2021 係數，僅供輔助參考，不能取代獸醫師診斷。"
+ ].filter(x=>x!=="");
+ $("app").innerHTML=`
+ <section class="card">${petSwitcher()}
+  <h2 style="margin-top:12px">就醫營養報告</h2>
+  <p class="hint">彙整檔案、熱量目標、餵食與體重紀錄，帶去給獸醫師參考。可列印或存成 PDF。</p>
+  <textarea id="reportText" rows="22">${esc(lines.join("\n"))}</textarea>
+  <button onclick="window.print()">列印／存 PDF</button>
+  <button class="secondary" onclick="copyReport()">複製文字</button>
+  <span class="hint" id="copyHint"></span>
+ </section>`;
+}
+function copyReport(){
+ const ta=$("reportText");ta.select();
+ if(navigator.clipboard)navigator.clipboard.writeText(ta.value).then(()=>$("copyHint").textContent="已複製");
+ else{document.execCommand("copy");$("copyHint").textContent="已複製"}
+}
+
+/* ---------- 設定與示範資料 ---------- */
+function viewSettings(){
+ $("app").innerHTML=`
+ <section class="card">
+  <h2>設定</h2>
+  <button class="secondary" onclick="toggleSenior()">${DB.seniorMode?"關閉":"開啟"}高齡友善大字模式</button>
+  <p class="hint">大字模式放大字體與按鈕，方便長輩操作；設定會記住。</p>
+  <h2 style="margin-top:22px">示範資料</h2>
+  <button onclick="loadDemo()">載入示範資料</button>
+  <button class="ghost" onclick="clearAll()">清除全部資料</button>
+  <p class="hint">示範資料含兩隻毛孩（高齡犬與成貓）、今日共餵紀錄與體重趨勢，方便展示完整流程。資料存在這台裝置的瀏覽器（localStorage），重整不會消失，也不會上傳。</p>
+ </section>`;
+}
+function toggleSenior(){DB.seniorMode=!DB.seniorMode;save();render()}
+function loadDemo(){
+ const y=new Date();const birthDog=new Date(y.getFullYear()-9,y.getMonth(),y.getDate()).toISOString().slice(0,10);
+ const birthCat=new Date(y.getFullYear()-4,y.getMonth(),y.getDate()).toISOString().slice(0,10);
+ const dstr=offset=>{const d=new Date();d.setDate(d.getDate()-offset);return d.toISOString().slice(0,10)};
+ DB={
+  pets:[
+   {id:"demo-dog",name:"小寶",species:"dog",breed:"米克斯",birth:birthDog,weight:10.2,idealWeight:0,neutered:"yes",activity:"低",stage:"senior",bcs:6,meals:2,foodName:"家中目前的成犬乾糧（示範）",foodKcal:350},
+   {id:"demo-cat",name:"咪咪",species:"cat",breed:"英國短毛貓",birth:birthCat,weight:4.6,idealWeight:0,neutered:"yes",activity:"一般",stage:"neutered",bcs:5,meals:2,foodName:"家中目前的成貓乾糧（示範）",foodKcal:380}
+  ],
+  feeds:[
+   {id:"df1",petId:"demo-dog",date:todayStr(),time:"08:05",feeder:"媽媽",kind:"food",grams:70,kcal:0,source:"手動"},
+   {id:"df2",petId:"demo-dog",date:todayStr(),time:"12:40",feeder:"阿嬤",kind:"treat",grams:0,kcal:25,source:"語音"},
+   {id:"df3",petId:"demo-cat",date:todayStr(),time:"08:10",feeder:"我",kind:"food",grams:30,kcal:0,source:"碗盤估算"}
+  ],
+  weights:[
+   {id:"dw1",petId:"demo-dog",date:dstr(56),kg:10.9},{id:"dw2",petId:"demo-dog",date:dstr(28),kg:10.5},{id:"dw3",petId:"demo-dog",date:todayStr(),kg:10.2},
+   {id:"dw4",petId:"demo-cat",date:dstr(28),kg:4.5},{id:"dw5",petId:"demo-cat",date:todayStr(),kg:4.6}
+  ],
+  reviewEvents:demoReviewEvents("demo-dog"),reviewRevisions:[],currentPetId:"demo-dog",seniorMode:DB.seniorMode,
+  lastLine:"LINE 全家通知（模擬預覽）：阿嬤 已餵小寶 25 kcal 零食，今日累計約 270 kcal。"
+ };
+ save();tab="home";render();
+}
+function clearAll(){
+ if(!confirm("確定清除全部毛孩檔案與紀錄？"))return;
+ DB={pets:[],feeds:[],weights:[],reviewEvents:[],reviewRevisions:[],currentPetId:null,seniorMode:DB.seniorMode};
+ save();tab="home";render();
+}
+/* ================= 餵食檢視：純邏輯（可抽出以 node 測試，勿放 DOM） ================= */
+/*LOGIC_START*/
+"use strict";
+function makeEvent(o){
+  return Object.assign({id:"ev"+Math.random().toString(36).slice(2,9),petId:null,who:"我",when:"不確定",
+    item:"",category:"treat",qtyMin:null,qtyMax:null,unit:"條",basis:"daily",meals:1,
+    kcalPerUnit:null,energyPerWeight:false,gramsPerUnit:null,energyDesc:"",source:"家人轉述",
+    rawText:"",freq:"daily",eaten:"all",dupStatus:"none",dupOf:null,dupResolvedWith:[]},o||{});
+}
+function evMultiplier(ev){return ev.basis==="per_meal"?(Number(ev.meals)||1):1}
+/* 單筆熱量：回傳 {known, min, max, reason}；未知不給假精確值 */
+function eventKcal(ev){
+  if(ev.qtyMin===null||ev.qtyMin===undefined||ev.qtyMin===""||isNaN(Number(ev.qtyMin)))
+    return{known:false,min:null,max:null,reason:"份量不明"};
+  if(ev.kcalPerUnit===null||ev.kcalPerUnit===undefined||isNaN(Number(ev.kcalPerUnit)))
+    return{known:false,min:null,max:null,reason:"熱量標示不明（無包裝數值可換算）"};
+  let perUnit=Number(ev.kcalPerUnit);
+  if(ev.energyPerWeight&&ev.unit!=="g"){
+    if(!(Number(ev.gramsPerUnit)>0))
+      return{known:false,min:null,max:null,reason:"熱量以重量計，但每"+ev.unit+"幾克不明，無法換算"};
+    perUnit=perUnit*Number(ev.gramsPerUnit);
+  }
+  const m=evMultiplier(ev);
+  const qMin=Number(ev.qtyMin)*m, qMax=(ev.qtyMax===null||ev.qtyMax===undefined||ev.qtyMax===""?Number(ev.qtyMin):Number(ev.qtyMax))*m;
+  let min=Math.min(qMin,qMax)*perUnit, max=Math.max(qMin,qMax)*perUnit;
+  if(ev.eaten==="unsure")min=0;
+  return{known:true,min:min,max:max,perUnitKcal:perUnit,effQtyMin:Math.min(qMin,qMax),effQtyMax:Math.max(qMin,qMax)};
+}
+function normName(t){return String(t||"").replace(/[\s　的了給餵吃一根條片份]/g,"").toLowerCase()}
+function editDist(a,b){
+  const dp=Array.from({length:a.length+1},(_,i)=>[i,...Array(b.length).fill(0)]);
+  for(let j=0;j<=b.length;j++)dp[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)
+    dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return dp[a.length][b.length];
+}
+function timeSlot(w){
+  if(/睡前|晚|夜/.test(w||""))return"evening";
+  if(/早|上午/.test(w||""))return"morning";
+  if(/中午/.test(w||""))return"noon";
+  if(/下午/.test(w||""))return"afternoon";
+  return"unknown";
+}
+/* 疑似重複偵測：只標記待確認，絕不自動合併或刪除 */
+function dupScore(a,b){
+  if(a.petId&&b.petId&&a.petId!==b.petId)return 0;
+  if((a.dupResolvedWith||[]).includes(b.id)||(b.dupResolvedWith||[]).includes(a.id))return 0;
+  if(a.dupStatus==="confirmed_same"||b.dupStatus==="confirmed_same")return 0;
+  if(a.category!==b.category&&normName(a.item)!==normName(b.item))return 0;
+  const bothMain=a.category==="main"&&b.category==="main";
+  const sa=timeSlot(a.when),sb=timeSlot(b.when);
+  if(bothMain&&sa!=="unknown"&&sb!=="unknown"&&sa!==sb)return 0; /* 早晚兩餐不是重複 */
+  const na=normName(a.item),nb=normName(b.item);
+  let score=0;const reasons=[];
+  if(na&&na===nb){score+=3;reasons.push("品項名稱相同")}
+  else if(na&&nb&&(na.includes(nb)||nb.includes(na))){score+=2;reasons.push("品項名稱相近")}
+  else if(na.length>=2&&nb.length>=2&&editDist(na,nb)<=1){score+=2;reasons.push("品項名稱只差一字")}
+  if(sa!=="unknown"&&sa===sb){score+=1;reasons.push("時間相近（"+a.when+"／"+b.when+"）")}
+  if(a.category===b.category&&a.category!=="main"){score+=1;reasons.push("同為零食類")}
+  if(a.qtyMin!==null&&a.qtyMin!==undefined&&Number(a.qtyMin)===Number(b.qtyMin)&&a.unit===b.unit){score+=1;reasons.push("份量相同")}
+  if(bothMain&&sa===sb&&sa!=="unknown"){score+=2;reasons.push("同一餐主食被兩人記錄")}
+  return{score:score,reasons:reasons};
+}
+function detectDuplicates(events){
+  const pairs=[];
+  for(let i=0;i<events.length;i++)for(let j=i+1;j<events.length;j++){
+    const r=dupScore(events[i],events[j]);
+    if(r&&r.score>=3)pairs.push({aId:events[i].id,bId:events[j].id,score:r.score,reasons:r.reasons});
+  }
+  return pairs;
+}
+/* 區間計算：未知列未計入；偶爾分情境；疑似重複未確認時給兩種可能 */
+function calcReview(events){
+  const pending=detectDuplicates(events);
+  const pendingSecond=new Set(pending.map(p=>p.bId));
+  let min=0,max=0,occMin=0,occMax=0;
+  const unknown=[],counted=[],excludedSame=[],occasional=[];
+  for(const ev of events){
+    if(ev.dupStatus==="confirmed_same"){excludedSame.push(ev);continue}
+    if(pendingSecond.has(ev.id))continue; /* 待確認：先以「同一份」計，另一種可能另列 */
+    const k=eventKcal(ev);
+    if(!k.known){unknown.push({ev:ev,reason:k.reason});continue}
+    if(ev.freq==="occasional"){occasional.push({ev:ev,kcal:k});occMin+=k.min;occMax+=k.max;continue}
+    counted.push({ev:ev,kcal:k});min+=k.min;max+=k.max;
+  }
+  const pendingDetail=pending.map(p=>{
+    const a=events.find(e=>e.id===p.aId),b=events.find(e=>e.id===p.bId);
+    const kb=eventKcal(b);
+    return{a:a,b:b,reasons:p.reasons,score:p.score,
+      ifSame:{min:min,max:max},
+      ifDiff:kb.known?{min:min+kb.min,max:max+kb.max}:null};
+  });
+  return{min:min,max:max,occMin:occMin,occMax:occMax,hasOccasional:occasional.length>0,
+    occasional:occasional,unknown:unknown,counted:counted,excludedSame:excludedSame,
+    pending:pendingDetail,isExact:min===max&&!unknown.length&&!pending.length&&!occasional.length,
+    hasUnknown:unknown.length>0};
+}
+function fmtRange(min,max){
+  const r=v=>Math.round(v);
+  return r(min)===r(max)?String(r(min)):(r(min)+"–"+r(max));
+}
+function reviewHeadline(c){
+ if(c.pending.length>1||c.pending.length&&(c.hasUnknown||c.hasOccasional))return '請先確認疑似重複項目，暫不合計';
+ if(c.hasUnknown&&c.hasOccasional)return '已知固定小計 '+fmtRange(c.min,c.max)+' kcal，另有不定期品項與未計入項目';
+  if(c.pending.length)return"待確認是否重複：若是同一份 "+fmtRange(c.min,c.max)+" kcal"+
+    (c.pending[0].ifDiff?"；若是不同份 "+fmtRange(c.pending[0].ifDiff.min,c.pending[0].ifDiff.max)+" kcal":"");
+  if(c.hasOccasional)return"未給不定期品項時 "+fmtRange(c.min,c.max)+" kcal；全部都有給時 "+
+    fmtRange(c.min+c.occMin,c.max+c.occMax)+" kcal（頻率不明，不算每日平均）";
+  if(c.hasUnknown&&!c.counted.length)return"無法估算總量（沒有可換算的項目）";
+  if(c.hasUnknown)return"已知項目小計 "+fmtRange(c.min,c.max)+" kcal（另有 "+c.unknown.length+" 項未計入）";
+  return"當天合計 "+fmtRange(c.min,c.max)+" kcal";
+}
+/* 最值得先確認的一件事 */
+function nextQuestion(c){
+  if(c.pending.length){const p=c.pending[0];
+    return"先確認：「"+p.a.who+"的"+p.a.item+"」和「"+p.b.who+"的"+p.b.item+"」是同一份嗎？這會影響是否重複計算。"}
+  if(c.unknown.length)return"先補：「"+c.unknown[0].ev.item+"」"+c.unknown[0].reason+"，目前整項未計入，影響無法量化。";
+  let widest=null;
+  for(const x of c.counted.concat(c.occasional)){
+    const w=x.kcal.max-x.kcal.min;
+    if(w>0&&(!widest||w>widest.w))widest={ev:x.ev,w:w};
+  }
+  if(widest)return"先問"+widest.ev.who+"：「"+widest.ev.item+"」到底多少？釐清後可縮小約 "+Math.round(widest.w)+" kcal 的區間。";
+  return"目前每筆都已確認，沒有明顯缺口。";
+}
+/* 情境模擬：只改一個條件，不覆寫原始紀錄 */
+function applyScenario(events,change){
+  const before=calcReview(events);
+  const cloned=events.map(e=>Object.assign({},e,{dupResolvedWith:(e.dupResolvedWith||[]).slice()}));
+  const target=cloned.find(e=>e.id===change.eventId);
+  if(!target)return{before:before,after:before,error:"找不到要模擬的項目"};
+  if(change.type==="swap_food"){ /* 換糧：同克數、新熱量密度 kcal/kg */
+    target.kcalPerUnit=Number(change.newKcalPerKg)/1000;target.energyPerWeight=true;
+    target.energyDesc="情境：新糧 "+change.newKcalPerKg+" kcal/kg → "+(Number(change.newKcalPerKg)/1000)+" kcal/g";
+  }else if(change.type==="reduce_treat"){
+    target.qtyMin=Number(change.newQty);target.qtyMax=Number(change.newQty);
+  }else if(change.type==="remove"){
+    target.qtyMin=0;target.qtyMax=0;
+  }
+  const after=calcReview(cloned);
+  return{before:before,after:after,
+    deltaMin:(after.min+after.occMin)-(before.min+before.occMin),
+    deltaMax:(after.max+after.occMax)-(before.max+before.occMax)};
+}
+/* 改口重算差異：逐筆比對，指出變了什麼、什麼沒變 */
+function diffReview(beforeEvents,afterEvents){
+  const b=calcReview(beforeEvents),a=calcReview(afterEvents);
+  const changed=[],unchanged=[];
+  for(const ev of afterEvents){
+    const old=beforeEvents.find(e=>e.id===ev.id);
+    if(!old){changed.push(ev.item+"（新增）");continue}
+    const ko=eventKcal(old),kn=eventKcal(ev);
+    const so=ko.known?fmtRange(ko.min,ko.max):"未計入",sn=kn.known?fmtRange(kn.min,kn.max):"未計入";
+    if(so!==sn)changed.push(ev.item+"："+so+" → "+sn+" kcal");
+    else unchanged.push(ev.item+"（"+sn+" kcal，未變）");
+  }
+  return{before:b,after:a,changed:changed,unchanged:unchanged,
+    text:"修正前 "+fmtRange(b.min+b.occMin,b.max+b.occMax)+" kcal → 修正後 "+
+      fmtRange(a.min+a.occMin,a.max+a.occMax)+" kcal"+
+      (changed.length?"\n改變："+changed.join("；"):"")+
+      (unchanged.length?"\n未變："+unchanged.join("；"):"")};
+}
+if(typeof module!=="undefined"&&module.exports){
+  module.exports={makeEvent,eventKcal,detectDuplicates,calcReview,reviewHeadline,nextQuestion,applyScenario,diffReview,fmtRange};
+}
+/*LOGIC_END*/
+
+
+/* ================= 餵食檢視：介面 ================= */
+let editingEvId=null,lastReviewDiff="",lastScenario="";
+function reviewEventsOf(p){return (DB.reviewEvents||[]).filter(e=>e.petId===p.id)}
+function demoReviewEvents(petId){
+  return [
+    makeEvent({id:"rv-main",petId:petId,who:"我",when:"早上／晚上",item:"測試主食 A",category:"main",
+      qtyMin:40,qtyMax:40,unit:"g",basis:"per_meal",meals:2,kcalPerUnit:3.75,energyPerWeight:true,
+      energyDesc:"包裝標示 3,750 kcal/kg → 3.75 kcal/g",source:"包裝標示",
+      rawText:"早晚各 40 克（只有主食，不含零食）"}),
+    makeEvent({id:"rv-jerky",petId:petId,who:"阿嬤",when:"下午",item:"測試肉乾",category:"treat",
+      qtyMin:1,qtyMax:2,unit:"條",kcalPerUnit:25,energyDesc:"包裝標示 25 kcal/條",source:"家人轉述",
+      rawText:"阿嬤有時給肉乾，大概每天一到兩條"}),
+    makeEvent({id:"rv-dental",petId:petId,who:"爸爸",when:"睡前",item:"測試潔牙骨",category:"treat",
+      qtyMin:1,qtyMax:1,unit:"根",kcalPerUnit:40,energyDesc:"包裝標示 40 kcal/根",source:"家人轉述",
+      rawText:"爸爸睡前會給一根潔牙骨"}),
+    makeEvent({id:"rv-snack",petId:petId,who:"我",when:"晚間",item:"測試潔牙骨",category:"treat",
+      qtyMin:1,qtyMax:1,unit:"根",kcalPerUnit:40,energyDesc:"包裝標示 40 kcal/根",source:"自己紀錄",
+      rawText:"晚間點心欄位勾了一根潔牙骨"})
+  ];
+}
+function loadReviewDemo(){
+  const p=pet();if(!p)return;
+  DB.reviewEvents=(DB.reviewEvents||[]).filter(e=>e.petId!==p.id).concat(demoReviewEvents(p.id));
+  lastReviewDiff="";lastScenario="";editingEvId=null;save();render();
+}
+function evKcalText(ev){
+  if(ev.dupStatus==="confirmed_same")return"同一份，不另加";
+  const k=eventKcal(ev);
+  if(!k.known)return"未計入（"+k.reason+"）";
+  return fmtRange(k.min,k.max)+" kcal"+(ev.freq==="occasional"?"（偶爾，另列情境）":"");
+}
+function evSourceText(ev){
+  const k=eventKcal(ev);
+  const qty=ev.qtyMin===null||ev.qtyMin===undefined?"份量不明":
+    (Number(ev.qtyMin)===(ev.qtyMax===null||ev.qtyMax===undefined?Number(ev.qtyMin):Number(ev.qtyMax))
+      ?ev.qtyMin+" "+ev.unit:ev.qtyMin+"–"+ev.qtyMax+" "+ev.unit);
+  const basis=ev.basis==="per_meal"?"每餐份量 × "+ev.meals+" 餐":"全天總量";
+  const formula=k.known?("計算："+(k.effQtyMin===k.effQtyMax?k.effQtyMin:k.effQtyMin+"–"+k.effQtyMax)+" "+ev.unit+" × "+
+    (Math.round(k.perUnitKcal*100)/100)+" kcal/"+ev.unit+" = "+fmtRange(k.min,k.max)+" kcal"):"計算：資料不足，未計入，不以典型值代替";
+  return ["原話／紀錄："+(ev.rawText||"（未填）"),
+    "誰餵的："+ev.who+"；何時："+ev.when+"；頻率："+(ev.freq==="occasional"?"偶爾（幾天一次不明）":"每天"),
+    "份量："+qty+"（"+basis+"）；是否吃完："+(ev.eaten==="unsure"?"不確定（下限以 0 計）":"吃完"),
+    "熱量來源："+(ev.energyDesc||"未填")+"；資料來源："+ev.source,
+    formula,
+    ev.dupStatus==="confirmed_same"?"重複確認：已確認與另一筆是同一份，本筆不另加（紀錄保留，可撤回）":""
+  ].filter(Boolean).join("\n");
+}
+function viewReview(){
+  const p=pet();if(!p)return needPet();
+  const events=reviewEventsOf(p);
+  const c=calcReview(events);
+  const editing=events.find(e=>e.id===editingEvId)||null;
+  const mainEv=events.find(e=>e.category==="main"&&e.unit==="g");
+  const treatEv=events.find(e=>e.category!=="main"&&eventKcal(e).known);
+  $("app").innerHTML=`
+  <section class="card">${petSwitcher()}
+    ${aiPanel(p)}<h2 style="margin-top:12px">餵食檢視：${esc(p.name)}一個典型日</h2>
+    <p class="hint">把全家各自餵的都列出來：不知道的份量給區間、不給假精確值；疑似同一份食物先跳確認、不自動刪除；每個數字點下去可看來源與假設。</p>
+    ${events.length?`
+    <div class="result"><span class="headline kcalnum" title="點看逐筆來源" onclick="toggleSrc('totalSrc')">${esc(reviewHeadline(c))}</span>
+      <div class="srcbox" id="totalSrc">${esc(events.map(e=>"・"+e.item+"（"+e.who+"）："+evKcalText(e)).join("\n"))}</div>
+      <br>最大疑問：${esc(nextQuestion(c))}
+      ${c.unknown.length?"<br>未計入項目："+c.unknown.map(u=>esc(u.ev.item)+"（"+esc(u.reason)+"）").join("；"):""}
+    </div>`:`<p class="hint">還沒有檢視紀錄。可以載入示範案例（主食＋阿嬤肉乾＋爸爸潔牙骨＋晚間點心），或在下方自己新增事件。</p>
+    <button onclick="loadReviewDemo()">載入示範檢視案例</button>`}
+    ${c.pending.map((pd,i)=>`<div class="dupbox"><b>疑似同一份，請確認（不會自動刪除）</b><br>
+      「${esc(pd.a.who)} ${esc(pd.a.when)}：${esc(pd.a.item)}」與「${esc(pd.b.who)} ${esc(pd.b.when)}：${esc(pd.b.item)}」<br>
+      <span class="hint">判斷依據：${esc(pd.reasons.join("、"))}。原話：「${esc(pd.a.rawText||"")}」／「${esc(pd.b.rawText||"")}」</span><br>
+      <button onclick="resolveDup('${pd.aId}','${pd.bId}',true)">是同一份（只算一次）</button>
+      <button class="secondary" onclick="resolveDup('${pd.aId}','${pd.bId}',false)">是不同份（都算）</button>
+      <button class="ghost" onclick="alert('先保留兩種可能，報告會同時顯示，不擅自合併。')">我不確定，先保留</button>
+    </div>`).join("")}
+    ${lastReviewDiff?`<div class="diffbox"><b>改口重算結果</b>\n${esc(lastReviewDiff)}</div>`:""}
+  </section>
+  <section class="card">
+    <h2>逐筆紀錄（點熱量看來源）</h2>
+    ${events.length?events.map(ev=>`<div class="evrow">
+      <span class="tag">${esc(ev.who)}</span><span class="tag">${esc(ev.when)}</span>
+      <span class="tag">${ev.category==="main"?"主食":"零食"}</span>
+      ${ev.freq==="occasional"?'<span class="tag warnTag">偶爾</span>':""}
+      ${ev.dupStatus==="confirmed_same"?'<span class="tag okTag">已確認同一份</span>':""}
+      <b>${esc(ev.item)}</b>
+      <span class="kcalnum" onclick="toggleSrc('src-${ev.id}')">${esc(evKcalText(ev))}</span>
+      <button class="ghost small" onclick="editEvent('${ev.id}')">修正（改口）</button>
+      ${ev.dupStatus==="confirmed_same"?`<button class="ghost small" onclick="undoDup('${ev.id}')">撤回同一份</button>`:""}
+      <button class="ghost small" onclick="delEvent('${ev.id}')">刪除</button>
+      <div class="srcbox" id="src-${ev.id}">${esc(evSourceText(ev))}</div>
+    </div>`).join(""):`<p class="hint">尚無紀錄。</p>`}
+    ${events.length?`<button class="secondary" onclick="loadReviewDemo()">重設為示範案例</button>`:""}
+  </section>
+  <section class="card">
+    <h2>${editing?"修正事件（改口後全盤重算）":"新增餵食事件"}</h2>
+    <div class="row">
+      <div><label>誰餵的</label><select id="rv_who">${["我","阿嬤","爸爸","媽媽","其他家人","不確定"].map(w=>`<option ${editing&&editing.who===w?"selected":""}>${w}</option>`).join("")}</select></div>
+      <div><label>何時</label><select id="rv_when">${["早上","中午","下午","晚上","睡前","早上／晚上","全天","不確定"].map(w=>`<option ${editing&&editing.when===w?"selected":""}>${w}</option>`).join("")}</select></div>
+    </div>
+    <div class="row">
+      <div><label>餵什麼</label><input id="rv_item" value="${esc(editing?editing.item:"")}" placeholder="例：測試肉乾、餐桌雞肉"></div>
+      <div><label>類別</label><select id="rv_cat"><option value="main" ${editing&&editing.category==="main"?"selected":""}>主食</option><option value="treat" ${!editing||editing.category!=="main"?"selected":""}>零食／點心</option></select></div>
+    </div>
+    <div class="row">
+      <div><label>份量下限（不知道可留空）</label><input id="rv_qmin" type="number" min="0" step="any" value="${editing&&editing.qtyMin!==null?editing.qtyMin:""}"></div>
+      <div><label>份量上限（確定值可留空）</label><input id="rv_qmax" type="number" min="0" step="any" value="${editing&&editing.qtyMax!==null&&editing.qtyMax!==undefined?editing.qtyMax:""}"></div>
+    </div>
+    <div class="row">
+      <div><label>單位</label><select id="rv_unit">${["g","條","根","片","杯","份","塊","罐","kcal"].map(u=>`<option ${editing&&editing.unit===u?"selected":""}>${u}</option>`).join("")}</select></div>
+      <div><label>份量是</label><select id="rv_basis"><option value="daily" ${!editing||editing.basis==="daily"?"selected":""}>全天總量</option><option value="per_meal" ${editing&&editing.basis==="per_meal"?"selected":""}>每餐份量</option></select></div>
+    </div>
+    <div class="row">
+      <div><label>每餐時，一天幾餐</label><input id="rv_meals" type="number" min="1" max="6" value="${editing?editing.meals:2}"></div>
+      <div><label>每單位約幾克（一杯／一片，不知留空）</label><input id="rv_gper" type="number" min="0" step="any" value="${editing&&editing.gramsPerUnit?editing.gramsPerUnit:""}"></div>
+    </div>
+    <div class="row">
+      <div><label>熱量標示方式</label><select id="rv_etype">
+        <option value="per_kg">kcal / kg（包裝）</option>
+        <option value="per_100g">kcal / 100g（包裝）</option>
+        <option value="per_unit">kcal / 每單位（每條、每根…）</option>
+        <option value="per_serving">每份 kcal（需填每份克數）</option>
+        <option value="unknown">不知道／無標示</option></select></div>
+      <div><label>標示數值</label><input id="rv_eval" type="number" min="0" step="any" placeholder="例：3750 或 25"></div>
+    </div>
+    <label>每份幾克（選「每份 kcal」時填）</label><input id="rv_servg" type="number" min="0" step="any">
+    <div class="row">
+      <div><label>來源</label><select id="rv_source">${["包裝標示","家人轉述","自己紀錄","估計","未知"].map(w=>`<option ${editing&&editing.source===w?"selected":""}>${w}</option>`).join("")}</select></div>
+      <div><label>頻率</label><select id="rv_freq"><option value="daily" ${!editing||editing.freq==="daily"?"selected":""}>每天</option><option value="occasional" ${editing&&editing.freq==="occasional"?"selected":""}>偶爾（幾天一次不明）</option></select></div>
+    </div>
+    <label>是否吃完</label><select id="rv_eaten"><option value="all" ${!editing||editing.eaten==="all"?"selected":""}>吃完</option><option value="unsure" ${editing&&editing.eaten==="unsure"?"selected":""}>不確定（區間下限以 0 計）</option></select>
+    <label>原話／備註（來源追溯用）</label><input id="rv_raw" value="${esc(editing?editing.rawText:"")}" placeholder="例：阿嬤說大概一到兩條">
+    <p class="hint">份量或熱量不知道就留空或選「不知道」，系統會列為未計入，不會自己填典型值。修正既有事件時，若不改熱量標示，標示數值可留空沿用原值。</p>
+    <button onclick="saveEvent()">${editing?"儲存修正並重算":"加入事件"}</button>
+    ${editing?`<button class="ghost" onclick="editingEvId=null;render()">取消修正</button>`:""}
+  </section>
+  ${events.length?`<section class="card">
+    <h2>情境模擬（只改一個條件，不覆寫原始紀錄）</h2>
+    ${mainEv?`<label>換糧試算：${esc(mainEv.item)}同樣克數，新糧熱量（kcal/kg）</label>
+    <div class="row"><input id="sc_newkcal" type="number" value="3500">
+    <button style="margin-top:0" onclick="runSwap('${mainEv.id}')">試算換糧</button></div>`:""}
+    ${treatEv?`<label>減零食試算：${esc(treatEv.item)}改為每天幾${esc(treatEv.unit)}（0 為不給）</label>
+    <div class="row"><input id="sc_treatqty" type="number" min="0" step="any" value="1">
+    <button style="margin-top:0" onclick="runReduce('${treatEv.id}')">試算減零食</button></div>`:""}
+    ${lastScenario?`<div class="diffbox">${esc(lastScenario)}</div>`:""}
+    <p class="hint">情境只比較熱量差異，不判斷換糧後營養較好或較差；原始紀錄不會被改動。</p>
+  </section>`:""}`;
+}
+function toggleSrc(id){const el=$(id);if(el)el.style.display=el.style.display==="block"?"none":"block"}
+function resolveDup(aId,bId,same){
+  const before=reviewEventsOf(pet()).map(e=>Object.assign({},e));
+  DB.reviewEvents.forEach(e=>{
+    if(same&&e.id===bId){e.dupStatus="confirmed_same";e.dupOf=aId}
+    if(!same&&(e.id===aId||e.id===bId)){
+      e.dupResolvedWith=Array.from(new Set((e.dupResolvedWith||[]).concat(e.id===aId?bId:aId)));
+    }
+  });
+  const d=diffReview(before,reviewEventsOf(pet()));
+  lastReviewDiff=(same?"已確認是同一份，只算一次（紀錄保留，可撤回）。\n":"已確認是不同份，兩筆都算。\n")+d.text;
+  DB.reviewRevisions.push({date:todayStr(),text:lastReviewDiff});
+  save();render();
+}
+function undoDup(id){
+  DB.reviewEvents.forEach(e=>{if(e.id===id){e.dupStatus="none";e.dupOf=null;e.dupResolvedWith=[]}});
+  lastReviewDiff="已撤回「同一份」確認，該筆恢復計入，疑似重複會再次跳出確認。";
+  save();render();
+}
+function editEvent(id){editingEvId=id;render();window.scrollTo(0,document.body.scrollHeight)}
+function delEvent(id){
+  if(!confirm("刪除這筆檢視紀錄？"))return;
+  DB.reviewEvents=DB.reviewEvents.filter(e=>e.id!==id);
+  if(editingEvId===id)editingEvId=null;
+  save();render();
+}
+function saveEvent(){if(["unit","cat","freq","basis"].some(k=>!$("rv_"+k).value)||($("rv_basis").value==="per_meal"&&!/^[1-6]$/.test($("rv_meals").value))){alert("請確認單位、類別、頻率、份量基準與餐數");return}
+  const p=pet();if(!p)return;
+  const item=$("rv_item").value.trim();
+  if(!item){alert("請填餵什麼");return}
+  const before=reviewEventsOf(p).map(e=>Object.assign({},e,{dupResolvedWith:(e.dupResolvedWith||[]).slice()}));
+  const old=before.find(e=>e.id===editingEvId)||null;
+  const qmin=$("rv_qmin").value===""?null:parseFloat($("rv_qmin").value);
+  const qmax=$("rv_qmax").value===""?(qmin===null?null:qmin):parseFloat($("rv_qmax").value);
+  const etype=$("rv_etype").value,evalNum=$("rv_eval").value===""?null:parseFloat($("rv_eval").value);
+  const unit=$("rv_unit").value;
+  let kcalPerUnit=null,energyPerWeight=false,energyDesc="熱量標示不明";
+  if(evalNum!==null&&evalNum>0){
+    if(etype==="per_kg"){kcalPerUnit=evalNum/1000;energyPerWeight=true;energyDesc="包裝標示 "+evalNum+" kcal/kg → "+(evalNum/1000)+" kcal/g"}
+    else if(etype==="per_100g"){kcalPerUnit=evalNum/100;energyPerWeight=true;energyDesc="包裝標示 "+evalNum+" kcal/100g → "+(evalNum/100)+" kcal/g"}
+    else if(etype==="per_unit"){kcalPerUnit=evalNum;energyDesc="包裝標示 "+evalNum+" kcal/"+unit}
+    else if(etype==="per_serving"){
+      const sg=parseFloat($("rv_servg").value);
+      if(sg>0){kcalPerUnit=evalNum/sg;energyPerWeight=true;energyDesc="包裝標示每份 "+sg+" g、"+evalNum+" kcal → "+(Math.round(evalNum/sg*100)/100)+" kcal/g"}
+    }
+  }else if(old&&etype!=="unknown"){ /* 修正時未改標示，沿用原值 */
+    kcalPerUnit=old.kcalPerUnit;energyPerWeight=old.energyPerWeight;energyDesc=old.energyDesc;
+  }
+  const ev=makeEvent({id:old?old.id:makeEvent().id,petId:p.id,who:$("rv_who").value,when:$("rv_when").value,
+    item:item,category:$("rv_cat").value,qtyMin:qmin,qtyMax:qmax,unit:unit,basis:$("rv_basis").value,
+    meals:parseInt($("rv_meals").value)||1,gramsPerUnit:$("rv_gper").value===""?null:parseFloat($("rv_gper").value),
+    kcalPerUnit:kcalPerUnit,energyPerWeight:energyPerWeight,energyDesc:energyDesc,
+    source:$("rv_source").value,rawText:$("rv_raw").value.trim(),freq:$("rv_freq").value,eaten:$("rv_eaten").value,
+    dupStatus:old?old.dupStatus:"none",dupOf:old?old.dupOf:null,dupResolvedWith:old?old.dupResolvedWith:[]});
+  if(old)DB.reviewEvents=DB.reviewEvents.map(e=>e.id===old.id?ev:e);
+  else DB.reviewEvents.push(ev);
+  const d=diffReview(before,reviewEventsOf(p));
+  lastReviewDiff=(old?"已修正「"+item+"」，全盤重算：\n":"已加入「"+item+"」：\n")+d.text;
+  DB.reviewRevisions.push({date:todayStr(),text:lastReviewDiff});
+  editingEvId=null;save();render();
+}
+function scenarioText(label,r){
+  return label+"\n原始："+reviewHeadline(r.before)+"\n情境："+reviewHeadline(r.after)+
+    "\n差異："+(r.deltaMin===r.deltaMax?(r.deltaMin>0?"+":"")+Math.round(r.deltaMin):fmtRange(r.deltaMin,r.deltaMax))+
+    " kcal（原始紀錄未被覆寫）";
+}
+function runSwap(id){
+  const v=parseFloat($("sc_newkcal").value);if(!(v>0))return;
+  lastScenario=scenarioText("換糧情境（同克數、新糧 "+v+" kcal/kg）",
+    applyScenario(reviewEventsOf(pet()),{type:"swap_food",eventId:id,newKcalPerKg:v}));
+  render();
+}
+function runReduce(id){
+  const v=parseFloat($("sc_treatqty").value);if(!(v>=0))return;
+  lastScenario=scenarioText("減零食情境（改為 "+v+" 單位）",
+    applyScenario(reviewEventsOf(pet()),{type:"reduce_treat",eventId:id,newQty:v}));
+  render();
+}
+function reviewReportLines(p){
+  const events=reviewEventsOf(p);
+  if(!events.length)return[];
+  const c=calcReview(events);
+  return ["","餵食檢視（典型日）："+reviewHeadline(c),
+    ...events.map(e=>"- "+e.who+" "+e.when+" "+e.item+"："+evKcalText(e)+"（來源："+e.source+"；"+(e.energyDesc||"")+"）"),
+    "最大疑問："+nextQuestion(c)];
+}
+
+if(location.hash==='#lab')lab31();else render();
+</script>
+</body>
+</html>

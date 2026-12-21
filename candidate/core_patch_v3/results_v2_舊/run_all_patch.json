@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-12-21T01:50:16.973Z",
+  "suites": [
+    {
+      "suite": "frozen_original.test.js",
+      "exit": 0,
+      "summary": "總計 37/37 通過（35 題 + 2 攔截檢查）"
+    },
+    {
+      "suite": "acceptance13.test.js",
+      "exit": 0,
+      "summary": "驗收 20/20"
+    },
+    {
+      "suite": "feeding_parser.integration.test.js",
+      "exit": 0,
+      "summary": "整合檢查（renderWeb/renderLine 一致性）8/8 通過"
+    },
+    {
+      "suite": "holdout.test.js",
+      "exit": 0,
+      "summary": "holdout 10/10（H1/H2/H4/H6 為 V32 複驗回歸題）"
+    },
+    {
+      "suite": "holdout2.test.js",
+      "exit": 0,
+      "summary": "holdout2 14/14（預期先凍結，失敗保留，不調校重跑）"
+    },
+    {
+      "suite": "holdout3.test.js",
+      "exit": 0,
+      "summary": "holdout3 12/12（預期先凍結，失敗保留，不調校重跑）"
+    },
+    {
+      "suite": "regression_v3.test.js",
+      "exit": 0,
+      "summary": "regression_v3 17/17"
+    },
+    {
+      "suite": "regression_v4.test.js",
+      "exit": 0,
+      "summary": "regression_v4 31/31"
+    },
+    {
+      "suite": "baseline_v4.test.js",
+      "exit": 0,
+      "summary": "baseline_v4 12/12（T3/T6 含既有 extract 離線重播；全題結構化抽取對照未測）"
+    },
+    {
+      "suite": "holdout4.test.js",
+      "exit": 0,
+      "summary": "holdout4 12/12（預期先凍結，失敗保留，不調校重跑）"
+    },
+    {
+      "suite": "regression_v5.test.js",
+      "exit": 0,
+      "summary": "regression_v5 32/32"
+    },
+    {
+      "suite": "holdout5.test.js",
+      "exit": 0,
+      "summary": "holdout5 12/12（預期先凍結，失敗保留，不調校重跑）"
+    },
+    {
+      "suite": "half.test.cjs",
+      "exit": 0,
+      "summary": ""
+    },
+    {
+      "suite": "regression_half.test.js",
+      "exit": 0,
+      "summary": "regression_half: 10/10 通過"
+    },
+    {
+      "suite": "core_patch.test.cjs",
+      "exit": 0,
+      "summary": "core_patch 76/76"
+    },
+    {
+      "suite": "variants_each.test.cjs",
+      "exit": 0,
+      "summary": "variants_each 通過 16/16"
+    }
+  ]
+}

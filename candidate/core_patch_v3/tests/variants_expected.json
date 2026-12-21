@@ -1,0 +1,120 @@
+{
+  "frozenBeforeFix": true,
+  "note": "最小對照變體，預期先存檔再跑；合成題，非獨立準確率證據；V04 改為同單位雙先行詞（不同單位時單位本身可唯一指涉，不算歧義）",
+  "cases": [
+    {
+      "id": "V01",
+      "text": "阿嬤給小白半包月亮濕糧，一包八十大卡，另外乾糧二十五公克，包裝每公斤三千六百大卡。",
+      "known": 130,
+      "unknownCount": 0,
+      "canWrite": true
+    },
+    {
+      "id": "V02",
+      "text": "另外乾糧二十五公克，包裝每公斤三千六百大卡，阿嬤給小白半包月亮濕糧，一包八十大卡。",
+      "known": 130,
+      "unknownCount": 0,
+      "canWrite": true
+    },
+    {
+      "id": "V03",
+      "text": "媽媽餵小白月亮餅乾兩塊，妹妹另外餵一塊，一塊十大卡。",
+      "known": 30,
+      "unknownCount": 0,
+      "canWrite": true
+    },
+    {
+      "id": "V04",
+      "text": "媽媽餵小白月亮餅乾兩塊，又餵起司餅一塊，妹妹另外餵一塊，一塊十大卡。",
+      "unknownMin": 1,
+      "canWrite": false,
+      "known": 30
+    },
+    {
+      "id": "V05",
+      "text": "我準備開半罐月亮罐給小白，每罐九十大卡，牠還沒吃。",
+      "known": 0,
+      "canWrite": false,
+      "noEatenFood": true
+    },
+    {
+      "id": "V06",
+      "text": "我準備開半罐月亮罐給小白，每罐九十大卡，後來牠吃完了。",
+      "known": 45,
+      "unknownCount": 0,
+      "canWrite": true
+    },
+    {
+      "id": "V07",
+      "text": "小白吃鮭魚起司餅三塊，每塊十二大卡。",
+      "known": 36,
+      "unknownCount": 0,
+      "canWrite": true
+    },
+    {
+      "id": "V08",
+      "text": "小白吃鮭魚一塊不知道多少，又吃起司餅三塊，每塊十二大卡。",
+      "known": 36,
+      "unknownCount": 1,
+      "canWrite": false
+    },
+    {
+      "id": "V09",
+      "text": "兩隻狗各吃半罐月亮罐，每罐九十大卡。",
+      "known": 90,
+      "group": 90,
+      "perPetEach": 45,
+      "canWrite": true
+    },
+    {
+      "id": "V10",
+      "text": "兩隻狗共用一罐月亮罐，每罐九十大卡，分配不清楚。",
+      "known": 0,
+      "group": 90,
+      "canWrite": false
+    },
+    {
+      "id": "V11",
+      "text": "小白吃星星飼料四十公克，小灰也吃四十公克，包裝每公斤三千六百大卡。",
+      "known": 288,
+      "group": 288,
+      "canWrite": true,
+      "distinctPets": 2
+    },
+    {
+      "id": "V12",
+      "text": "小白和小灰合吃星星飼料八十公克，包裝每公斤三千六百大卡，不知道各吃多少。",
+      "known": 0,
+      "group": 288,
+      "canWrite": false
+    },
+    {
+      "id": "V13",
+      "text": "阿嬤給小白羊奶一小碟不知道多少，又給優格凍乾半包，一包六十大卡，另外乾糧二十五公克，包裝每公斤三千六百大卡。",
+      "known": 120,
+      "unknownCount": 1,
+      "canWrite": false
+    },
+    {
+      "id": "V14",
+      "text": "阿嬤給小白羊奶優格凍乾半包，一包六十大卡，另外乾糧二十五公克，包裝每公斤三千六百大卡。",
+      "known": 120,
+      "unknownCount": 0,
+      "canWrite": true
+    },
+    {
+      "id": "V15",
+      "text": "小黑吃一杯月亮乾糧，一杯六十公克，包裝每公斤三千六百大卡，另外吃肉乾一條二十大卡。",
+      "known": 236,
+      "unknownCount": 0,
+      "canWrite": true
+    },
+    {
+      "id": "V16",
+      "text": "小黑吃一杯月亮乾糧，杯子裝幾公克不知道，包裝每公斤三千六百大卡，另外吃肉乾一條二十大卡。",
+      "known": 20,
+      "unknownCount": 1,
+      "canWrite": false
+    }
+  ]
+}

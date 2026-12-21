@@ -1,0 +1,190 @@
+{
+  "name": "holdout5",
+  "frozenAt": "2026-12-21T00:50+08:00",
+  "note": "V3.2 core v5 修正前凍結：先寫預期再跑，不調校重跑，失敗保留。題目為新口語變體，未先以現行核心試跑調校。",
+  "cases": [
+    {
+      "id": "G1",
+      "category": "口語份量",
+      "text": "早上飼料大概抓了30克吧，包裝3600 kcal/kg，零食沒有",
+      "expected": {
+        "status": "ready",
+        "canWrite": true,
+        "calcMin": 108,
+        "calcMax": 108,
+        "plannedMin": 0,
+        "questionTypes": [],
+        "unknownItems": []
+      }
+    },
+    {
+      "id": "G2",
+      "category": "家人轉述",
+      "text": "阿嬤說她中午有餵半罐罐頭，一罐80大卡，乾糧全天40克，3500 kcal/kg",
+      "expected": {
+        "status": "ready",
+        "canWrite": true,
+        "calcMin": 180,
+        "calcMax": 180,
+        "plannedMin": 0,
+        "questionTypes": [],
+        "unknownItems": []
+      }
+    },
+    {
+      "id": "G3",
+      "category": "每餐與半份",
+      "text": "乾糧每餐20克，一天兩餐，3400 kcal/kg，睡前潔牙棒半根，每根30大卡",
+      "expected": {
+        "status": "ready",
+        "canWrite": true,
+        "calcMin": 151,
+        "calcMax": 151,
+        "plannedMin": 0,
+        "questionTypes": [],
+        "unknownItems": []
+      }
+    },
+    {
+      "id": "G4",
+      "category": "家人重複回報",
+      "text": "哥哥說他給了肉條，我也給了肉條，一條25大卡，不確定是不是同一條，主食全天50克，3600 kcal/kg",
+      "expected": {
+        "status": "needs_confirmation",
+        "canWrite": false,
+        "calcMin": 205,
+        "calcMax": 205,
+        "plannedMin": 0,
+        "questionTypes": [
+          "possible_duplicate"
+        ]
+      }
+    },
+    {
+      "id": "G5",
+      "category": "共食",
+      "text": "兩隻狗分著吃一包餅乾，一包120大卡，不知道各吃多少",
+      "expected": {
+        "status": "needs_confirmation",
+        "canWrite": false,
+        "groupTotalMin": 120,
+        "groupTotalMax": 120,
+        "perPet": null,
+        "plannedMin": 0,
+        "questionTypes": [
+          "allocation_unknown"
+        ]
+      }
+    },
+    {
+      "id": "G6",
+      "category": "未知包裝",
+      "text": "主食一天一杯，一杯約70克，包裝沒寫熱量，肉乾一條20大卡",
+      "expected": {
+        "status": "partial",
+        "canWrite": false,
+        "calcMin": 20,
+        "calcMax": 20,
+        "plannedMin": 0,
+        "questionTypes": [
+          "label_unknown"
+        ],
+        "unknownItems": [
+          "主食"
+        ]
+      }
+    },
+    {
+      "id": "G7",
+      "category": "否定與未來敘述",
+      "text": "明天早上要帶去看醫生，今晚先不餵零食，主食全天60克，3500 kcal/kg",
+      "expected": {
+        "status": "ready",
+        "canWrite": true,
+        "calcMin": 210,
+        "calcMax": 210,
+        "plannedMin": 0,
+        "questionTypes": [],
+        "unknownItems": []
+      }
+    },
+    {
+      "id": "G8",
+      "category": "偷吃未知",
+      "text": "小寶偷吃了桌上的雞翅，不知道吃了多少，乾糧全天50克，3600 kcal/kg",
+      "expected": {
+        "status": "partial",
+        "canWrite": false,
+        "calcMin": 180,
+        "calcMax": 180,
+        "plannedMin": 0,
+        "questionTypes": [
+          "unknown_food"
+        ],
+        "unknownItems": [
+          "雞翅"
+        ]
+      }
+    },
+    {
+      "id": "G9",
+      "category": "分餐加總",
+      "text": "乾糧早上30克，晚上30克，3600 kcal/kg，零食沒有",
+      "expected": {
+        "status": "ready",
+        "canWrite": true,
+        "calcMin": 216,
+        "calcMax": 216,
+        "plannedMin": 0,
+        "questionTypes": [],
+        "unknownItems": []
+      }
+    },
+    {
+      "id": "G10",
+      "category": "已吃與預計",
+      "text": "媽媽說晚點要給優格一杯，每杯50大卡，主食全天70克，3400 kcal/kg",
+      "expected": {
+        "status": "ready",
+        "canWrite": true,
+        "calcMin": 238,
+        "calcMax": 238,
+        "plannedMin": 50,
+        "plannedMax": 50,
+        "plannedItems": [
+          "優格"
+        ],
+        "questionTypes": [],
+        "unknownItems": []
+      }
+    },
+    {
+      "id": "G11",
+      "category": "一罐半",
+      "text": "濕糧一天一罐半，每罐90大卡，乾糧20克，3750 kcal/kg",
+      "expected": {
+        "status": "ready",
+        "canWrite": true,
+        "calcMin": 210,
+        "calcMax": 210,
+        "plannedMin": 0,
+        "questionTypes": [],
+        "unknownItems": []
+      }
+    },
+    {
+      "id": "G12",
+      "category": "份量區間",
+      "text": "肉乾兩到三條，一條20大卡，主食全天60克，3500 kcal/kg",
+      "expected": {
+        "status": "ready",
+        "canWrite": true,
+        "calcMin": 250,
+        "calcMax": 270,
+        "plannedMin": 0,
+        "questionTypes": [],
+        "unknownItems": []
+      }
+    }
+  ]
+}

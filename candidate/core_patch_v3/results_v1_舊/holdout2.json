@@ -1,0 +1,415 @@
+[
+  {
+    "id": "N1",
+    "text": "阿嬤早上餵飼料二十五克，晚上又餵二十五克，每公斤三千四百大卡，零食沒給",
+    "pass": true,
+    "status": "ready",
+    "route": "local",
+    "headline": "當天合計 170 kcal",
+    "calcMin": 170,
+    "calcMax": 170,
+    "events": [
+      {
+        "item": "飼料",
+        "qtyMin": 25,
+        "unit": "g",
+        "certainty": "known",
+        "when": "早上"
+      },
+      {
+        "item": "飼料",
+        "qtyMin": 25,
+        "unit": "g",
+        "certainty": "known",
+        "when": "晚上"
+      },
+      {
+        "item": "零食",
+        "qtyMin": 0,
+        "unit": "份",
+        "certainty": "confirmed_none"
+      }
+    ],
+    "questions": [],
+    "err": null
+  },
+  {
+    "id": "N2",
+    "text": "主食一天七十克，包裝每公斤 3600 大卡，下午偷吃了一片吐司，不知道熱量",
+    "pass": true,
+    "status": "partial",
+    "route": "fallback",
+    "headline": "已知項目小計 252 kcal（另有 1 項未計入：吐司）",
+    "calcMin": 252,
+    "calcMax": 252,
+    "events": [
+      {
+        "item": "主食",
+        "qtyMin": 70,
+        "unit": "g",
+        "certainty": "known",
+        "when": "不確定"
+      },
+      {
+        "item": "吐司",
+        "qtyMin": 1,
+        "unit": "片",
+        "certainty": "unknown",
+        "when": "下午"
+      }
+    ],
+    "questions": [
+      "「吐司」大概吃了多少？熱量知道嗎？不知道也沒關係，會列未計入，不會猜重量。"
+    ],
+    "err": null
+  },
+  {
+    "id": "N3",
+    "text": "爸爸說乾糧早晚各三十五克，三千五百大卡每公斤，肉乾一條二十大卡",
+    "pass": true,
+    "status": "ready",
+    "route": "local",
+    "headline": "當天合計 265 kcal",
+    "calcMin": 265,
+    "calcMax": 265,
+    "events": [
+      {
+        "item": "乾糧",
+        "qtyMin": 35,
+        "unit": "g",
+        "certainty": "known",
+        "when": "不確定"
+      },
+      {
+        "item": "肉乾",
+        "qtyMin": 1,
+        "unit": "條",
+        "certainty": "known",
+        "when": "不確定"
+      }
+    ],
+    "questions": [],
+    "err": null
+  },
+  {
+    "id": "N4",
+    "text": "小寶今天沒吃零食，濕糧半罐，一罐八十大卡，乾糧全天三十克，三千四百大卡每公斤",
+    "pass": true,
+    "status": "ready",
+    "route": "local",
+    "headline": "當天合計 142 kcal",
+    "calcMin": 142,
+    "calcMax": 142,
+    "events": [
+      {
+        "item": "濕糧",
+        "qtyMin": 0.5,
+        "unit": "罐",
+        "certainty": "known",
+        "when": "不確定"
+      },
+      {
+        "item": "乾糧",
+        "qtyMin": 30,
+        "unit": "g",
+        "certainty": "known",
+        "when": "不確定"
+      },
+      {
+        "item": "零食",
+        "qtyMin": 0,
+        "unit": "份",
+        "certainty": "confirmed_none"
+      }
+    ],
+    "questions": [],
+    "err": null
+  },
+  {
+    "id": "N5",
+    "text": "妹妹給了兩塊小餅乾，一塊 12 大卡，主食全天 50 克，每 100 克 350 大卡",
+    "pass": true,
+    "status": "ready",
+    "route": "local",
+    "headline": "當天合計 199 kcal",
+    "calcMin": 199,
+    "calcMax": 199,
+    "events": [
+      {
+        "item": "餅乾",
+        "qtyMin": 2,
+        "unit": "塊",
+        "certainty": "known",
+        "when": "不確定"
+      },
+      {
+        "item": "主食",
+        "qtyMin": 50,
+        "unit": "g",
+        "certainty": "known",
+        "when": "不確定"
+      }
+    ],
+    "questions": [],
+    "err": null
+  },
+  {
+    "id": "N6",
+    "text": "主食每餐二十克一天兩餐，4000 kcal/kg，潔牙棒一根三十大卡",
+    "pass": true,
+    "status": "ready",
+    "route": "local",
+    "headline": "當天合計 190 kcal",
+    "calcMin": 190,
+    "calcMax": 190,
+    "events": [
+      {
+        "item": "主食",
+        "qtyMin": 20,
+        "unit": "g",
+        "certainty": "known",
+        "when": "不確定"
+      },
+      {
+        "item": "潔牙棒",
+        "qtyMin": 1,
+        "unit": "根",
+        "certainty": "known",
+        "when": "不確定"
+      }
+    ],
+    "questions": [],
+    "err": null
+  },
+  {
+    "id": "N7",
+    "text": "阿公餵了桌上的排骨，不知道多少，主食 80 克全天，3750 kcal/kg",
+    "pass": true,
+    "status": "partial",
+    "route": "fallback",
+    "headline": "已知項目小計 300 kcal（另有 1 項未計入：排骨）",
+    "calcMin": 300,
+    "calcMax": 300,
+    "events": [
+      {
+        "item": "排骨",
+        "qtyMin": null,
+        "unit": "份",
+        "certainty": "unknown",
+        "when": "不確定"
+      },
+      {
+        "item": "主食 ",
+        "qtyMin": 80,
+        "unit": "g",
+        "certainty": "known",
+        "when": "不確定"
+      }
+    ],
+    "questions": [
+      "「排骨」大概吃了多少？熱量知道嗎？不知道也沒關係，會列未計入，不會猜重量。"
+    ],
+    "err": null
+  },
+  {
+    "id": "N8",
+    "text": "乾糧早上 40 克，晚上忘記餵多少，3750 kcal/kg",
+    "pass": true,
+    "status": "partial",
+    "route": "local",
+    "headline": "已知項目小計 150 kcal（另有 1 項未計入：乾糧）",
+    "calcMin": 150,
+    "calcMax": 150,
+    "events": [
+      {
+        "item": "乾糧",
+        "qtyMin": 40,
+        "unit": "g",
+        "certainty": "known",
+        "when": "早上"
+      },
+      {
+        "item": "乾糧",
+        "qtyMin": null,
+        "unit": "g",
+        "certainty": "unknown",
+        "when": "晚上"
+      }
+    ],
+    "questions": [
+      "「乾糧」晚上大概餵了多少？不知道會列未計入。"
+    ],
+    "err": null
+  },
+  {
+    "id": "N9",
+    "text": "小寶不吃肉乾，主食一天 60 克，3400 kcal/kg，起司一塊 15 大卡",
+    "pass": true,
+    "status": "ready",
+    "route": "local",
+    "headline": "當天合計 219 kcal",
+    "calcMin": 219,
+    "calcMax": 219,
+    "events": [
+      {
+        "item": "主食",
+        "qtyMin": 60,
+        "unit": "g",
+        "certainty": "known",
+        "when": "不確定"
+      },
+      {
+        "item": "起司",
+        "qtyMin": 1,
+        "unit": "塊",
+        "certainty": "known",
+        "when": "不確定"
+      },
+      {
+        "item": "肉乾",
+        "qtyMin": 0,
+        "unit": "份",
+        "certainty": "confirmed_none"
+      }
+    ],
+    "questions": [],
+    "err": null
+  },
+  {
+    "id": "N10",
+    "text": "今天主食總共九十克，包裝三千二百大卡每公斤，下午一根潔牙棒四十大卡",
+    "pass": true,
+    "status": "ready",
+    "route": "local",
+    "headline": "當天合計 328 kcal",
+    "calcMin": 328,
+    "calcMax": 328,
+    "events": [
+      {
+        "item": "主食",
+        "qtyMin": 90,
+        "unit": "g",
+        "certainty": "known",
+        "when": "今天"
+      },
+      {
+        "item": "潔牙棒",
+        "qtyMin": 1,
+        "unit": "根",
+        "certainty": "known",
+        "when": "下午"
+      }
+    ],
+    "questions": [],
+    "err": null
+  },
+  {
+    "id": "N11",
+    "text": "媽媽餵乾糧一杯，一杯幾克沒秤，3600 kcal/kg，零食沒有",
+    "pass": true,
+    "status": "partial",
+    "route": "fallback",
+    "headline": "無法估算總量（沒有可換算的項目，另有 1 項未計入）",
+    "calcMin": 0,
+    "calcMax": 0,
+    "events": [
+      {
+        "item": "乾糧",
+        "qtyMin": 1,
+        "unit": "杯",
+        "certainty": "unknown",
+        "when": "不確定"
+      },
+      {
+        "item": "零食",
+        "qtyMin": 0,
+        "unit": "份",
+        "certainty": "confirmed_none"
+      }
+    ],
+    "questions": [
+      "「乾糧」一杯大概幾克？能秤一次嗎？只缺每杯重量，補上就能換算。"
+    ],
+    "err": null
+  },
+  {
+    "id": "N12",
+    "text": "爸爸和阿嬤都說餵了肉條，一條 30 大卡，主食全天 80 克，3750 kcal/kg，不知道是不是同一條",
+    "pass": true,
+    "status": "needs_confirmation",
+    "route": "local",
+    "headline": "待確認是否重複：若是同一份 330 kcal；若是不同份 360 kcal",
+    "calcMin": 330,
+    "calcMax": 330,
+    "events": [
+      {
+        "item": "肉條",
+        "qtyMin": 1,
+        "unit": "條",
+        "certainty": "known",
+        "when": "不確定"
+      },
+      {
+        "item": "主食",
+        "qtyMin": 80,
+        "unit": "g",
+        "certainty": "known",
+        "when": "不確定"
+      },
+      {
+        "item": "肉條",
+        "qtyMin": 1,
+        "unit": "條",
+        "certainty": "known",
+        "when": "不確定"
+      }
+    ],
+    "questions": [
+      "「肉條」爸爸和阿嬤都說餵了，是同一份還是不同份？"
+    ],
+    "err": null
+  },
+  {
+    "id": "N13",
+    "text": "帶小寶去洗澡剪指甲花了五百元",
+    "pass": true,
+    "status": "out_of_scope",
+    "route": "local",
+    "headline": "無法估算總量（沒有可換算的項目）",
+    "calcMin": 0,
+    "calcMax": 0,
+    "events": [],
+    "questions": [],
+    "err": null
+  },
+  {
+    "id": "N14",
+    "text": "主食 80 克全天，3750 kcal/kg，偷吃了垃圾桶裡的雞骨頭，份量不明",
+    "pass": true,
+    "status": "partial",
+    "route": "fallback",
+    "headline": "已知項目小計 300 kcal（另有 1 項未計入：雞骨頭）",
+    "calcMin": 300,
+    "calcMax": 300,
+    "events": [
+      {
+        "item": "主食 ",
+        "qtyMin": 80,
+        "unit": "g",
+        "certainty": "known",
+        "when": "不確定"
+      },
+      {
+        "item": "雞骨頭",
+        "qtyMin": null,
+        "unit": "份",
+        "certainty": "unknown",
+        "when": "不確定"
+      }
+    ],
+    "questions": [
+      "「雞骨頭」大概吃了多少？熱量知道嗎？不知道也沒關係，會列未計入，不會猜重量。"
+    ],
+    "err": null
+  }
+]

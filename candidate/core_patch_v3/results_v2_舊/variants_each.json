@@ -1,0 +1,387 @@
+{
+  "frozenAt": "2026-12-21",
+  "pass": 16,
+  "total": 16,
+  "failures": [],
+  "rows": [
+    {
+      "id": "E01",
+      "text": "小黃和小白各吃乾糧30克，包裝3500 kcal/kg",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "headline": "全體合計 210 kcal（小黃 105 kcal、小白 105 kcal），待確認記錄對象：單寵帳號不能直接把2隻合計寫入一隻",
+      "known": 210,
+      "group": 210,
+      "perPetBreakdown": [
+        {
+          "pet": "小黃",
+          "each": true,
+          "petCount": 2,
+          "min": 105,
+          "max": 105,
+          "item": "乾糧"
+        },
+        {
+          "pet": "小白",
+          "each": true,
+          "petCount": 2,
+          "min": 105,
+          "max": 105,
+          "item": "乾糧"
+        }
+      ],
+      "questions": [
+        "record_target"
+      ]
+    },
+    {
+      "id": "E02",
+      "text": "小黃和小白各吃乾糧30克，包裝3500 kcal/kg",
+      "options": {
+        "pets": [
+          "小黃"
+        ]
+      },
+      "ok": true,
+      "reasons": [],
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "headline": "全體合計 210 kcal（小黃 105 kcal、小白 105 kcal），待確認記錄對象：單寵帳號不能直接把2隻合計寫入一隻",
+      "known": 210,
+      "group": 210,
+      "perPetBreakdown": [
+        {
+          "pet": "小黃",
+          "each": true,
+          "petCount": 2,
+          "min": 105,
+          "max": 105,
+          "item": "乾糧"
+        },
+        {
+          "pet": "小白",
+          "each": true,
+          "petCount": 2,
+          "min": 105,
+          "max": 105,
+          "item": "乾糧"
+        }
+      ],
+      "questions": [
+        "record_target"
+      ]
+    },
+    {
+      "id": "E03",
+      "text": "小黃和小白各吃乾糧30克，包裝3500 kcal/kg",
+      "options": {
+        "pets": [
+          "小黃",
+          "小白"
+        ]
+      },
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "全體合計 210 kcal（小黃 105 kcal、小白 105 kcal）",
+      "known": 210,
+      "group": 210,
+      "perPetBreakdown": [
+        {
+          "pet": "小黃",
+          "each": true,
+          "petCount": 2,
+          "min": 105,
+          "max": 105,
+          "item": "乾糧"
+        },
+        {
+          "pet": "小白",
+          "each": true,
+          "petCount": 2,
+          "min": 105,
+          "max": 105,
+          "item": "乾糧"
+        }
+      ],
+      "questions": []
+    },
+    {
+      "id": "E04",
+      "text": "阿花、阿橘和阿黑各吃乾糧20克，包裝3500 kcal/kg",
+      "options": {
+        "pets": [
+          "阿花",
+          "阿橘",
+          "阿黑"
+        ]
+      },
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "全體合計 210 kcal（阿花 70 kcal、阿橘 70 kcal、阿黑 70 kcal）",
+      "known": 210,
+      "group": 210,
+      "perPetBreakdown": [
+        {
+          "pet": "阿花",
+          "each": true,
+          "petCount": 3,
+          "min": 70,
+          "max": 70,
+          "item": "乾糧"
+        },
+        {
+          "pet": "阿橘",
+          "each": true,
+          "petCount": 3,
+          "min": 70,
+          "max": 70,
+          "item": "乾糧"
+        },
+        {
+          "pet": "阿黑",
+          "each": true,
+          "petCount": 3,
+          "min": 70,
+          "max": 70,
+          "item": "乾糧"
+        }
+      ],
+      "questions": []
+    },
+    {
+      "id": "E05",
+      "text": "小黃和小白合吃乾糧30克，包裝3500 kcal/kg",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "headline": "全體合計 105 kcal（多寵共食，分配不明，未推定單隻份量）",
+      "known": 0,
+      "group": 105,
+      "perPetBreakdown": [],
+      "questions": [
+        "allocation_unknown"
+      ]
+    },
+    {
+      "id": "E06",
+      "text": "小黃和小白合吃乾糧60克，包裝3500 kcal/kg，不知道各吃多少",
+      "options": {
+        "pets": [
+          "小黃",
+          "小白"
+        ]
+      },
+      "ok": true,
+      "reasons": [],
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "headline": "全體合計 210 kcal（多寵共食，分配不明，未推定單隻份量）",
+      "known": 0,
+      "group": 210,
+      "perPetBreakdown": [],
+      "questions": [
+        "allocation_unknown"
+      ]
+    },
+    {
+      "id": "E07",
+      "text": "哥哥和阿姨各餵一塊餅乾，每塊12大卡",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "當天合計 24 kcal",
+      "known": 24,
+      "group": null,
+      "perPetBreakdown": [],
+      "questions": []
+    },
+    {
+      "id": "E08",
+      "text": "哥哥和阿姨各餵了一次餅乾，每塊12大卡",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "headline": "無法估算總量（沒有可換算的項目，另有 1 項未計入）",
+      "known": 0,
+      "group": null,
+      "perPetBreakdown": [],
+      "questions": [
+        "feeder_portion_unknown"
+      ]
+    },
+    {
+      "id": "E09",
+      "text": "哥哥給餅乾兩塊，阿姨又另外給一塊，每塊12大卡",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "當天合計 36 kcal",
+      "known": 36,
+      "group": null,
+      "perPetBreakdown": [],
+      "questions": []
+    },
+    {
+      "id": "E10",
+      "text": "小黃吃了乾糧30克，小白沒吃，包裝3500 kcal/kg",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "當天合計 105 kcal",
+      "known": 105,
+      "group": null,
+      "perPetBreakdown": [
+        {
+          "pet": "小黃",
+          "min": 105,
+          "max": 105
+        }
+      ],
+      "questions": []
+    },
+    {
+      "id": "E11",
+      "text": "小黃吃了乾糧30克，小白沒吃，包裝3500 kcal/kg",
+      "options": {
+        "pets": [
+          "小白"
+        ]
+      },
+      "ok": true,
+      "reasons": [],
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "headline": "已知合計 105 kcal，待確認記錄對象：帳號寵物是小白，敘述主詞是小黃",
+      "known": 105,
+      "group": null,
+      "perPetBreakdown": [
+        {
+          "pet": "小黃",
+          "min": 105,
+          "max": 105
+        }
+      ],
+      "questions": [
+        "record_target"
+      ]
+    },
+    {
+      "id": "E12",
+      "text": "大寶準備吃半罐魚罐，每罐100大卡，還沒吃",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "planned",
+      "canWrite": false,
+      "headline": "尚未餵食：預計 50 kcal（未計入已吃）",
+      "known": 0,
+      "group": null,
+      "perPetBreakdown": [],
+      "questions": []
+    },
+    {
+      "id": "E13",
+      "text": "兩隻狗各吃半罐月亮罐，每罐九十大卡",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "全體合計 90 kcal（每隻 45 kcal（共 2 隻））",
+      "known": 90,
+      "group": 90,
+      "perPetBreakdown": [
+        {
+          "pet": null,
+          "each": true,
+          "petCount": 2,
+          "min": 45,
+          "max": 45,
+          "item": "月亮罐"
+        }
+      ],
+      "questions": []
+    },
+    {
+      "id": "E14",
+      "text": "小寶早晚各吃40克主食，包裝3750 kcal/kg",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "當天合計 300 kcal",
+      "known": 300,
+      "group": null,
+      "perPetBreakdown": [],
+      "questions": []
+    },
+    {
+      "id": "E15",
+      "text": "叔叔和姑姑各餵一條肉乾，一條25大卡",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "當天合計 50 kcal",
+      "known": 50,
+      "group": null,
+      "perPetBreakdown": [],
+      "questions": []
+    },
+    {
+      "id": "E16",
+      "text": "小黃和小白各吃半罐濕糧，每罐90大卡",
+      "options": {
+        "pets": [
+          "小黃",
+          "小白"
+        ]
+      },
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "全體合計 90 kcal（小黃 45 kcal、小白 45 kcal）",
+      "known": 90,
+      "group": 90,
+      "perPetBreakdown": [
+        {
+          "pet": "小黃",
+          "each": true,
+          "petCount": 2,
+          "min": 45,
+          "max": 45,
+          "item": "濕糧"
+        },
+        {
+          "pet": "小白",
+          "each": true,
+          "petCount": 2,
+          "min": 45,
+          "max": 45,
+          "item": "濕糧"
+        }
+      ],
+      "questions": []
+    }
+  ]
+}

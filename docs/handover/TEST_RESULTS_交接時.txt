@@ -1,0 +1,28 @@
+TEST linktest
+PASS family membership, personal isolation, concurrent writes, alerts, leave, expiry, revocation, rollover
+PASS profile isolation, stale, rollover, reset, portions
+PASS menu sample isolation double-submit cancel undo totals unknown rollover expiry race
+TEST sync-test
+PASS pairing, cross-channel read/write, duplicate, conflicts, undo, expiry, leave, revoke, signout
+TEST familyWalkTest
+PASS member auth, LINE to web, web to LINE, stale, undo, duplicate, no coordinates, rollover, revocation, cap, separate feed
+TEST lineWalkTest
+PASS LINE walk menu, shortcuts, no writes
+TEST testWalk
+PASS GPS, pause, time, estimates, privacy, save and undo
+TEST uiWalkTest
+PASS UI to API with simulated LINE member and family browser, share and revoke
+TEST mediaWalk
+PASS consent, identity, TTL, preview, duplicate, units, invalid and no implicit changes
+TEST signed20
+[
+  '單則餵食試算｜請核對\n' +
+    '當天合計 325 kcal\n' +
+    '・乾糧 40g × 2 餐｜300 kcal\n' +
+    '・肉乾 1條｜25 kcal\n' +
+    '若要修正，請重傳完整敘述。本次僅用規則試算，不會寫入網頁。\n' +
+    '\n' +
+    '輸入「選單」開啟餵食手帳。'
+]
+PASS
+PASS 8/8

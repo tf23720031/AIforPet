@@ -1,0 +1,168 @@
+{
+  "suite": "regression_v5",
+  "pass": 32,
+  "total": 32,
+  "note": "F9/F10 certainty 分離 + 額外六題；六題1原句未在 v4 包中找到，用等價句「主食40克，3750 kcal/kg，已經吃了，打算再餵一份」",
+  "rows": [
+    {
+      "name": "F9 事件數/數量",
+      "pass": true,
+      "detail": "[\"主食55g\",\"肉乾1條\"]"
+    },
+    {
+      "name": "F9 certainty非known",
+      "pass": true,
+      "detail": "{\"c\":\"unknown\",\"q\":true,\"k\":false}"
+    },
+    {
+      "name": "F9 缺漏原因只缺label",
+      "pass": true,
+      "detail": "[{\"item\":\"主食\",\"reason\":\"熱量標示不明\",\"code\":\"label_unknown\",\"missingFields\":[\"label\"],\"quantityKnown\":true,\"kcalConvertible\":false}]"
+    },
+    {
+      "name": "F9 小計20/status/canWrite",
+      "pass": true,
+      "detail": "partial 已知項目小計 20 kcal（另有 1 項未計入：主食）"
+    },
+    {
+      "name": "F9 只追問熱量標示不重問份量",
+      "pass": true,
+      "detail": "[{\"type\":\"label_unknown\",\"eventId\":\"ev1_cmv3z\",\"question\":\"「主食」份量已記 55 克，只缺包裝熱量標示：標示是多少（kcal/kg 或每份大卡）？不知道會列未計入。\"}]"
+    },
+    {
+      "name": "F10 事件數/數量",
+      "pass": true,
+      "detail": "[\"乾糧1杯\",\"潔牙棒1根\"]"
+    },
+    {
+      "name": "F10 certainty非known",
+      "pass": true,
+      "detail": "unknown"
+    },
+    {
+      "name": "F10 缺漏原因只缺unit_weight",
+      "pass": true,
+      "detail": "[{\"item\":\"乾糧\",\"reason\":\"每杯幾克不明，無法換算\",\"code\":\"unit_weight_unknown\",\"missingFields\":[\"unit_weight\"],\"quantityKnown\":true,\"kcalConvertible\":false}]"
+    },
+    {
+      "name": "F10 小計30/status/canWrite",
+      "pass": true,
+      "detail": "partial 已知項目小計 30 kcal（另有 1 項未計入：乾糧）"
+    },
+    {
+      "name": "F10 只追問杯重",
+      "pass": true,
+      "detail": "[{\"type\":\"unit_weight_unknown\",\"eventId\":\"ev3_msvqm\",\"question\":\"「乾糧」一杯大概幾克？能秤一次嗎？只缺每杯重量，補上就能換算。\"}]"
+    },
+    {
+      "name": "六1 已吃150預計150分列",
+      "pass": true,
+      "detail": "已吃合計 150 kcal（另有預計 150 kcal，未計入已吃）"
+    },
+    {
+      "name": "六1 事件時態/數量",
+      "pass": true,
+      "detail": "[\"主食40geaten\",\"主食40gplanned\"]"
+    },
+    {
+      "name": "六1 status/canWrite/無追問",
+      "pass": true,
+      "detail": "ready 已吃合計 150 kcal（另有預計 150 kcal，未計入已吃）"
+    },
+    {
+      "name": "六2 總量90分三餐=324",
+      "pass": true,
+      "detail": "當天合計 324 kcal[\"daily1\"]"
+    },
+    {
+      "name": "六2 status/canWrite",
+      "pass": true,
+      "detail": "ready"
+    },
+    {
+      "name": "六3 無正向事件不含25",
+      "pass": true,
+      "detail": "確認沒有餵食（未計入任何熱量）[\"肉乾negated\"]"
+    },
+    {
+      "name": "六3 confirmed_none/canWrite=false",
+      "pass": true,
+      "detail": "confirmed_none"
+    },
+    {
+      "name": "六3b 主食210不含肉乾25/預計0",
+      "pass": true,
+      "detail": "當天合計 210 kcal"
+    },
+    {
+      "name": "六3c 變體決定不餵",
+      "pass": true,
+      "detail": "confirmed_none 確認沒有餵食（未計入任何熱量）"
+    },
+    {
+      "name": "六4 保留第一筆180",
+      "pass": true,
+      "detail": "已知小計 180 kcal，待確認是否同一次餵食（未假定第二位餵食者份量）"
+    },
+    {
+      "name": "六4 basis非per_meal",
+      "pass": true,
+      "detail": "{\"basis\":\"daily\",\"meals\":1}"
+    },
+    {
+      "name": "六4 問同一次不問餐數",
+      "pass": true,
+      "detail": "[{\"type\":\"possible_duplicate\",\"eventId\":\"ev12_mrcrv\",\"question\":\"妹妹說也餵了，和這筆「乾糧」是同一次餵食嗎？先保留這筆，未假定妹妹餵的份量。\",\"options\":[\"同一次\",\"不同次\",\"還不確定\"]}]"
+    },
+    {
+      "name": "六4 status/canWrite/不假定妹妹份量",
+      "pass": true,
+      "detail": "needs_confirmation 已知小計 180 kcal，待確認是否同一次餵食（未假定第二位餵食者份量）"
+    },
+    {
+      "name": "六5 合吃 全體90單隻未知禁寫入",
+      "pass": true,
+      "detail": "needs_confirmation 全體合計 90 kcal（多寵共食，分配不明，未推定單隻份量） {\"min\":90,\"max\":90}"
+    },
+    {
+      "name": "六5 分著吃 全體90單隻未知禁寫入",
+      "pass": true,
+      "detail": "needs_confirmation 全體合計 90 kcal（多寵共食，分配不明，未推定單隻份量） {\"min\":90,\"max\":90}"
+    },
+    {
+      "name": "六5 共用 全體90單隻未知禁寫入",
+      "pass": true,
+      "detail": "needs_confirmation 全體合計 90 kcal（多寵共食，分配不明，未推定單隻份量） {\"min\":90,\"max\":90}"
+    },
+    {
+      "name": "六5 共享 全體90單隻未知禁寫入",
+      "pass": true,
+      "detail": "needs_confirmation 全體合計 90 kcal（多寵共食，分配不明，未推定單隻份量） {\"min\":90,\"max\":90}"
+    },
+    {
+      "name": "六5 合吃乾糧 全體300單隻未知禁寫入",
+      "pass": true,
+      "detail": "needs_confirmation 全體合計 300 kcal（多寵共食，分配不明，未推定單隻份量） {\"min\":300,\"max\":300}"
+    },
+    {
+      "name": "六6 雞肉乾單一事件已知40",
+      "pass": true,
+      "detail": "已知項目小計 40 kcal（另有 1 項未計入：乾糧）[\"乾糧50\",\"雞肉乾2\"]"
+    },
+    {
+      "name": "六6 乾糧熱量未知未計入",
+      "pass": true,
+      "detail": "partial 已知項目小計 40 kcal（另有 1 項未計入：乾糧）"
+    },
+    {
+      "name": "六6b 真分開雞肉+肉乾兩筆65",
+      "pass": true,
+      "detail": "當天合計 65 kcal[\"雞肉2\",\"肉乾1\"]"
+    },
+    {
+      "name": "ready 確認卡語意",
+      "pass": true,
+      "detail": "{\"s\":\"ready\",\"w\":\"confirmation_card_only\"}"
+    }
+  ]
+}

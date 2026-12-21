@@ -1,0 +1,2414 @@
+[
+  {
+    "text": "阿嬤本來要餵小黑肉乾兩條，每條15大卡，最後只吃一條。",
+    "expected": "只算 15",
+    "called": false,
+    "r": {
+      "version": "3.3.1",
+      "status": "planned",
+      "route": "local",
+      "routeCategory": "non_feeding_or_cancelled",
+      "routeWhy": "全句未餵/計畫，本地結束，不計入已吃，不送模型",
+      "events": [
+        {
+          "id": "ev1_q8z2o",
+          "who": "阿嬤",
+          "when": "不確定",
+          "item": "肉乾",
+          "category": "treat",
+          "qtyMin": 2,
+          "qtyMax": 2,
+          "unit": "條",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 15,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": false,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 15 kcal/條",
+          "rawText": "阿嬤本來要餵小黑肉乾兩條，每條15大卡，最後只吃一條。",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "tense": "planned",
+          "scope": "individual",
+          "allocation": null,
+          "certainty": "planned",
+          "evidence": {
+            "quote": "阿嬤本來要餵小黑肉乾兩條，",
+            "start": 0,
+            "end": 13,
+            "mentionStart": 8,
+            "mentionEnd": 10
+          },
+          "quantityEvidence": {
+            "quote": "兩條",
+            "start": 10,
+            "end": 12
+          },
+          "labelEvidence": {
+            "quote": "每條15大卡",
+            "start": 13,
+            "end": 19
+          },
+          "ambiguities": [],
+          "pet": "小黑",
+          "petEvidence": {
+            "quote": "小黑",
+            "start": 6,
+            "end": 8
+          },
+          "quantityKnown": true,
+          "kcalConvertible": true,
+          "missingFields": [],
+          "missingCode": null,
+          "missingReason": null,
+          "completeness": "complete",
+          "stableId": "ev_141lncc"
+        }
+      ],
+      "questions": [],
+      "calc": {
+        "min": 0,
+        "max": 0,
+        "occMin": 0,
+        "occMax": 0,
+        "perPetBreakdown": [],
+        "knownGroupTotal": null,
+        "hasOccasional": false,
+        "occasional": [],
+        "unknown": [],
+        "counted": [],
+        "pending": [],
+        "hasUnknown": false,
+        "unknownItems": [],
+        "planned": [
+          {
+            "ev": {
+              "id": "ev1_q8z2o",
+              "who": "阿嬤",
+              "when": "不確定",
+              "item": "肉乾",
+              "category": "treat",
+              "qtyMin": 2,
+              "qtyMax": 2,
+              "unit": "條",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 15,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": false,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 15 kcal/條",
+              "rawText": "阿嬤本來要餵小黑肉乾兩條，每條15大卡，最後只吃一條。",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "tense": "planned",
+              "scope": "individual",
+              "allocation": null,
+              "certainty": "high",
+              "evidence": {
+                "quote": "阿嬤本來要餵小黑肉乾兩條，",
+                "start": 0,
+                "end": 13,
+                "mentionStart": 8,
+                "mentionEnd": 10
+              },
+              "quantityEvidence": {
+                "quote": "兩條",
+                "start": 10,
+                "end": 12
+              },
+              "labelEvidence": {
+                "quote": "每條15大卡",
+                "start": 13,
+                "end": 19
+              },
+              "ambiguities": [],
+              "pet": "小黑",
+              "petEvidence": {
+                "quote": "小黑",
+                "start": 6,
+                "end": 8
+              },
+              "quantityKnown": true,
+              "kcalConvertible": true,
+              "missingFields": [],
+              "missingCode": null,
+              "missingReason": null,
+              "completeness": "complete"
+            },
+            "kcal": {
+              "known": true,
+              "min": 30,
+              "max": 30,
+              "perUnitKcal": 15,
+              "effMin": 2,
+              "effMax": 2
+            }
+          }
+        ],
+        "plannedMin": 30,
+        "plannedMax": 30,
+        "plannedUnknown": [],
+        "hasPlanned": true,
+        "groupCounted": [],
+        "groupTotal": null,
+        "individualUnknown": false
+      },
+      "unknownItems": [],
+      "planned": [
+        {
+          "id": "ev1_q8z2o",
+          "who": "阿嬤",
+          "when": "不確定",
+          "item": "肉乾",
+          "category": "treat",
+          "qtyMin": 2,
+          "qtyMax": 2,
+          "unit": "條",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 15,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": false,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 15 kcal/條",
+          "rawText": "阿嬤本來要餵小黑肉乾兩條，每條15大卡，最後只吃一條。",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "tense": "planned",
+          "scope": "individual",
+          "allocation": null,
+          "certainty": "planned",
+          "evidence": {
+            "quote": "阿嬤本來要餵小黑肉乾兩條，",
+            "start": 0,
+            "end": 13,
+            "mentionStart": 8,
+            "mentionEnd": 10
+          },
+          "quantityEvidence": {
+            "quote": "兩條",
+            "start": 10,
+            "end": 12
+          },
+          "labelEvidence": {
+            "quote": "每條15大卡",
+            "start": 13,
+            "end": 19
+          },
+          "ambiguities": [],
+          "pet": "小黑",
+          "petEvidence": {
+            "quote": "小黑",
+            "start": 6,
+            "end": 8
+          },
+          "quantityKnown": true,
+          "kcalConvertible": true,
+          "missingFields": [],
+          "missingCode": null,
+          "missingReason": null,
+          "completeness": "complete",
+          "stableId": "ev_141lncc"
+        }
+      ],
+      "groupTotal": null,
+      "perPet": null,
+      "canWrite": false,
+      "confirmationRequired": true,
+      "readyIsNotConsent": true,
+      "writePolicy": "confirmation_card_only",
+      "headline": "尚未餵食：預計 30 kcal（未計入已吃）",
+      "ambiguities": [],
+      "scenario": null,
+      "warnings": [],
+      "model": null,
+      "audit": {
+        "inputHash": "jdlyhz",
+        "reasons": [
+          "planned_not_eaten"
+        ],
+        "undigested": [],
+        "route": "local",
+        "routeCategory": "non_feeding_or_cancelled",
+        "routeReason": "全句未餵/計畫，本地結束，不計入已吃，不送模型",
+        "pendingClauses": [],
+        "residual": null,
+        "postMergeResidual": {
+          "residualQty": [
+            {
+              "raw": "一條",
+              "qty": 1,
+              "unit": "條",
+              "start": 24,
+              "end": 26,
+              "clause": "最後只吃一條。"
+            }
+          ],
+          "residualClauses": [
+            "最後只吃一條。"
+          ],
+          "compoundResidual": [],
+          "hasResidual": true
+        },
+        "candidateSource": "local_only",
+        "adopted": [],
+        "rejected": [],
+        "conflicts": [],
+        "removedFragments": [],
+        "beforeSubtotal": {
+          "min": 0,
+          "max": 0
+        },
+        "afterSubtotal": {
+          "min": 0,
+          "max": 0
+        },
+        "triggerReason": "全句未餵/計畫，本地結束，不計入已吃，不送模型",
+        "note": "跨訊息追問無可靠狀態儲存時，要求完整更正同一則重送；ready 不等同使用者同意，確認卡按下確認後才寫入；預計不計入已吃，試算不自動寫入"
+      }
+    }
+  },
+  {
+    "text": "小橘吃了半罐月亮罐，每罐90大卡，剩下半罐打算晚上餵。",
+    "expected": "只算 45",
+    "called": false,
+    "r": {
+      "version": "3.3.1",
+      "status": "ready",
+      "route": "local",
+      "routeCategory": "complete_local",
+      "routeWhy": "算式和證據完整，本地計算，先做一致性檢查",
+      "events": [
+        {
+          "id": "ev2_ge4cd",
+          "who": "我",
+          "when": "不確定",
+          "item": "月亮罐",
+          "category": "main",
+          "qtyMin": 0.5,
+          "qtyMax": 0.5,
+          "unit": "罐",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 90,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": false,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 90 kcal/罐",
+          "rawText": "小橘吃了半罐月亮罐，每罐90大卡，剩下半罐打算晚上餵。",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "tense": "eaten",
+          "scope": "individual",
+          "allocation": null,
+          "certainty": "known",
+          "evidence": {
+            "quote": "小橘吃了半罐月亮罐，",
+            "start": 0,
+            "end": 10,
+            "mentionStart": 6,
+            "mentionEnd": 9
+          },
+          "quantityEvidence": {
+            "quote": "半罐",
+            "start": 4,
+            "end": 6
+          },
+          "labelEvidence": {
+            "quote": "每罐90大卡",
+            "start": 10,
+            "end": 16
+          },
+          "ambiguities": [],
+          "pet": "小橘",
+          "petEvidence": {
+            "quote": "小橘",
+            "start": 0,
+            "end": 2
+          },
+          "quantityKnown": true,
+          "kcalConvertible": true,
+          "missingFields": [],
+          "missingCode": null,
+          "missingReason": null,
+          "completeness": "complete",
+          "stableId": "ev_jy7uni"
+        },
+        {
+          "id": "ev3_gcev5",
+          "who": "我",
+          "when": "晚上",
+          "item": "月亮罐",
+          "category": "main",
+          "qtyMin": 0.5,
+          "qtyMax": 0.5,
+          "unit": "罐",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 90,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": false,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 90 kcal/罐（省略子句繼承同品項標示）",
+          "rawText": "小橘吃了半罐月亮罐，每罐90大卡，剩下半罐打算晚上餵。",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": true,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "tense": "eaten",
+          "scope": "individual",
+          "allocation": null,
+          "certainty": "known",
+          "evidence": {
+            "quote": "剩下半罐打算晚上餵。",
+            "start": 17,
+            "end": 27
+          },
+          "quantityEvidence": null,
+          "labelEvidence": null,
+          "ambiguities": [],
+          "pet": "小橘",
+          "petEvidence": {
+            "quote": "小橘",
+            "start": 0,
+            "end": 2
+          },
+          "quantityKnown": true,
+          "kcalConvertible": true,
+          "missingFields": [],
+          "missingCode": null,
+          "missingReason": null,
+          "completeness": "complete",
+          "stableId": "ev_13rftpt"
+        }
+      ],
+      "questions": [],
+      "calc": {
+        "min": 90,
+        "max": 90,
+        "occMin": 0,
+        "occMax": 0,
+        "perPetBreakdown": [
+          {
+            "pet": "小橘",
+            "min": 90,
+            "max": 90
+          }
+        ],
+        "knownGroupTotal": null,
+        "hasOccasional": false,
+        "occasional": [],
+        "unknown": [],
+        "counted": [
+          {
+            "ev": {
+              "id": "ev2_ge4cd",
+              "who": "我",
+              "when": "不確定",
+              "item": "月亮罐",
+              "category": "main",
+              "qtyMin": 0.5,
+              "qtyMax": 0.5,
+              "unit": "罐",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 90,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": false,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 90 kcal/罐",
+              "rawText": "小橘吃了半罐月亮罐，每罐90大卡，剩下半罐打算晚上餵。",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "tense": "eaten",
+              "scope": "individual",
+              "allocation": null,
+              "certainty": "high",
+              "evidence": {
+                "quote": "小橘吃了半罐月亮罐，",
+                "start": 0,
+                "end": 10,
+                "mentionStart": 6,
+                "mentionEnd": 9
+              },
+              "quantityEvidence": {
+                "quote": "半罐",
+                "start": 4,
+                "end": 6
+              },
+              "labelEvidence": {
+                "quote": "每罐90大卡",
+                "start": 10,
+                "end": 16
+              },
+              "ambiguities": [],
+              "pet": "小橘",
+              "petEvidence": {
+                "quote": "小橘",
+                "start": 0,
+                "end": 2
+              },
+              "quantityKnown": true,
+              "kcalConvertible": true,
+              "missingFields": [],
+              "missingCode": null,
+              "missingReason": null,
+              "completeness": "complete"
+            },
+            "kcal": {
+              "known": true,
+              "min": 45,
+              "max": 45,
+              "perUnitKcal": 90,
+              "effMin": 0.5,
+              "effMax": 0.5
+            }
+          },
+          {
+            "ev": {
+              "id": "ev3_gcev5",
+              "who": "我",
+              "when": "晚上",
+              "item": "月亮罐",
+              "category": "main",
+              "qtyMin": 0.5,
+              "qtyMax": 0.5,
+              "unit": "罐",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 90,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": false,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 90 kcal/罐（省略子句繼承同品項標示）",
+              "rawText": "小橘吃了半罐月亮罐，每罐90大卡，剩下半罐打算晚上餵。",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": true,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "tense": "eaten",
+              "scope": "individual",
+              "allocation": null,
+              "certainty": "medium",
+              "evidence": {
+                "quote": "剩下半罐打算晚上餵。",
+                "start": 17,
+                "end": 27
+              },
+              "quantityEvidence": null,
+              "labelEvidence": null,
+              "ambiguities": [],
+              "pet": "小橘",
+              "petEvidence": {
+                "quote": "小橘",
+                "start": 0,
+                "end": 2
+              },
+              "quantityKnown": true,
+              "kcalConvertible": true,
+              "missingFields": [],
+              "missingCode": null,
+              "missingReason": null,
+              "completeness": "complete"
+            },
+            "kcal": {
+              "known": true,
+              "min": 45,
+              "max": 45,
+              "perUnitKcal": 90,
+              "effMin": 0.5,
+              "effMax": 0.5
+            }
+          }
+        ],
+        "pending": [],
+        "hasUnknown": false,
+        "unknownItems": [],
+        "planned": [],
+        "plannedMin": 0,
+        "plannedMax": 0,
+        "plannedUnknown": [],
+        "hasPlanned": false,
+        "groupCounted": [],
+        "groupTotal": null,
+        "perPet": [
+          {
+            "pet": "小橘",
+            "min": 90,
+            "max": 90
+          }
+        ],
+        "individualUnknown": false
+      },
+      "unknownItems": [],
+      "planned": [],
+      "groupTotal": null,
+      "perPet": [
+        {
+          "pet": "小橘",
+          "min": 90,
+          "max": 90
+        }
+      ],
+      "canWrite": true,
+      "confirmationRequired": true,
+      "readyIsNotConsent": true,
+      "writePolicy": "confirmation_card_only",
+      "headline": "當天合計 90 kcal",
+      "ambiguities": [],
+      "scenario": null,
+      "warnings": [],
+      "model": null,
+      "audit": {
+        "inputHash": "16vna5s",
+        "reasons": [],
+        "undigested": [],
+        "route": "local",
+        "routeCategory": "complete_local",
+        "routeReason": "算式和證據完整，本地計算，先做一致性檢查",
+        "pendingClauses": [],
+        "residual": {
+          "residualQty": [],
+          "residualClauses": [],
+          "compoundResidual": [],
+          "hasResidual": false
+        },
+        "postMergeResidual": {
+          "residualQty": [],
+          "residualClauses": [],
+          "compoundResidual": [],
+          "hasResidual": false
+        },
+        "candidateSource": "local_only",
+        "adopted": [],
+        "rejected": [],
+        "conflicts": [],
+        "removedFragments": [],
+        "beforeSubtotal": {
+          "min": 90,
+          "max": 90
+        },
+        "afterSubtotal": {
+          "min": 90,
+          "max": 90
+        },
+        "triggerReason": "算式和證據完整，本地計算，先做一致性檢查",
+        "note": "跨訊息追問無可靠狀態儲存時，要求完整更正同一則重送；ready 不等同使用者同意，確認卡按下確認後才寫入；預計不計入已吃，試算不自動寫入"
+      }
+    }
+  },
+  {
+    "text": "小黑吃乾糧30克，每公斤3600大卡。更正，是20克。",
+    "expected": "更正後 72",
+    "called": true,
+    "r": {
+      "version": "3.3.1",
+      "status": "needs_confirmation",
+      "route": "fallback",
+      "routeCategory": "residual_reference",
+      "routeWhy": "本地正規化後仍有未歸屬數量/人物或複合殘片，需解指涉才交模型（每題最多一次）",
+      "events": [
+        {
+          "id": "ev4_6k1xz",
+          "who": "我",
+          "when": "不確定",
+          "item": "乾糧",
+          "category": "main",
+          "qtyMin": 30,
+          "qtyMax": 30,
+          "unit": "g",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 3.6,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": true,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 3600 kcal/kg",
+          "rawText": "小黑吃乾糧30克，每公斤3600大卡。更正，是20克。",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "tense": "eaten",
+          "scope": "individual",
+          "allocation": null,
+          "certainty": "known",
+          "evidence": {
+            "quote": "小黑吃乾糧30克，",
+            "start": 0,
+            "end": 9,
+            "mentionStart": 3,
+            "mentionEnd": 5
+          },
+          "quantityEvidence": {
+            "quote": "30克",
+            "start": 5,
+            "end": 8
+          },
+          "labelEvidence": {
+            "quote": "每公斤3600大卡",
+            "start": 9,
+            "end": 18
+          },
+          "ambiguities": [],
+          "pet": "小黑",
+          "petEvidence": {
+            "quote": "小黑",
+            "start": 0,
+            "end": 2
+          },
+          "quantityKnown": true,
+          "kcalConvertible": true,
+          "missingFields": [],
+          "missingCode": null,
+          "missingReason": null,
+          "completeness": "complete",
+          "stableId": "ev_1wn7fwk"
+        }
+      ],
+      "questions": [
+        {
+          "type": "residual_unaccounted",
+          "question": "有一段餵食敘述還沒對應到品項/份量，請確認是另外一筆還是同一筆，確認前不入帳。",
+          "residual": [
+            "是20克。"
+          ]
+        }
+      ],
+      "calc": {
+        "min": 108,
+        "max": 108,
+        "occMin": 0,
+        "occMax": 0,
+        "perPetBreakdown": [
+          {
+            "pet": "小黑",
+            "min": 108,
+            "max": 108
+          }
+        ],
+        "knownGroupTotal": null,
+        "hasOccasional": false,
+        "occasional": [],
+        "unknown": [],
+        "counted": [
+          {
+            "ev": {
+              "id": "ev4_6k1xz",
+              "who": "我",
+              "when": "不確定",
+              "item": "乾糧",
+              "category": "main",
+              "qtyMin": 30,
+              "qtyMax": 30,
+              "unit": "g",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 3.6,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": true,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 3600 kcal/kg",
+              "rawText": "小黑吃乾糧30克，每公斤3600大卡。更正，是20克。",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "tense": "eaten",
+              "scope": "individual",
+              "allocation": null,
+              "certainty": "high",
+              "evidence": {
+                "quote": "小黑吃乾糧30克，",
+                "start": 0,
+                "end": 9,
+                "mentionStart": 3,
+                "mentionEnd": 5
+              },
+              "quantityEvidence": {
+                "quote": "30克",
+                "start": 5,
+                "end": 8
+              },
+              "labelEvidence": {
+                "quote": "每公斤3600大卡",
+                "start": 9,
+                "end": 18
+              },
+              "ambiguities": [],
+              "pet": "小黑",
+              "petEvidence": {
+                "quote": "小黑",
+                "start": 0,
+                "end": 2
+              },
+              "quantityKnown": true,
+              "kcalConvertible": true,
+              "missingFields": [],
+              "missingCode": null,
+              "missingReason": null,
+              "completeness": "complete"
+            },
+            "kcal": {
+              "known": true,
+              "min": 108,
+              "max": 108,
+              "perUnitKcal": 3.6,
+              "effMin": 30,
+              "effMax": 30
+            }
+          }
+        ],
+        "pending": [],
+        "hasUnknown": false,
+        "unknownItems": [],
+        "planned": [],
+        "plannedMin": 0,
+        "plannedMax": 0,
+        "plannedUnknown": [],
+        "hasPlanned": false,
+        "groupCounted": [],
+        "groupTotal": null,
+        "perPet": [
+          {
+            "pet": "小黑",
+            "min": 108,
+            "max": 108
+          }
+        ],
+        "individualUnknown": false
+      },
+      "unknownItems": [],
+      "planned": [],
+      "groupTotal": null,
+      "perPet": [
+        {
+          "pet": "小黑",
+          "min": 108,
+          "max": 108
+        }
+      ],
+      "canWrite": false,
+      "confirmationRequired": true,
+      "readyIsNotConsent": true,
+      "writePolicy": "confirmation_card_only",
+      "headline": "當天合計 108 kcal",
+      "ambiguities": [],
+      "scenario": null,
+      "warnings": [
+        "模型不可用（offline），已降級為本地結果，未重試",
+        "有餵食子句未消化：是20克。"
+      ],
+      "model": {
+        "error": "offline",
+        "degraded": true
+      },
+      "audit": {
+        "inputHash": "1l4a0uy",
+        "reasons": [
+          "pending_confirmation"
+        ],
+        "undigested": [
+          "是20克。"
+        ],
+        "route": "fallback",
+        "routeCategory": "residual_reference",
+        "routeReason": "本地正規化後仍有未歸屬數量/人物或複合殘片，需解指涉才交模型（每題最多一次）",
+        "pendingClauses": [
+          "是20克。"
+        ],
+        "residual": {
+          "residualQty": [
+            {
+              "raw": "20克",
+              "qty": 20,
+              "unit": "g",
+              "start": 23,
+              "end": 26,
+              "clause": "是20克。"
+            }
+          ],
+          "residualClauses": [],
+          "compoundResidual": [],
+          "hasResidual": true
+        },
+        "postMergeResidual": {
+          "residualQty": [
+            {
+              "raw": "20克",
+              "qty": 20,
+              "unit": "g",
+              "start": 23,
+              "end": 26,
+              "clause": "是20克。"
+            }
+          ],
+          "residualClauses": [],
+          "compoundResidual": [],
+          "hasResidual": true
+        },
+        "candidateSource": "model_unavailable_degraded",
+        "adopted": [],
+        "rejected": [],
+        "conflicts": [],
+        "removedFragments": [],
+        "beforeSubtotal": {
+          "min": 108,
+          "max": 108
+        },
+        "afterSubtotal": {
+          "min": 108,
+          "max": 108
+        },
+        "triggerReason": "本地正規化後仍有未歸屬數量/人物或複合殘片，需解指涉才交模型（每題最多一次）",
+        "note": "跨訊息追問無可靠狀態儲存時，要求完整更正同一則重送；ready 不等同使用者同意，確認卡按下確認後才寫入；預計不計入已吃，試算不自動寫入"
+      }
+    }
+  },
+  {
+    "text": "小黑吃乾糧30克，剩下10克沒吃，每公斤3600大卡。",
+    "expected": "追問 30 克是投放量或吃下量",
+    "called": true,
+    "r": {
+      "version": "3.3.1",
+      "status": "needs_confirmation",
+      "route": "fallback",
+      "routeCategory": "residual_reference",
+      "routeWhy": "本地正規化後仍有未歸屬數量/人物或複合殘片，需解指涉才交模型（每題最多一次）",
+      "events": [
+        {
+          "id": "ev5_j0uyf",
+          "who": "我",
+          "when": "不確定",
+          "item": "乾糧",
+          "category": "main",
+          "qtyMin": 30,
+          "qtyMax": 30,
+          "unit": "g",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 3.6,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": true,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 3600 kcal/kg",
+          "rawText": "小黑吃乾糧30克，剩下10克沒吃，每公斤3600大卡。",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "tense": "eaten",
+          "scope": "individual",
+          "allocation": null,
+          "certainty": "known",
+          "evidence": {
+            "quote": "小黑吃乾糧30克，",
+            "start": 0,
+            "end": 9,
+            "mentionStart": 3,
+            "mentionEnd": 5
+          },
+          "quantityEvidence": {
+            "quote": "30克",
+            "start": 5,
+            "end": 8
+          },
+          "labelEvidence": {
+            "quote": "每公斤3600大卡",
+            "start": 17,
+            "end": 26
+          },
+          "ambiguities": [],
+          "pet": "小黑",
+          "petEvidence": {
+            "quote": "小黑",
+            "start": 0,
+            "end": 2
+          },
+          "quantityKnown": true,
+          "kcalConvertible": true,
+          "missingFields": [],
+          "missingCode": null,
+          "missingReason": null,
+          "completeness": "complete",
+          "stableId": "ev_1wn7fwk"
+        }
+      ],
+      "questions": [
+        {
+          "type": "residual_unaccounted",
+          "question": "有一段餵食敘述還沒對應到品項/份量，請確認是另外一筆還是同一筆，確認前不入帳。",
+          "residual": [
+            "剩下10克沒吃，"
+          ]
+        }
+      ],
+      "calc": {
+        "min": 108,
+        "max": 108,
+        "occMin": 0,
+        "occMax": 0,
+        "perPetBreakdown": [
+          {
+            "pet": "小黑",
+            "min": 108,
+            "max": 108
+          }
+        ],
+        "knownGroupTotal": null,
+        "hasOccasional": false,
+        "occasional": [],
+        "unknown": [],
+        "counted": [
+          {
+            "ev": {
+              "id": "ev5_j0uyf",
+              "who": "我",
+              "when": "不確定",
+              "item": "乾糧",
+              "category": "main",
+              "qtyMin": 30,
+              "qtyMax": 30,
+              "unit": "g",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 3.6,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": true,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 3600 kcal/kg",
+              "rawText": "小黑吃乾糧30克，剩下10克沒吃，每公斤3600大卡。",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "tense": "eaten",
+              "scope": "individual",
+              "allocation": null,
+              "certainty": "high",
+              "evidence": {
+                "quote": "小黑吃乾糧30克，",
+                "start": 0,
+                "end": 9,
+                "mentionStart": 3,
+                "mentionEnd": 5
+              },
+              "quantityEvidence": {
+                "quote": "30克",
+                "start": 5,
+                "end": 8
+              },
+              "labelEvidence": {
+                "quote": "每公斤3600大卡",
+                "start": 17,
+                "end": 26
+              },
+              "ambiguities": [],
+              "pet": "小黑",
+              "petEvidence": {
+                "quote": "小黑",
+                "start": 0,
+                "end": 2
+              },
+              "quantityKnown": true,
+              "kcalConvertible": true,
+              "missingFields": [],
+              "missingCode": null,
+              "missingReason": null,
+              "completeness": "complete"
+            },
+            "kcal": {
+              "known": true,
+              "min": 108,
+              "max": 108,
+              "perUnitKcal": 3.6,
+              "effMin": 30,
+              "effMax": 30
+            }
+          }
+        ],
+        "pending": [],
+        "hasUnknown": false,
+        "unknownItems": [],
+        "planned": [],
+        "plannedMin": 0,
+        "plannedMax": 0,
+        "plannedUnknown": [],
+        "hasPlanned": false,
+        "groupCounted": [],
+        "groupTotal": null,
+        "perPet": [
+          {
+            "pet": "小黑",
+            "min": 108,
+            "max": 108
+          }
+        ],
+        "individualUnknown": false
+      },
+      "unknownItems": [],
+      "planned": [],
+      "groupTotal": null,
+      "perPet": [
+        {
+          "pet": "小黑",
+          "min": 108,
+          "max": 108
+        }
+      ],
+      "canWrite": false,
+      "confirmationRequired": true,
+      "readyIsNotConsent": true,
+      "writePolicy": "confirmation_card_only",
+      "headline": "當天合計 108 kcal",
+      "ambiguities": [],
+      "scenario": null,
+      "warnings": [
+        "模型不可用（offline），已降級為本地結果，未重試",
+        "有餵食子句未消化：剩下10克沒吃，"
+      ],
+      "model": {
+        "error": "offline",
+        "degraded": true
+      },
+      "audit": {
+        "inputHash": "tqelq2",
+        "reasons": [
+          "pending_confirmation"
+        ],
+        "undigested": [
+          "剩下10克沒吃，"
+        ],
+        "route": "fallback",
+        "routeCategory": "residual_reference",
+        "routeReason": "本地正規化後仍有未歸屬數量/人物或複合殘片，需解指涉才交模型（每題最多一次）",
+        "pendingClauses": [
+          "剩下10克沒吃，"
+        ],
+        "residual": {
+          "residualQty": [
+            {
+              "raw": "10克",
+              "qty": 10,
+              "unit": "g",
+              "start": 11,
+              "end": 14,
+              "clause": "剩下10克沒吃，"
+            }
+          ],
+          "residualClauses": [
+            "剩下10克沒吃，"
+          ],
+          "compoundResidual": [],
+          "hasResidual": true
+        },
+        "postMergeResidual": {
+          "residualQty": [
+            {
+              "raw": "10克",
+              "qty": 10,
+              "unit": "g",
+              "start": 11,
+              "end": 14,
+              "clause": "剩下10克沒吃，"
+            }
+          ],
+          "residualClauses": [
+            "剩下10克沒吃，"
+          ],
+          "compoundResidual": [],
+          "hasResidual": true
+        },
+        "candidateSource": "model_unavailable_degraded",
+        "adopted": [],
+        "rejected": [],
+        "conflicts": [],
+        "removedFragments": [],
+        "beforeSubtotal": {
+          "min": 108,
+          "max": 108
+        },
+        "afterSubtotal": {
+          "min": 108,
+          "max": 108
+        },
+        "triggerReason": "本地正規化後仍有未歸屬數量/人物或複合殘片，需解指涉才交模型（每題最多一次）",
+        "note": "跨訊息追問無可靠狀態儲存時，要求完整更正同一則重送；ready 不等同使用者同意，確認卡按下確認後才寫入；預計不計入已吃，試算不自動寫入"
+      }
+    }
+  },
+  {
+    "text": "小黑吃了半條肉乾，整條20大卡；小橘吃了剩下半條。",
+    "expected": "各 10，共 20",
+    "called": true,
+    "r": {
+      "version": "3.3.1",
+      "status": "needs_confirmation",
+      "route": "fallback",
+      "routeCategory": "residual_reference",
+      "routeWhy": "本地正規化後仍有未歸屬數量/人物或複合殘片，需解指涉才交模型（每題最多一次）",
+      "events": [
+        {
+          "id": "ev6_3tuqk",
+          "who": "我",
+          "when": "不確定",
+          "item": "肉乾",
+          "category": "treat",
+          "qtyMin": 0.5,
+          "qtyMax": 0.5,
+          "unit": "條",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 20,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": false,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 20 kcal/條",
+          "rawText": "小黑吃了半條肉乾，整條20大卡；小橘吃了剩下半條。",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "tense": "eaten",
+          "scope": "individual",
+          "allocation": null,
+          "certainty": "known",
+          "evidence": {
+            "quote": "小黑吃了半條肉乾，",
+            "start": 0,
+            "end": 9,
+            "mentionStart": 6,
+            "mentionEnd": 8
+          },
+          "quantityEvidence": {
+            "quote": "半條",
+            "start": 4,
+            "end": 6
+          },
+          "labelEvidence": {
+            "quote": "整條20大卡",
+            "start": 9,
+            "end": 15
+          },
+          "ambiguities": [],
+          "pet": "小黑",
+          "petEvidence": {
+            "quote": "小黑",
+            "start": 0,
+            "end": 2
+          },
+          "quantityKnown": true,
+          "kcalConvertible": true,
+          "missingFields": [],
+          "missingCode": null,
+          "missingReason": null,
+          "completeness": "complete",
+          "stableId": "ev_1jjnipo"
+        }
+      ],
+      "questions": [
+        {
+          "type": "residual_unaccounted",
+          "question": "有一段餵食敘述還沒對應到品項/份量，請確認是另外一筆還是同一筆，確認前不入帳。",
+          "residual": [
+            "小橘吃了剩下半條。"
+          ]
+        }
+      ],
+      "calc": {
+        "min": 10,
+        "max": 10,
+        "occMin": 0,
+        "occMax": 0,
+        "perPetBreakdown": [
+          {
+            "pet": "小黑",
+            "min": 10,
+            "max": 10
+          }
+        ],
+        "knownGroupTotal": null,
+        "hasOccasional": false,
+        "occasional": [],
+        "unknown": [],
+        "counted": [
+          {
+            "ev": {
+              "id": "ev6_3tuqk",
+              "who": "我",
+              "when": "不確定",
+              "item": "肉乾",
+              "category": "treat",
+              "qtyMin": 0.5,
+              "qtyMax": 0.5,
+              "unit": "條",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 20,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": false,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 20 kcal/條",
+              "rawText": "小黑吃了半條肉乾，整條20大卡；小橘吃了剩下半條。",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "tense": "eaten",
+              "scope": "individual",
+              "allocation": null,
+              "certainty": "high",
+              "evidence": {
+                "quote": "小黑吃了半條肉乾，",
+                "start": 0,
+                "end": 9,
+                "mentionStart": 6,
+                "mentionEnd": 8
+              },
+              "quantityEvidence": {
+                "quote": "半條",
+                "start": 4,
+                "end": 6
+              },
+              "labelEvidence": {
+                "quote": "整條20大卡",
+                "start": 9,
+                "end": 15
+              },
+              "ambiguities": [],
+              "pet": "小黑",
+              "petEvidence": {
+                "quote": "小黑",
+                "start": 0,
+                "end": 2
+              },
+              "quantityKnown": true,
+              "kcalConvertible": true,
+              "missingFields": [],
+              "missingCode": null,
+              "missingReason": null,
+              "completeness": "complete"
+            },
+            "kcal": {
+              "known": true,
+              "min": 10,
+              "max": 10,
+              "perUnitKcal": 20,
+              "effMin": 0.5,
+              "effMax": 0.5
+            }
+          }
+        ],
+        "pending": [],
+        "hasUnknown": false,
+        "unknownItems": [],
+        "planned": [],
+        "plannedMin": 0,
+        "plannedMax": 0,
+        "plannedUnknown": [],
+        "hasPlanned": false,
+        "groupCounted": [],
+        "groupTotal": null,
+        "perPet": [
+          {
+            "pet": "小黑",
+            "min": 10,
+            "max": 10
+          }
+        ],
+        "individualUnknown": false
+      },
+      "unknownItems": [],
+      "planned": [],
+      "groupTotal": null,
+      "perPet": [
+        {
+          "pet": "小黑",
+          "min": 10,
+          "max": 10
+        }
+      ],
+      "canWrite": false,
+      "confirmationRequired": true,
+      "readyIsNotConsent": true,
+      "writePolicy": "confirmation_card_only",
+      "headline": "當天合計 10 kcal",
+      "ambiguities": [],
+      "scenario": null,
+      "warnings": [
+        "模型不可用（offline），已降級為本地結果，未重試",
+        "有餵食子句未消化：小橘吃了剩下半條。"
+      ],
+      "model": {
+        "error": "offline",
+        "degraded": true
+      },
+      "audit": {
+        "inputHash": "tuv3qj",
+        "reasons": [
+          "pending_confirmation"
+        ],
+        "undigested": [
+          "小橘吃了剩下半條。"
+        ],
+        "route": "fallback",
+        "routeCategory": "residual_reference",
+        "routeReason": "本地正規化後仍有未歸屬數量/人物或複合殘片，需解指涉才交模型（每題最多一次）",
+        "pendingClauses": [
+          "小橘吃了剩下半條。"
+        ],
+        "residual": {
+          "residualQty": [
+            {
+              "raw": "半條",
+              "qty": 0.5,
+              "unit": "條",
+              "start": 22,
+              "end": 24,
+              "clause": "小橘吃了剩下半條。"
+            }
+          ],
+          "residualClauses": [
+            "小橘吃了剩下半條。"
+          ],
+          "compoundResidual": [],
+          "hasResidual": true
+        },
+        "postMergeResidual": {
+          "residualQty": [
+            {
+              "raw": "半條",
+              "qty": 0.5,
+              "unit": "條",
+              "start": 22,
+              "end": 24,
+              "clause": "小橘吃了剩下半條。"
+            }
+          ],
+          "residualClauses": [
+            "小橘吃了剩下半條。"
+          ],
+          "compoundResidual": [],
+          "hasResidual": true
+        },
+        "candidateSource": "model_unavailable_degraded",
+        "adopted": [],
+        "rejected": [],
+        "conflicts": [],
+        "removedFragments": [],
+        "beforeSubtotal": {
+          "min": 10,
+          "max": 10
+        },
+        "afterSubtotal": {
+          "min": 10,
+          "max": 10
+        },
+        "triggerReason": "本地正規化後仍有未歸屬數量/人物或複合殘片，需解指涉才交模型（每題最多一次）",
+        "note": "跨訊息追問無可靠狀態儲存時，要求完整更正同一則重送；ready 不等同使用者同意，確認卡按下確認後才寫入；預計不計入已吃，試算不自動寫入"
+      }
+    }
+  },
+  {
+    "text": "阿嬤說兩隻貓分食一罐90大卡的罐頭，小黑吃了三分之一，其他小橘吃完。",
+    "expected": "小黑 30，小橘 60",
+    "called": false,
+    "r": {
+      "version": "3.3.1",
+      "status": "ready",
+      "route": "local",
+      "routeCategory": "normalized_local",
+      "routeWhy": "中文數字/公克/包裝標示/量詞前置已本地正規化，算式證據完整，本地計算",
+      "events": [
+        {
+          "id": "ev7_fec42",
+          "who": "阿嬤",
+          "when": "不確定",
+          "item": "罐頭",
+          "category": "main",
+          "qtyMin": 1,
+          "qtyMax": 1,
+          "unit": "罐",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 90,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": false,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 90 kcal/罐",
+          "rawText": "阿嬤說兩隻貓分食一罐90大卡的罐頭，小黑吃了三分之一，其他小橘吃完。",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "tense": "eaten",
+          "scope": "individual",
+          "allocation": null,
+          "certainty": "known",
+          "evidence": {
+            "quote": "阿嬤說兩隻貓分食一罐90大卡的罐頭，",
+            "start": 0,
+            "end": 18,
+            "mentionStart": 15,
+            "mentionEnd": 17
+          },
+          "quantityEvidence": null,
+          "labelEvidence": {
+            "quote": "一罐90大卡",
+            "start": 8,
+            "end": 14
+          },
+          "ambiguities": [],
+          "pet": null,
+          "petEvidence": null,
+          "quantityKnown": true,
+          "kcalConvertible": true,
+          "missingFields": [],
+          "missingCode": null,
+          "missingReason": null,
+          "completeness": "complete",
+          "stableId": "ev_132hgab"
+        }
+      ],
+      "questions": [],
+      "calc": {
+        "min": 90,
+        "max": 90,
+        "occMin": 0,
+        "occMax": 0,
+        "perPetBreakdown": [],
+        "knownGroupTotal": null,
+        "hasOccasional": false,
+        "occasional": [],
+        "unknown": [],
+        "counted": [
+          {
+            "ev": {
+              "id": "ev7_fec42",
+              "who": "阿嬤",
+              "when": "不確定",
+              "item": "罐頭",
+              "category": "main",
+              "qtyMin": 1,
+              "qtyMax": 1,
+              "unit": "罐",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 90,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": false,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 90 kcal/罐",
+              "rawText": "阿嬤說兩隻貓分食一罐90大卡的罐頭，小黑吃了三分之一，其他小橘吃完。",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "tense": "eaten",
+              "scope": "individual",
+              "allocation": null,
+              "certainty": "medium",
+              "evidence": {
+                "quote": "阿嬤說兩隻貓分食一罐90大卡的罐頭，",
+                "start": 0,
+                "end": 18,
+                "mentionStart": 15,
+                "mentionEnd": 17
+              },
+              "quantityEvidence": null,
+              "labelEvidence": {
+                "quote": "一罐90大卡",
+                "start": 8,
+                "end": 14
+              },
+              "ambiguities": [],
+              "pet": null,
+              "petEvidence": null,
+              "quantityKnown": true,
+              "kcalConvertible": true,
+              "missingFields": [],
+              "missingCode": null,
+              "missingReason": null,
+              "completeness": "complete"
+            },
+            "kcal": {
+              "known": true,
+              "min": 90,
+              "max": 90,
+              "perUnitKcal": 90,
+              "effMin": 1,
+              "effMax": 1
+            }
+          }
+        ],
+        "pending": [],
+        "hasUnknown": false,
+        "unknownItems": [],
+        "planned": [],
+        "plannedMin": 0,
+        "plannedMax": 0,
+        "plannedUnknown": [],
+        "hasPlanned": false,
+        "groupCounted": [],
+        "groupTotal": null,
+        "individualUnknown": false
+      },
+      "unknownItems": [],
+      "planned": [],
+      "groupTotal": null,
+      "perPet": null,
+      "canWrite": true,
+      "confirmationRequired": true,
+      "readyIsNotConsent": true,
+      "writePolicy": "confirmation_card_only",
+      "headline": "當天合計 90 kcal",
+      "ambiguities": [],
+      "scenario": null,
+      "warnings": [],
+      "model": null,
+      "audit": {
+        "inputHash": "1a2594f",
+        "reasons": [],
+        "undigested": [],
+        "route": "local",
+        "routeCategory": "normalized_local",
+        "routeReason": "中文數字/公克/包裝標示/量詞前置已本地正規化，算式證據完整，本地計算",
+        "pendingClauses": [],
+        "residual": {
+          "residualQty": [],
+          "residualClauses": [],
+          "compoundResidual": [],
+          "hasResidual": false
+        },
+        "postMergeResidual": {
+          "residualQty": [],
+          "residualClauses": [],
+          "compoundResidual": [],
+          "hasResidual": false
+        },
+        "candidateSource": "local_only",
+        "adopted": [],
+        "rejected": [],
+        "conflicts": [],
+        "removedFragments": [],
+        "beforeSubtotal": {
+          "min": 90,
+          "max": 90
+        },
+        "afterSubtotal": {
+          "min": 90,
+          "max": 90
+        },
+        "triggerReason": "中文數字/公克/包裝標示/量詞前置已本地正規化，算式證據完整，本地計算",
+        "note": "跨訊息追問無可靠狀態儲存時，要求完整更正同一則重送；ready 不等同使用者同意，確認卡按下確認後才寫入；預計不計入已吃，試算不自動寫入"
+      }
+    }
+  },
+  {
+    "text": "小黑今天先吃一條肉乾，每條20大卡。阿嬤又餵半條同款。",
+    "expected": "共 30",
+    "called": true,
+    "r": {
+      "version": "3.3.1",
+      "status": "partial",
+      "route": "fallback",
+      "routeCategory": "residual_reference",
+      "routeWhy": "本地正規化後仍有未歸屬數量/人物或複合殘片，需解指涉才交模型（每題最多一次）",
+      "events": [
+        {
+          "id": "ev8_r1c8h",
+          "who": "我",
+          "when": "今天",
+          "item": "肉乾",
+          "category": "treat",
+          "qtyMin": 1,
+          "qtyMax": 1,
+          "unit": "條",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 20,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": false,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 20 kcal/條",
+          "rawText": "小黑今天先吃一條肉乾，每條20大卡。阿嬤又餵半條同款。",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "tense": "eaten",
+          "scope": "individual",
+          "allocation": null,
+          "certainty": "known",
+          "evidence": {
+            "quote": "小黑今天先吃一條肉乾，",
+            "start": 0,
+            "end": 11,
+            "mentionStart": 8,
+            "mentionEnd": 10
+          },
+          "quantityEvidence": {
+            "quote": "一條",
+            "start": 6,
+            "end": 8
+          },
+          "labelEvidence": {
+            "quote": "每條20大卡",
+            "start": 11,
+            "end": 17
+          },
+          "ambiguities": [],
+          "pet": null,
+          "petEvidence": null,
+          "quantityKnown": true,
+          "kcalConvertible": true,
+          "missingFields": [],
+          "missingCode": null,
+          "missingReason": null,
+          "completeness": "complete",
+          "stableId": "ev_qm4wq2"
+        },
+        {
+          "id": "ev9_83ef9",
+          "who": "阿嬤",
+          "when": "不確定",
+          "item": "同款",
+          "category": "treat",
+          "qtyMin": 0.5,
+          "qtyMax": 0.5,
+          "unit": "條",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": null,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": false,
+          "gramsPerUnit": null,
+          "energyDesc": "無包裝標示",
+          "rawText": "小黑今天先吃一條肉乾，每條20大卡。阿嬤又餵半條同款。",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": "未知食物事件：熱量標示不明，不估算",
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "tense": "eaten",
+          "scope": "individual",
+          "allocation": null,
+          "certainty": "unknown",
+          "evidence": {
+            "quote": "阿嬤又餵半條同款。",
+            "start": 18,
+            "end": 27,
+            "mentionStart": 24,
+            "mentionEnd": 26
+          },
+          "quantityEvidence": null,
+          "labelEvidence": null,
+          "ambiguities": [],
+          "unknownFood": true,
+          "undigested": true,
+          "quantityKnown": true,
+          "kcalConvertible": false,
+          "missingFields": [
+            "label"
+          ],
+          "missingCode": "unknown",
+          "missingReason": "未知食物事件：熱量標示不明，不估算",
+          "completeness": "partial",
+          "stableId": "ev_1owk6wh"
+        }
+      ],
+      "questions": [
+        {
+          "type": "unknown_food",
+          "eventId": "ev9_83ef9",
+          "question": "「同款」大概吃了多少？熱量知道嗎？不知道也沒關係，會列未計入，不會猜重量。"
+        }
+      ],
+      "calc": {
+        "min": 20,
+        "max": 20,
+        "occMin": 0,
+        "occMax": 0,
+        "perPetBreakdown": [],
+        "knownGroupTotal": null,
+        "hasOccasional": false,
+        "occasional": [],
+        "unknown": [
+          {
+            "ev": {
+              "id": "ev9_83ef9",
+              "who": "阿嬤",
+              "when": "不確定",
+              "item": "同款",
+              "category": "treat",
+              "qtyMin": 0.5,
+              "qtyMax": 0.5,
+              "unit": "條",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": null,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": false,
+              "gramsPerUnit": null,
+              "energyDesc": "無包裝標示",
+              "rawText": "小黑今天先吃一條肉乾，每條20大卡。阿嬤又餵半條同款。",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": "未知食物事件：熱量標示不明，不估算",
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "tense": "eaten",
+              "scope": "individual",
+              "allocation": null,
+              "certainty": "low",
+              "evidence": {
+                "quote": "阿嬤又餵半條同款。",
+                "start": 18,
+                "end": 27,
+                "mentionStart": 24,
+                "mentionEnd": 26
+              },
+              "quantityEvidence": null,
+              "labelEvidence": null,
+              "ambiguities": [],
+              "unknownFood": true,
+              "undigested": true,
+              "quantityKnown": true,
+              "kcalConvertible": false,
+              "missingFields": [
+                "label"
+              ],
+              "missingCode": "unknown",
+              "missingReason": "未知食物事件：熱量標示不明，不估算",
+              "completeness": "partial"
+            },
+            "reason": "未知食物事件：熱量標示不明，不估算",
+            "code": "unknown"
+          }
+        ],
+        "counted": [
+          {
+            "ev": {
+              "id": "ev8_r1c8h",
+              "who": "我",
+              "when": "今天",
+              "item": "肉乾",
+              "category": "treat",
+              "qtyMin": 1,
+              "qtyMax": 1,
+              "unit": "條",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 20,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": false,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 20 kcal/條",
+              "rawText": "小黑今天先吃一條肉乾，每條20大卡。阿嬤又餵半條同款。",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "tense": "eaten",
+              "scope": "individual",
+              "allocation": null,
+              "certainty": "high",
+              "evidence": {
+                "quote": "小黑今天先吃一條肉乾，",
+                "start": 0,
+                "end": 11,
+                "mentionStart": 8,
+                "mentionEnd": 10
+              },
+              "quantityEvidence": {
+                "quote": "一條",
+                "start": 6,
+                "end": 8
+              },
+              "labelEvidence": {
+                "quote": "每條20大卡",
+                "start": 11,
+                "end": 17
+              },
+              "ambiguities": [],
+              "pet": null,
+              "petEvidence": null,
+              "quantityKnown": true,
+              "kcalConvertible": true,
+              "missingFields": [],
+              "missingCode": null,
+              "missingReason": null,
+              "completeness": "complete"
+            },
+            "kcal": {
+              "known": true,
+              "min": 20,
+              "max": 20,
+              "perUnitKcal": 20,
+              "effMin": 1,
+              "effMax": 1
+            }
+          }
+        ],
+        "pending": [],
+        "hasUnknown": true,
+        "unknownItems": [
+          {
+            "item": "同款",
+            "reason": "未知食物事件：熱量標示不明，不估算",
+            "code": "unknown",
+            "missingFields": [
+              "label"
+            ],
+            "quantityKnown": true,
+            "kcalConvertible": false
+          }
+        ],
+        "planned": [],
+        "plannedMin": 0,
+        "plannedMax": 0,
+        "plannedUnknown": [],
+        "hasPlanned": false,
+        "groupCounted": [],
+        "groupTotal": null,
+        "individualUnknown": false
+      },
+      "unknownItems": [
+        {
+          "item": "同款",
+          "reason": "未知食物事件：熱量標示不明，不估算",
+          "code": "unknown",
+          "missingFields": [
+            "label"
+          ],
+          "quantityKnown": true,
+          "kcalConvertible": false
+        }
+      ],
+      "planned": [],
+      "groupTotal": null,
+      "perPet": null,
+      "canWrite": false,
+      "confirmationRequired": true,
+      "readyIsNotConsent": true,
+      "writePolicy": "confirmation_card_only",
+      "headline": "已知項目小計 20 kcal（另有 1 項未計入：同款）",
+      "ambiguities": [],
+      "scenario": null,
+      "warnings": [
+        "模型不可用（offline），已降級為本地結果，未重試",
+        "有餵食子句未消化：阿嬤又餵半條同款。"
+      ],
+      "model": {
+        "error": "offline",
+        "degraded": true
+      },
+      "audit": {
+        "inputHash": "1aphx9a",
+        "reasons": [
+          "unknown_items_retained"
+        ],
+        "undigested": [
+          "阿嬤又餵半條同款。"
+        ],
+        "route": "fallback",
+        "routeCategory": "residual_reference",
+        "routeReason": "本地正規化後仍有未歸屬數量/人物或複合殘片，需解指涉才交模型（每題最多一次）",
+        "pendingClauses": [
+          "阿嬤又餵半條同款。"
+        ],
+        "residual": {
+          "residualQty": [],
+          "residualClauses": [],
+          "compoundResidual": [],
+          "hasResidual": false
+        },
+        "postMergeResidual": {
+          "residualQty": [],
+          "residualClauses": [],
+          "compoundResidual": [],
+          "hasResidual": false
+        },
+        "candidateSource": "model_unavailable_degraded",
+        "adopted": [],
+        "rejected": [],
+        "conflicts": [],
+        "removedFragments": [],
+        "beforeSubtotal": {
+          "min": 20,
+          "max": 20
+        },
+        "afterSubtotal": {
+          "min": 20,
+          "max": 20
+        },
+        "triggerReason": "本地正規化後仍有未歸屬數量/人物或複合殘片，需解指涉才交模型（每題最多一次）",
+        "note": "跨訊息追問無可靠狀態儲存時，要求完整更正同一則重送；ready 不等同使用者同意，確認卡按下確認後才寫入；預計不計入已吃，試算不自動寫入"
+      }
+    }
+  },
+  {
+    "text": "小黑吃了兩塊餅乾，每塊10大卡；晚點可能再給一塊。",
+    "expected": "只算 20",
+    "called": false,
+    "r": {
+      "version": "3.3.1",
+      "status": "ready",
+      "route": "local",
+      "routeCategory": "normalized_local",
+      "routeWhy": "中文數字/公克/包裝標示/量詞前置已本地正規化，算式證據完整，本地計算",
+      "events": [
+        {
+          "id": "ev10_on93n",
+          "who": "我",
+          "when": "不確定",
+          "item": "餅乾",
+          "category": "treat",
+          "qtyMin": 2,
+          "qtyMax": 2,
+          "unit": "塊",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 10,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": false,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 10 kcal/塊",
+          "rawText": "小黑吃了兩塊餅乾，每塊10大卡；晚點可能再給一塊。",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "tense": "eaten",
+          "scope": "individual",
+          "allocation": null,
+          "certainty": "known",
+          "evidence": {
+            "quote": "小黑吃了兩塊餅乾，",
+            "start": 0,
+            "end": 9,
+            "mentionStart": 6,
+            "mentionEnd": 8
+          },
+          "quantityEvidence": {
+            "quote": "兩塊",
+            "start": 4,
+            "end": 6
+          },
+          "labelEvidence": {
+            "quote": "每塊10大卡",
+            "start": 9,
+            "end": 15
+          },
+          "ambiguities": [],
+          "pet": "小黑",
+          "petEvidence": {
+            "quote": "小黑",
+            "start": 0,
+            "end": 2
+          },
+          "quantityKnown": true,
+          "kcalConvertible": true,
+          "missingFields": [],
+          "missingCode": null,
+          "missingReason": null,
+          "completeness": "complete",
+          "stableId": "ev_7oyqhv"
+        },
+        {
+          "id": "ev11_oakct",
+          "who": "我",
+          "when": "晚點",
+          "item": "餅乾",
+          "category": "treat",
+          "qtyMin": 1,
+          "qtyMax": 1,
+          "unit": "塊",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 10,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": false,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 10 kcal/塊（省略子句繼承同品項標示）",
+          "rawText": "小黑吃了兩塊餅乾，每塊10大卡；晚點可能再給一塊。",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": true,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "tense": "planned",
+          "scope": "individual",
+          "allocation": null,
+          "certainty": "planned",
+          "evidence": {
+            "quote": "晚點可能再給一塊。",
+            "start": 16,
+            "end": 25
+          },
+          "quantityEvidence": null,
+          "labelEvidence": null,
+          "ambiguities": [],
+          "pet": "小黑",
+          "petEvidence": {
+            "quote": "小黑",
+            "start": 0,
+            "end": 2
+          },
+          "quantityKnown": true,
+          "kcalConvertible": true,
+          "missingFields": [],
+          "missingCode": null,
+          "missingReason": null,
+          "completeness": "complete",
+          "stableId": "ev_1h43v4o"
+        }
+      ],
+      "questions": [],
+      "calc": {
+        "min": 20,
+        "max": 20,
+        "occMin": 0,
+        "occMax": 0,
+        "perPetBreakdown": [
+          {
+            "pet": "小黑",
+            "min": 20,
+            "max": 20
+          }
+        ],
+        "knownGroupTotal": null,
+        "hasOccasional": false,
+        "occasional": [],
+        "unknown": [],
+        "counted": [
+          {
+            "ev": {
+              "id": "ev10_on93n",
+              "who": "我",
+              "when": "不確定",
+              "item": "餅乾",
+              "category": "treat",
+              "qtyMin": 2,
+              "qtyMax": 2,
+              "unit": "塊",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 10,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": false,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 10 kcal/塊",
+              "rawText": "小黑吃了兩塊餅乾，每塊10大卡；晚點可能再給一塊。",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "tense": "eaten",
+              "scope": "individual",
+              "allocation": null,
+              "certainty": "high",
+              "evidence": {
+                "quote": "小黑吃了兩塊餅乾，",
+                "start": 0,
+                "end": 9,
+                "mentionStart": 6,
+                "mentionEnd": 8
+              },
+              "quantityEvidence": {
+                "quote": "兩塊",
+                "start": 4,
+                "end": 6
+              },
+              "labelEvidence": {
+                "quote": "每塊10大卡",
+                "start": 9,
+                "end": 15
+              },
+              "ambiguities": [],
+              "pet": "小黑",
+              "petEvidence": {
+                "quote": "小黑",
+                "start": 0,
+                "end": 2
+              },
+              "quantityKnown": true,
+              "kcalConvertible": true,
+              "missingFields": [],
+              "missingCode": null,
+              "missingReason": null,
+              "completeness": "complete"
+            },
+            "kcal": {
+              "known": true,
+              "min": 20,
+              "max": 20,
+              "perUnitKcal": 10,
+              "effMin": 2,
+              "effMax": 2
+            }
+          }
+        ],
+        "pending": [],
+        "hasUnknown": false,
+        "unknownItems": [],
+        "planned": [
+          {
+            "ev": {
+              "id": "ev11_oakct",
+              "who": "我",
+              "when": "晚點",
+              "item": "餅乾",
+              "category": "treat",
+              "qtyMin": 1,
+              "qtyMax": 1,
+              "unit": "塊",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 10,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": false,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 10 kcal/塊（省略子句繼承同品項標示）",
+              "rawText": "小黑吃了兩塊餅乾，每塊10大卡；晚點可能再給一塊。",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": true,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "tense": "planned",
+              "scope": "individual",
+              "allocation": null,
+              "certainty": "medium",
+              "evidence": {
+                "quote": "晚點可能再給一塊。",
+                "start": 16,
+                "end": 25
+              },
+              "quantityEvidence": null,
+              "labelEvidence": null,
+              "ambiguities": [],
+              "pet": "小黑",
+              "petEvidence": {
+                "quote": "小黑",
+                "start": 0,
+                "end": 2
+              },
+              "quantityKnown": true,
+              "kcalConvertible": true,
+              "missingFields": [],
+              "missingCode": null,
+              "missingReason": null,
+              "completeness": "complete"
+            },
+            "kcal": {
+              "known": true,
+              "min": 10,
+              "max": 10,
+              "perUnitKcal": 10,
+              "effMin": 1,
+              "effMax": 1
+            }
+          }
+        ],
+        "plannedMin": 10,
+        "plannedMax": 10,
+        "plannedUnknown": [],
+        "hasPlanned": true,
+        "groupCounted": [],
+        "groupTotal": null,
+        "perPet": [
+          {
+            "pet": "小黑",
+            "min": 20,
+            "max": 20
+          }
+        ],
+        "individualUnknown": false
+      },
+      "unknownItems": [],
+      "planned": [
+        {
+          "id": "ev11_oakct",
+          "who": "我",
+          "when": "晚點",
+          "item": "餅乾",
+          "category": "treat",
+          "qtyMin": 1,
+          "qtyMax": 1,
+          "unit": "塊",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 10,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": false,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 10 kcal/塊（省略子句繼承同品項標示）",
+          "rawText": "小黑吃了兩塊餅乾，每塊10大卡；晚點可能再給一塊。",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": true,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "tense": "planned",
+          "scope": "individual",
+          "allocation": null,
+          "certainty": "planned",
+          "evidence": {
+            "quote": "晚點可能再給一塊。",
+            "start": 16,
+            "end": 25
+          },
+          "quantityEvidence": null,
+          "labelEvidence": null,
+          "ambiguities": [],
+          "pet": "小黑",
+          "petEvidence": {
+            "quote": "小黑",
+            "start": 0,
+            "end": 2
+          },
+          "quantityKnown": true,
+          "kcalConvertible": true,
+          "missingFields": [],
+          "missingCode": null,
+          "missingReason": null,
+          "completeness": "complete",
+          "stableId": "ev_1h43v4o"
+        }
+      ],
+      "groupTotal": null,
+      "perPet": [
+        {
+          "pet": "小黑",
+          "min": 20,
+          "max": 20
+        }
+      ],
+      "canWrite": true,
+      "confirmationRequired": true,
+      "readyIsNotConsent": true,
+      "writePolicy": "confirmation_card_only",
+      "headline": "已吃合計 20 kcal（另有預計 10 kcal，未計入已吃）",
+      "ambiguities": [],
+      "scenario": null,
+      "warnings": [],
+      "model": null,
+      "audit": {
+        "inputHash": "p2nspc",
+        "reasons": [],
+        "undigested": [],
+        "route": "local",
+        "routeCategory": "normalized_local",
+        "routeReason": "中文數字/公克/包裝標示/量詞前置已本地正規化，算式證據完整，本地計算",
+        "pendingClauses": [],
+        "residual": {
+          "residualQty": [],
+          "residualClauses": [],
+          "compoundResidual": [],
+          "hasResidual": false
+        },
+        "postMergeResidual": {
+          "residualQty": [],
+          "residualClauses": [],
+          "compoundResidual": [],
+          "hasResidual": false
+        },
+        "candidateSource": "local_only",
+        "adopted": [],
+        "rejected": [],
+        "conflicts": [],
+        "removedFragments": [],
+        "beforeSubtotal": {
+          "min": 20,
+          "max": 20
+        },
+        "afterSubtotal": {
+          "min": 20,
+          "max": 20
+        },
+        "triggerReason": "中文數字/公克/包裝標示/量詞前置已本地正規化，算式證據完整，本地計算",
+        "note": "跨訊息追問無可靠狀態儲存時，要求完整更正同一則重送；ready 不等同使用者同意，確認卡按下確認後才寫入；預計不計入已吃，試算不自動寫入"
+      }
+    }
+  }
+]

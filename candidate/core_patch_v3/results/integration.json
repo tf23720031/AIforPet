@@ -1,0 +1,138 @@
+[
+  {
+    "id": "I1",
+    "text": "小寶早晚各吃 40 克測試主食 A（包裝標示 3,750 kcal/kg），下午我給一條測試肉乾（25 kcal/條）。",
+    "pass": true,
+    "status": "ready",
+    "headline": "當天合計 325 kcal",
+    "checks": {
+      "headlineSame": true,
+      "statusSame": true,
+      "eventsSame": true,
+      "questionsSame": true,
+      "unknownRendered": true,
+      "noneRendered": true,
+      "disclaimer": true,
+      "adapterShape": true
+    }
+  },
+  {
+    "id": "I2",
+    "text": "媽媽早上餵乾糧三十克晚上也三十克，熱量密度 3500 kcal/kg",
+    "pass": true,
+    "status": "ready",
+    "headline": "當天合計 210 kcal",
+    "checks": {
+      "headlineSame": true,
+      "statusSame": true,
+      "eventsSame": true,
+      "questionsSame": true,
+      "unknownRendered": true,
+      "noneRendered": true,
+      "disclaimer": true,
+      "adapterShape": true
+    }
+  },
+  {
+    "id": "I3",
+    "text": "小寶今天主食 80 克全天，3750 kcal/kg，偷吃了桌上的雞腿，不知道多少",
+    "pass": true,
+    "status": "partial",
+    "headline": "已知項目小計 300 kcal（另有 1 項未計入：雞腿）",
+    "checks": {
+      "headlineSame": true,
+      "statusSame": true,
+      "eventsSame": true,
+      "questionsSame": true,
+      "unknownRendered": true,
+      "noneRendered": true,
+      "disclaimer": true,
+      "adapterShape": true
+    }
+  },
+  {
+    "id": "I4",
+    "text": "小寶不吃零食，主食一天 60 克，3400 kcal/kg",
+    "pass": true,
+    "status": "ready",
+    "headline": "當天合計 204 kcal",
+    "checks": {
+      "headlineSame": true,
+      "statusSame": true,
+      "eventsSame": true,
+      "questionsSame": true,
+      "unknownRendered": true,
+      "noneRendered": true,
+      "disclaimer": true,
+      "adapterShape": true
+    }
+  },
+  {
+    "id": "I5",
+    "text": "小寶飼料一天總共五十克，包裝三千六百大卡每公斤，零食沒有",
+    "pass": true,
+    "status": "ready",
+    "headline": "當天合計 180 kcal",
+    "checks": {
+      "headlineSame": true,
+      "statusSame": true,
+      "eventsSame": true,
+      "questionsSame": true,
+      "unknownRendered": true,
+      "noneRendered": true,
+      "disclaimer": true,
+      "adapterShape": true
+    }
+  },
+  {
+    "id": "I6",
+    "text": "小寶主食測試 A 早晚各 40 克（3,750 kcal/kg）。阿嬤下午給一條測試肉乾（25 kcal/條），爸爸晚上給一條測試肉條（30 kcal/條），名字很像但不是同一種。",
+    "pass": true,
+    "status": "ready",
+    "headline": "當天合計 355 kcal",
+    "checks": {
+      "headlineSame": true,
+      "statusSame": true,
+      "eventsSame": true,
+      "questionsSame": true,
+      "unknownRendered": true,
+      "noneRendered": true,
+      "disclaimer": true,
+      "adapterShape": true
+    }
+  },
+  {
+    "id": "I7",
+    "text": "小寶主食測試 D 每天 80 克，包裝寫 350 kcal/100g。零食測試餅乾每天 2 片，包裝寫 3,200 kcal/kg，沒寫每片幾克。",
+    "pass": true,
+    "status": "partial",
+    "headline": "已知項目小計 280 kcal（另有 1 項未計入：零食測試餅乾）",
+    "checks": {
+      "headlineSame": true,
+      "statusSame": true,
+      "eventsSame": true,
+      "questionsSame": true,
+      "unknownRendered": true,
+      "noneRendered": true,
+      "disclaimer": true,
+      "adapterShape": true
+    }
+  },
+  {
+    "id": "I8",
+    "text": "小寶主食測試 A 早晚各 40 克（3,750 kcal/kg），阿嬤說有餵零食但忘記餵什麼。",
+    "pass": true,
+    "status": "partial",
+    "headline": "已知項目小計 300 kcal（另有 1 項未計入：零食但忘記）",
+    "checks": {
+      "headlineSame": true,
+      "statusSame": true,
+      "eventsSame": true,
+      "questionsSame": true,
+      "unknownRendered": true,
+      "noneRendered": true,
+      "disclaimer": true,
+      "adapterShape": true
+    }
+  }
+]

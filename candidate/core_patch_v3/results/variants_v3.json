@@ -1,0 +1,1057 @@
+{
+  "frozenAt": "2026-12-21",
+  "pass": 35,
+  "total": 35,
+  "failures": [],
+  "rows": [
+    {
+      "id": "S1",
+      "text": "阿嬤本來要餵小黑肉乾兩條，每條15大卡，最後只吃一條。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "當天合計 15 kcal",
+      "total": 15,
+      "knownMin": 15,
+      "planned": 0,
+      "group": null,
+      "perPetBreakdown": [
+        {
+          "pet": "小黑",
+          "min": 15,
+          "max": 15
+        }
+      ],
+      "questions": [],
+      "scenarios": null,
+      "corrections": [
+        {
+          "type": "planned_outcome",
+          "from": 2,
+          "to": 1,
+          "unit": "條",
+          "evidence": {
+            "quote": "最後只吃一條。",
+            "start": 20,
+            "end": 27
+          }
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "text": "小橘吃了半罐月亮罐，每罐90大卡，剩下半罐打算晚上餵。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "已吃合計 45 kcal（另有預計 45 kcal，未計入已吃）",
+      "total": 45,
+      "knownMin": 45,
+      "planned": 45,
+      "group": null,
+      "perPetBreakdown": [
+        {
+          "pet": "小橘",
+          "min": 45,
+          "max": 45
+        }
+      ],
+      "questions": [],
+      "scenarios": null,
+      "corrections": []
+    },
+    {
+      "id": "S3",
+      "text": "小黑吃乾糧30克，每公斤3600大卡。更正，是20克。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "當天合計 72 kcal",
+      "total": 72,
+      "knownMin": 72,
+      "planned": 0,
+      "group": null,
+      "perPetBreakdown": [
+        {
+          "pet": "小黑",
+          "min": 72,
+          "max": 72
+        }
+      ],
+      "questions": [],
+      "scenarios": null,
+      "corrections": [
+        {
+          "type": "qty",
+          "from": 30,
+          "to": 20,
+          "unit": "g",
+          "evidence": {
+            "quote": "20克",
+            "start": 23,
+            "end": 26
+          }
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "text": "小黑吃乾糧30克，剩下10克沒吃，每公斤3600大卡。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "headline": "待確認：30 克是投放量還是吃下量？若30 克是投放量，實吃 20 克 = 72 kcal；若30 克是吃下量，實吃 30 克 = 108 kcal（剩下 10 克沒吃，確認前不入帳）",
+      "total": null,
+      "knownMin": 0,
+      "planned": 0,
+      "group": null,
+      "perPetBreakdown": [],
+      "questions": [
+        "served_or_eaten_unknown"
+      ],
+      "scenarios": [
+        {
+          "label": "投放量",
+          "eatenQty": 20,
+          "kcal": 72
+        },
+        {
+          "label": "吃下量",
+          "eatenQty": 30,
+          "kcal": 108
+        }
+      ],
+      "corrections": []
+    },
+    {
+      "id": "S5",
+      "text": "小黑吃了半條肉乾，整條20大卡；小橘吃了剩下半條。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "headline": "全體合計 20 kcal（小黑 10 kcal、小橘 10 kcal），待確認記錄對象：單寵帳號不能直接把2隻合計寫入一隻",
+      "total": 20,
+      "knownMin": 20,
+      "planned": 0,
+      "group": 20,
+      "perPetBreakdown": [
+        {
+          "pet": "小黑",
+          "min": 10,
+          "max": 10
+        },
+        {
+          "pet": "小橘",
+          "min": 10,
+          "max": 10
+        }
+      ],
+      "questions": [
+        "record_target"
+      ],
+      "scenarios": null,
+      "corrections": []
+    },
+    {
+      "id": "S5M",
+      "text": "小黑吃了半條肉乾，整條20大卡；小橘吃了剩下半條。",
+      "options": {
+        "pets": [
+          "小黑",
+          "小橘"
+        ]
+      },
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "全體合計 20 kcal（小黑 10 kcal、小橘 10 kcal）",
+      "total": 20,
+      "knownMin": 20,
+      "planned": 0,
+      "group": 20,
+      "perPetBreakdown": [
+        {
+          "pet": "小黑",
+          "min": 10,
+          "max": 10
+        },
+        {
+          "pet": "小橘",
+          "min": 10,
+          "max": 10
+        }
+      ],
+      "questions": [],
+      "scenarios": null,
+      "corrections": []
+    },
+    {
+      "id": "S6",
+      "text": "阿嬤說兩隻貓分食一罐90大卡的罐頭，小黑吃了三分之一，其他小橘吃完。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "headline": "全體合計 90 kcal（小黑 30 kcal、小橘 60 kcal），待確認記錄對象：單寵帳號不能直接把2隻合計寫入一隻",
+      "total": 90,
+      "knownMin": 90,
+      "planned": 0,
+      "group": 90,
+      "perPetBreakdown": [
+        {
+          "pet": "小黑",
+          "min": 30,
+          "max": 30
+        },
+        {
+          "pet": "小橘",
+          "min": 60.00000000000001,
+          "max": 60.00000000000001
+        }
+      ],
+      "questions": [
+        "record_target"
+      ],
+      "scenarios": null,
+      "corrections": [
+        {
+          "type": "shared_fraction_split",
+          "pets": [
+            "小黑",
+            "小橘"
+          ],
+          "fraction": 0.3333333333333333,
+          "evidence": {
+            "quote": "阿嬤說兩隻貓分食一罐90大卡的罐頭，",
+            "start": 0,
+            "end": 18
+          }
+        }
+      ]
+    },
+    {
+      "id": "S6M",
+      "text": "阿嬤說兩隻貓分食一罐90大卡的罐頭，小黑吃了三分之一，其他小橘吃完。",
+      "options": {
+        "pets": [
+          "小黑",
+          "小橘"
+        ]
+      },
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "全體合計 90 kcal（小黑 30 kcal、小橘 60 kcal）",
+      "total": 90,
+      "knownMin": 90,
+      "planned": 0,
+      "group": 90,
+      "perPetBreakdown": [
+        {
+          "pet": "小黑",
+          "min": 30,
+          "max": 30
+        },
+        {
+          "pet": "小橘",
+          "min": 60.00000000000001,
+          "max": 60.00000000000001
+        }
+      ],
+      "questions": [],
+      "scenarios": null,
+      "corrections": [
+        {
+          "type": "shared_fraction_split",
+          "pets": [
+            "小黑",
+            "小橘"
+          ],
+          "fraction": 0.3333333333333333,
+          "evidence": {
+            "quote": "阿嬤說兩隻貓分食一罐90大卡的罐頭，",
+            "start": 0,
+            "end": 18
+          }
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "text": "小黑今天先吃一條肉乾，每條20大卡。阿嬤又餵半條同款。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "當天合計 30 kcal",
+      "total": 30,
+      "knownMin": 30,
+      "planned": 0,
+      "group": null,
+      "perPetBreakdown": [
+        {
+          "pet": "小黑",
+          "min": 30,
+          "max": 30
+        }
+      ],
+      "questions": [],
+      "scenarios": null,
+      "corrections": []
+    },
+    {
+      "id": "S8",
+      "text": "小黑吃了兩塊餅乾，每塊10大卡；晚點可能再給一塊。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "已吃合計 20 kcal（另有預計 10 kcal，未計入已吃）",
+      "total": 20,
+      "knownMin": 20,
+      "planned": 10,
+      "group": null,
+      "perPetBreakdown": [
+        {
+          "pet": "小黑",
+          "min": 20,
+          "max": 20
+        }
+      ],
+      "questions": [],
+      "scenarios": null,
+      "corrections": []
+    },
+    {
+      "id": "V01",
+      "text": "爸爸原本要給阿花肉條三條，每條10大卡，最後只吃兩條。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "當天合計 20 kcal",
+      "total": 20,
+      "knownMin": 20,
+      "planned": 0,
+      "group": null,
+      "perPetBreakdown": [
+        {
+          "pet": "阿花",
+          "min": 20,
+          "max": 20
+        }
+      ],
+      "questions": [],
+      "scenarios": null,
+      "corrections": [
+        {
+          "type": "planned_outcome",
+          "from": 3,
+          "to": 2,
+          "unit": "條",
+          "evidence": {
+            "quote": "最後只吃兩條。",
+            "start": 20,
+            "end": 27
+          }
+        }
+      ]
+    },
+    {
+      "id": "V02",
+      "text": "小白打算晚上吃半罐魚罐，每罐80大卡，後來取消沒餵。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "confirmed_none",
+      "canWrite": false,
+      "headline": "確認沒有餵食（未計入任何熱量）",
+      "total": 0,
+      "knownMin": 0,
+      "planned": 0,
+      "group": null,
+      "perPetBreakdown": [],
+      "questions": [],
+      "scenarios": null,
+      "corrections": []
+    },
+    {
+      "id": "V03",
+      "text": "阿橘吃了半包凍乾，一包60大卡，剩下半包打算明天餵。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "已吃合計 30 kcal（另有預計 30 kcal，未計入已吃）",
+      "total": 30,
+      "knownMin": 30,
+      "planned": 30,
+      "group": null,
+      "perPetBreakdown": [
+        {
+          "pet": "阿橘",
+          "min": 30,
+          "max": 30
+        }
+      ],
+      "questions": [],
+      "scenarios": null,
+      "corrections": []
+    },
+    {
+      "id": "V04",
+      "text": "阿花吃乾糧40克，每公斤3500大卡。更正，是30克。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "當天合計 105 kcal",
+      "total": 105,
+      "knownMin": 105,
+      "planned": 0,
+      "group": null,
+      "perPetBreakdown": [
+        {
+          "pet": "阿花",
+          "min": 105,
+          "max": 105
+        }
+      ],
+      "questions": [],
+      "scenarios": null,
+      "corrections": [
+        {
+          "type": "qty",
+          "from": 40,
+          "to": 30,
+          "unit": "g",
+          "evidence": {
+            "quote": "30克",
+            "start": 23,
+            "end": 26
+          }
+        }
+      ]
+    },
+    {
+      "id": "V05",
+      "text": "阿花吃肉乾兩條，每條15大卡。更正，是雞肉乾，每條20大卡。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "當天合計 40 kcal",
+      "total": 40,
+      "knownMin": 40,
+      "planned": 0,
+      "group": null,
+      "perPetBreakdown": [
+        {
+          "pet": "阿花",
+          "min": 40,
+          "max": 40
+        }
+      ],
+      "questions": [],
+      "scenarios": null,
+      "corrections": [
+        {
+          "type": "item",
+          "from": "肉乾",
+          "to": "雞肉乾",
+          "evidence": {
+            "quote": "更正，是雞肉乾，",
+            "start": 15,
+            "end": 23
+          }
+        }
+      ]
+    },
+    {
+      "id": "V06",
+      "text": "阿橘吃飼料50克，剩20克沒吃，每公斤3600大卡。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "headline": "待確認：50 克是投放量還是吃下量？若50 克是投放量，實吃 30 克 = 108 kcal；若50 克是吃下量，實吃 50 克 = 180 kcal（剩下 20 克沒吃，確認前不入帳）",
+      "total": null,
+      "knownMin": 0,
+      "planned": 0,
+      "group": null,
+      "perPetBreakdown": [],
+      "questions": [
+        "served_or_eaten_unknown"
+      ],
+      "scenarios": [
+        {
+          "label": "投放量",
+          "eatenQty": 30,
+          "kcal": 108
+        },
+        {
+          "label": "吃下量",
+          "eatenQty": 50,
+          "kcal": 180
+        }
+      ],
+      "corrections": []
+    },
+    {
+      "id": "V07",
+      "text": "阿花碗裡放了乾糧40克，吃剩10克，每公斤3500大卡。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "當天合計 105 kcal",
+      "total": 105,
+      "knownMin": 105,
+      "planned": 0,
+      "group": null,
+      "perPetBreakdown": [
+        {
+          "pet": "阿花",
+          "min": 105,
+          "max": 105
+        }
+      ],
+      "questions": [],
+      "scenarios": null,
+      "corrections": [
+        {
+          "type": "leftover_subtracted",
+          "from": 40,
+          "to": 30,
+          "unit": "g",
+          "evidence": {
+            "quote": "吃剩10克",
+            "start": 12,
+            "end": 17
+          }
+        }
+      ]
+    },
+    {
+      "id": "V08",
+      "text": "小白吃乾糧40克，還剩10克，每公斤3500大卡。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "headline": "待確認：40 克是投放量還是吃下量？若40 克是投放量，實吃 30 克 = 105 kcal；若40 克是吃下量，實吃 40 克 = 140 kcal（剩下 10 克沒吃，確認前不入帳）",
+      "total": null,
+      "knownMin": 0,
+      "planned": 0,
+      "group": null,
+      "perPetBreakdown": [],
+      "questions": [
+        "served_or_eaten_unknown"
+      ],
+      "scenarios": [
+        {
+          "label": "投放量",
+          "eatenQty": 30,
+          "kcal": 105
+        },
+        {
+          "label": "吃下量",
+          "eatenQty": 40,
+          "kcal": 140
+        }
+      ],
+      "corrections": []
+    },
+    {
+      "id": "V09",
+      "text": "阿花吃了半包凍乾，整包60大卡；阿橘吃了剩下半包。",
+      "options": {
+        "pets": [
+          "阿花",
+          "阿橘"
+        ]
+      },
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "全體合計 60 kcal（阿花 30 kcal、阿橘 30 kcal）",
+      "total": 60,
+      "knownMin": 60,
+      "planned": 0,
+      "group": 60,
+      "perPetBreakdown": [
+        {
+          "pet": "阿花",
+          "min": 30,
+          "max": 30
+        },
+        {
+          "pet": "阿橘",
+          "min": 30,
+          "max": 30
+        }
+      ],
+      "questions": [],
+      "scenarios": null,
+      "corrections": []
+    },
+    {
+      "id": "V09S",
+      "text": "阿花吃了半包凍乾，整包60大卡；阿橘吃了剩下半包。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "headline": "全體合計 60 kcal（阿花 30 kcal、阿橘 30 kcal），待確認記錄對象：單寵帳號不能直接把2隻合計寫入一隻",
+      "total": 60,
+      "knownMin": 60,
+      "planned": 0,
+      "group": 60,
+      "perPetBreakdown": [
+        {
+          "pet": "阿花",
+          "min": 30,
+          "max": 30
+        },
+        {
+          "pet": "阿橘",
+          "min": 30,
+          "max": 30
+        }
+      ],
+      "questions": [
+        "record_target"
+      ],
+      "scenarios": null,
+      "corrections": []
+    },
+    {
+      "id": "V10",
+      "text": "兩隻狗分食一罐80大卡的罐頭，阿花吃了二分之一，其他阿橘吃完。",
+      "options": {
+        "pets": [
+          "阿花",
+          "阿橘"
+        ]
+      },
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "全體合計 80 kcal（阿花 40 kcal、阿橘 40 kcal）",
+      "total": 80,
+      "knownMin": 80,
+      "planned": 0,
+      "group": 80,
+      "perPetBreakdown": [
+        {
+          "pet": "阿花",
+          "min": 40,
+          "max": 40
+        },
+        {
+          "pet": "阿橘",
+          "min": 40,
+          "max": 40
+        }
+      ],
+      "questions": [],
+      "scenarios": null,
+      "corrections": [
+        {
+          "type": "shared_fraction_split",
+          "pets": [
+            "阿花",
+            "阿橘"
+          ],
+          "fraction": 0.5,
+          "evidence": {
+            "quote": "兩隻狗分食一罐80大卡的罐頭，",
+            "start": 0,
+            "end": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "V11",
+      "text": "媽媽說兩隻貓分食一包120大卡的凍乾，小白吃了四分之三，剩下小黃吃完。",
+      "options": {
+        "pets": [
+          "小白",
+          "小黃"
+        ]
+      },
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "全體合計 120 kcal（小白 90 kcal、小黃 30 kcal）",
+      "total": 120,
+      "knownMin": 120,
+      "planned": 0,
+      "group": 120,
+      "perPetBreakdown": [
+        {
+          "pet": "小白",
+          "min": 90,
+          "max": 90
+        },
+        {
+          "pet": "小黃",
+          "min": 30,
+          "max": 30
+        }
+      ],
+      "questions": [],
+      "scenarios": null,
+      "corrections": [
+        {
+          "type": "shared_fraction_split",
+          "pets": [
+            "小白",
+            "小黃"
+          ],
+          "fraction": 0.75,
+          "evidence": {
+            "quote": "媽媽說兩隻貓分食一包120大卡的凍乾，",
+            "start": 0,
+            "end": 19
+          }
+        }
+      ]
+    },
+    {
+      "id": "V12",
+      "text": "阿橘先吃一包凍乾，每包60大卡。媽媽又餵半包同款。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "當天合計 90 kcal",
+      "total": 90,
+      "knownMin": 90,
+      "planned": 0,
+      "group": null,
+      "perPetBreakdown": [
+        {
+          "pet": "阿橘",
+          "min": 90,
+          "max": 90
+        }
+      ],
+      "questions": [],
+      "scenarios": null,
+      "corrections": []
+    },
+    {
+      "id": "V13",
+      "text": "阿花吃了一塊餅乾，每塊12大卡；晚點可能再給一塊，後來決定不給了。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "當天合計 12 kcal",
+      "total": 12,
+      "knownMin": 12,
+      "planned": 0,
+      "group": null,
+      "perPetBreakdown": [
+        {
+          "pet": "阿花",
+          "min": 12,
+          "max": 12
+        }
+      ],
+      "questions": [],
+      "scenarios": null,
+      "corrections": [
+        {
+          "type": "planned_cancelled",
+          "evidence": {
+            "quote": "晚點可能再給一塊，",
+            "start": 16,
+            "end": 25
+          },
+          "cancellationEvidence": {
+            "quote": "後來決定不給了。",
+            "start": 25,
+            "end": 33
+          }
+        }
+      ]
+    },
+    {
+      "id": "V14",
+      "text": "爸爸打算餵阿花肉乾兩條，每條15大卡，還沒餵。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "planned",
+      "canWrite": false,
+      "headline": "尚未餵食：預計 30 kcal（未計入已吃）",
+      "total": 0,
+      "knownMin": 0,
+      "planned": 30,
+      "group": null,
+      "perPetBreakdown": [],
+      "questions": [],
+      "scenarios": null,
+      "corrections": []
+    },
+    {
+      "id": "V15",
+      "text": "阿花吃乾糧30克，每公斤3600大卡。更正，是20克。後來確認根本沒餵。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "confirmed_none",
+      "canWrite": false,
+      "headline": "確認沒有餵食（未計入任何熱量）",
+      "total": 0,
+      "knownMin": 0,
+      "planned": 0,
+      "group": null,
+      "perPetBreakdown": [],
+      "questions": [],
+      "scenarios": null,
+      "corrections": [
+        {
+          "type": "qty",
+          "from": 30,
+          "to": 20,
+          "unit": "g",
+          "evidence": {
+            "quote": "20克",
+            "start": 23,
+            "end": 26
+          }
+        }
+      ]
+    },
+    {
+      "id": "V16",
+      "text": "小黃吃掉三分之一罐魚罐，每罐90大卡，剩下三分之二罐打算晚上餵。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "已吃合計 30 kcal（另有預計 60 kcal，未計入已吃）",
+      "total": 30,
+      "knownMin": 30,
+      "planned": 60,
+      "group": null,
+      "perPetBreakdown": [
+        {
+          "pet": "小黃",
+          "min": 30,
+          "max": 30
+        }
+      ],
+      "questions": [],
+      "scenarios": null,
+      "corrections": []
+    },
+    {
+      "id": "V17",
+      "text": "小白先吃兩塊餅乾，每塊10大卡。阿公又給一塊同樣的。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "當天合計 30 kcal",
+      "total": 30,
+      "knownMin": 30,
+      "planned": 0,
+      "group": null,
+      "perPetBreakdown": [
+        {
+          "pet": "小白",
+          "min": 30,
+          "max": 30
+        }
+      ],
+      "questions": [],
+      "scenarios": null,
+      "corrections": []
+    },
+    {
+      "id": "V18",
+      "text": "阿花吃了肉乾兩條，每條15大卡。更正，還沒餵，是打算晚上餵。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "planned",
+      "canWrite": false,
+      "headline": "尚未餵食：預計 30 kcal（未計入已吃）",
+      "total": 0,
+      "knownMin": 0,
+      "planned": 30,
+      "group": null,
+      "perPetBreakdown": [],
+      "questions": [],
+      "scenarios": null,
+      "corrections": []
+    },
+    {
+      "id": "V19",
+      "text": "兩隻貓分食一罐90大卡的罐頭，不知道各吃多少。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "headline": "全體合計 90 kcal（多寵共食，分配不明，未推定單隻份量）",
+      "total": 0,
+      "knownMin": 0,
+      "planned": 0,
+      "group": 90,
+      "perPetBreakdown": [],
+      "questions": [
+        "allocation_unknown"
+      ],
+      "scenarios": null,
+      "corrections": []
+    },
+    {
+      "id": "V20",
+      "text": "本來打算餵阿橘一罐魚罐，每罐80大卡，最後只吃半罐。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "當天合計 40 kcal",
+      "total": 40,
+      "knownMin": 40,
+      "planned": 0,
+      "group": null,
+      "perPetBreakdown": [
+        {
+          "pet": "阿橘",
+          "min": 40,
+          "max": 40
+        }
+      ],
+      "questions": [],
+      "scenarios": null,
+      "corrections": [
+        {
+          "type": "planned_outcome",
+          "from": 1,
+          "to": 0.5,
+          "unit": "罐",
+          "evidence": {
+            "quote": "最後只吃半罐。",
+            "start": 19,
+            "end": 26
+          }
+        }
+      ]
+    },
+    {
+      "id": "V21",
+      "text": "阿橘吃了三顆潔牙骨，每顆8大卡；等一下可能再餵一顆。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "已吃合計 24 kcal（另有預計 8 kcal，未計入已吃）",
+      "total": 24,
+      "knownMin": 24,
+      "planned": 8,
+      "group": null,
+      "perPetBreakdown": [
+        {
+          "pet": "阿橘",
+          "min": 24,
+          "max": 24
+        }
+      ],
+      "questions": [],
+      "scenarios": null,
+      "corrections": []
+    },
+    {
+      "id": "V22",
+      "text": "阿公本來要餵小黃乾糧50克，每公斤3600大卡，最後只吃30克。",
+      "options": {},
+      "ok": true,
+      "reasons": [],
+      "status": "ready",
+      "canWrite": true,
+      "headline": "當天合計 108 kcal",
+      "total": 108,
+      "knownMin": 108,
+      "planned": 0,
+      "group": null,
+      "perPetBreakdown": [
+        {
+          "pet": "小黃",
+          "min": 108,
+          "max": 108
+        }
+      ],
+      "questions": [],
+      "scenarios": null,
+      "corrections": [
+        {
+          "type": "planned_outcome",
+          "from": 50,
+          "to": 30,
+          "unit": "g",
+          "evidence": {
+            "quote": "最後只吃30克。",
+            "start": 24,
+            "end": 32
+          }
+        }
+      ]
+    }
+  ],
+  "degradedChecks": [
+    {
+      "name": "model_unavailable_headline",
+      "ok": true,
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "headline": "已知小計 300 kcal（待確認，未定案）"
+    },
+    {
+      "name": "fallback_headline",
+      "ok": true,
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "headline": "已知小計 300 kcal（待確認，未定案）"
+    }
+  ]
+}

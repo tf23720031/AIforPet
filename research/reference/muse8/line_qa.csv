@@ -1,0 +1,13 @@
+case_id,setup,taps,expected_rows,expected_known_kcal,expected_unknown,expected_message,actual,result
+LQ01,已設定一份40g/3750;今日空白,餵過飯了>平常一份,1,150,0,幫你記好囉 乾糧一份,HTML模擬PASS(01_UI test-results),pass_simulated
+LQ02,已設定;今日空白,餵過飯了>半份,1,75,0,幫你記好囉 乾糧半份,not_run(邏輯推導半份75),not_run
+LQ03,已設定;今日一份150,給了零食>雞肉乾>半條,2,162.5,0,幫你記好囉 雞肉乾半條,HTML模擬PASS,pass_simulated
+LQ04,已設定;今日162.5,給了零食>其他/不確定>只記有吃,3,162.5,1,已記未知零食未計入,HTML模擬PASS unknown=1,pass_simulated
+LQ05,5分鐘內已記一份150,餵過飯了>平常一份>同一次,1,150,0,是同一次嗎 不新增,HTML模擬PASS,pass_simulated
+LQ06,5分鐘內已記一份150,餵過飯了>平常一份>又餵了一次,2,300,0,幫你記好囉 第二份,HTML模擬PASS,pass_simulated
+LQ07,5分鐘內已記一份150,餵過飯了>平常一份>不確定,1,150,0,不入帳保留原紀錄,HTML模擬PASS不新增,pass_simulated
+LQ08,今日空白,餵過飯了>平常一份快速連點同opId,1,150,0,只新增一次,HTML模擬PASS,pass_simulated
+LQ09,今日兩份300,我按錯了>撤回這一筆,1,150,0,已撤回最後一筆,HTML模擬PASS,pass_simulated
+LQ10,卡片已過11分鐘,點舊卡確認,0,,,卡片過期拒絕寫入,HTML模擬PASS拒絕,pass_simulated
+LQ11,跨台灣午夜舊卡,點舊卡/看今天,0,,,今天還沒有記錄舊卡拒絕,HTML模擬PASS,pass_simulated
+LQ12,模擬儲存失敗開啟,餵過飯了>平常一份,0,,,還沒記好先看看今天紀錄,HTML模擬PASS不假成功,pass_simulated

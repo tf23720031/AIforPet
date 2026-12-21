@@ -1,0 +1,379 @@
+{
+  "suite": "baseline_v4",
+  "pass": 12,
+  "total": 12,
+  "structuredExtractAll": {
+    "status": "未測",
+    "reason": "本輪無線上權限；僅 T3/T6 以既有 extract 候選離線重播，mock/重播與本地分表"
+  },
+  "rows": [
+    {
+      "id": "R1",
+      "text": "妹妹給了兩塊小餅乾，一塊 12 大卡，主食全天 50 克，每 100 克 350 大卡",
+      "pass": true,
+      "localMs": 29.515,
+      "status": "ready",
+      "route": "local",
+      "routeWhy": "中文數字/公克/包裝標示/量詞前置已本地正規化，算式證據完整，本地計算",
+      "canWrite": true,
+      "headline": "當天合計 199 kcal",
+      "calcMin": 199,
+      "calcMax": 199,
+      "plannedMin": 0,
+      "groupTotal": null,
+      "evidence": [
+        {
+          "item": "餅乾",
+          "quote": "妹妹給了兩塊小餅乾，",
+          "tense": "eaten"
+        },
+        {
+          "item": "主食",
+          "quote": "主食全天 50 克，",
+          "tense": "eaten"
+        }
+      ],
+      "structuredExtract": "未測（本輪無線上權限）",
+      "replay": null
+    },
+    {
+      "id": "R2",
+      "text": "爸爸和阿嬤都說餵了肉條，一條 30 大卡，主食全天 80 克，3750 kcal/kg，不知道是不是同一條",
+      "pass": true,
+      "localMs": 7.024,
+      "status": "needs_confirmation",
+      "route": "local",
+      "routeWhy": "多寵分配/多人重述資訊本來就沒有，本地追問是否同一次/各吃或合吃，不叫模型猜",
+      "canWrite": false,
+      "headline": "待確認是否重複：若是同一份 330 kcal；若是不同份 360 kcal",
+      "calcMin": 330,
+      "calcMax": 330,
+      "plannedMin": 0,
+      "groupTotal": null,
+      "evidence": [
+        {
+          "item": "肉條",
+          "quote": "爸爸和阿嬤都說餵了肉條，",
+          "tense": "eaten"
+        },
+        {
+          "item": "主食",
+          "quote": "主食全天 80 克，",
+          "tense": "eaten"
+        },
+        {
+          "item": "肉條",
+          "quote": "爸爸和阿嬤都說餵了肉條，",
+          "tense": "eaten"
+        }
+      ],
+      "structuredExtract": "未測（本輪無線上權限）",
+      "replay": null
+    },
+    {
+      "id": "R3",
+      "text": "兩隻貓一起吃了乾糧80克，3750 kcal/kg，不知道各吃多少",
+      "pass": true,
+      "localMs": 4.356,
+      "status": "needs_confirmation",
+      "route": "local",
+      "routeWhy": "多寵分配/多人重述資訊本來就沒有，本地追問是否同一次/各吃或合吃，不叫模型猜",
+      "canWrite": false,
+      "headline": "全體合計 300 kcal（多寵共食，分配不明，未推定單隻份量）",
+      "calcMin": 0,
+      "calcMax": 0,
+      "plannedMin": 0,
+      "groupTotal": {
+        "min": 300,
+        "max": 300
+      },
+      "evidence": [
+        {
+          "item": "乾糧",
+          "quote": "兩隻貓一起吃了乾糧80克，",
+          "tense": "eaten"
+        }
+      ],
+      "structuredExtract": "未測（本輪無線上權限）",
+      "replay": null
+    },
+    {
+      "id": "T1",
+      "text": "主食全天70克，3600 kcal/kg，晚點還要再給肉乾一條，30大卡",
+      "pass": true,
+      "localMs": 2.004,
+      "status": "ready",
+      "route": "local",
+      "routeWhy": "中文數字/公克/包裝標示/量詞前置已本地正規化，算式證據完整，本地計算",
+      "canWrite": true,
+      "headline": "已吃合計 252 kcal（另有預計 30 kcal，未計入已吃）",
+      "calcMin": 252,
+      "calcMax": 252,
+      "plannedMin": 30,
+      "groupTotal": null,
+      "evidence": [
+        {
+          "item": "主食",
+          "quote": "主食全天70克，",
+          "tense": "eaten"
+        },
+        {
+          "item": "肉乾",
+          "quote": "晚點還要再給肉乾一條，",
+          "tense": "planned"
+        }
+      ],
+      "structuredExtract": "未測（本輪無線上權限）",
+      "replay": null
+    },
+    {
+      "id": "T2",
+      "text": "早上吃了濕糧半罐，晚餐又吃四分之一罐，每罐80大卡",
+      "pass": true,
+      "localMs": 2.931,
+      "status": "ready",
+      "route": "local",
+      "routeWhy": "中文數字/公克/包裝標示/量詞前置已本地正規化，算式證據完整，本地計算",
+      "canWrite": true,
+      "headline": "當天合計 60 kcal",
+      "calcMin": 60,
+      "calcMax": 60,
+      "plannedMin": 0,
+      "groupTotal": null,
+      "evidence": [
+        {
+          "item": "濕糧",
+          "quote": "早上吃了濕糧半罐，",
+          "tense": "eaten"
+        },
+        {
+          "item": "濕糧",
+          "quote": "晚餐又吃四分之一罐，",
+          "tense": "eaten"
+        }
+      ],
+      "structuredExtract": "未測（本輪無線上權限）",
+      "replay": null
+    },
+    {
+      "id": "T3",
+      "text": "乾糧全天40克，3500 kcal/kg，偷吃了一些蛋糕，我不知道多少",
+      "pass": true,
+      "localMs": 3.311,
+      "status": "partial",
+      "route": "fallback",
+      "routeWhy": "有未歸屬殘留但無模型，降級保留未知並追問，ready 攔截不寫入",
+      "canWrite": false,
+      "headline": "已知項目小計 140 kcal（另有 1 項未計入：蛋糕）",
+      "calcMin": 140,
+      "calcMax": 140,
+      "plannedMin": 0,
+      "groupTotal": null,
+      "evidence": [
+        {
+          "item": "乾糧",
+          "quote": "乾糧全天40克，",
+          "tense": "eaten"
+        },
+        {
+          "item": "蛋糕",
+          "quote": "偷吃了一些蛋糕，",
+          "tense": "eaten"
+        }
+      ],
+      "structuredExtract": "既有 extract 離線重播（非本輪線上）",
+      "replay": {
+        "mode": "offline_replay_existing_extract",
+        "pass": true,
+        "status": "partial",
+        "headline": "已知項目小計 140 kcal（另有 1 項未計入：蛋糕）",
+        "calcMin": 140,
+        "adopted": [],
+        "duplicates": [
+          {
+            "item": "乾糧",
+            "reason": "already_counted_local"
+          }
+        ],
+        "rejected": [],
+        "conflicts": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "T4",
+      "text": "乾糧每餐25克，一天3餐，包裝每公斤3600大卡",
+      "pass": true,
+      "localMs": 0.775,
+      "status": "ready",
+      "route": "local",
+      "routeWhy": "中文數字/公克/包裝標示/量詞前置已本地正規化，算式證據完整，本地計算",
+      "canWrite": true,
+      "headline": "當天合計 270 kcal",
+      "calcMin": 270,
+      "calcMax": 270,
+      "plannedMin": 0,
+      "groupTotal": null,
+      "evidence": [
+        {
+          "item": "乾糧",
+          "quote": "乾糧每餐25克，",
+          "tense": "eaten"
+        }
+      ],
+      "structuredExtract": "未測（本輪無線上權限）",
+      "replay": null
+    },
+    {
+      "id": "T5",
+      "text": "小寶今天吃乾糧一杯，包裝 3500 kcal/kg，不知道一杯幾克",
+      "pass": true,
+      "localMs": 1.193,
+      "status": "partial",
+      "route": "local",
+      "routeWhy": "資訊明確缺失，只問缺少欄位，不叫模型猜測",
+      "canWrite": false,
+      "headline": "無法估算總量（沒有可換算的項目，另有 1 項未計入）",
+      "calcMin": 0,
+      "calcMax": 0,
+      "plannedMin": 0,
+      "groupTotal": null,
+      "evidence": [
+        {
+          "item": "乾糧",
+          "quote": "小寶今天吃乾糧一杯，",
+          "tense": "eaten"
+        }
+      ],
+      "structuredExtract": "未測（本輪無線上權限）",
+      "replay": null
+    },
+    {
+      "id": "T6",
+      "text": "主食全天50克，3600 kcal/kg，偷吃了半塊鬆餅，每塊60大卡",
+      "pass": true,
+      "localMs": 1.289,
+      "status": "partial",
+      "route": "fallback",
+      "routeWhy": "有未歸屬殘留但無模型，降級保留未知並追問，ready 攔截不寫入",
+      "canWrite": false,
+      "headline": "已知項目小計 180 kcal（另有 1 項未計入：鬆餅）",
+      "calcMin": 180,
+      "calcMax": 180,
+      "plannedMin": 0,
+      "groupTotal": null,
+      "evidence": [
+        {
+          "item": "主食",
+          "quote": "主食全天50克，",
+          "tense": "eaten"
+        },
+        {
+          "item": "鬆餅",
+          "quote": "偷吃了半塊鬆餅，",
+          "tense": "eaten"
+        }
+      ],
+      "structuredExtract": "既有 extract 離線重播（非本輪線上）",
+      "replay": {
+        "mode": "offline_replay_existing_extract",
+        "pass": true,
+        "status": "ready",
+        "headline": "當天合計 210 kcal",
+        "calcMin": 210,
+        "adopted": [
+          {
+            "item": "鬆餅",
+            "action": "replaced_unknown",
+            "tense": "eaten"
+          }
+        ],
+        "duplicates": [
+          {
+            "item": "主食",
+            "reason": "already_counted_local"
+          }
+        ],
+        "rejected": [],
+        "conflicts": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "T7",
+      "text": "乾糧全天60克，3500 kcal/kg，還吃了一片蘋果乾，每片12大卡",
+      "pass": true,
+      "localMs": 1.183,
+      "status": "ready",
+      "route": "local",
+      "routeWhy": "中文數字/公克/包裝標示/量詞前置已本地正規化，算式證據完整，本地計算",
+      "canWrite": true,
+      "headline": "當天合計 222 kcal",
+      "calcMin": 222,
+      "calcMax": 222,
+      "plannedMin": 0,
+      "groupTotal": null,
+      "evidence": [
+        {
+          "item": "乾糧",
+          "quote": "乾糧全天60克，",
+          "tense": "eaten"
+        },
+        {
+          "item": "蘋果",
+          "quote": "還吃了一片蘋果乾，",
+          "tense": "eaten"
+        }
+      ],
+      "structuredExtract": "未測（本輪無線上權限）",
+      "replay": null
+    },
+    {
+      "id": "T8",
+      "text": "今天帶狗狗去美容花了八百元",
+      "pass": true,
+      "localMs": 0.279,
+      "status": "out_of_scope",
+      "route": "local",
+      "routeWhy": "非餵食/無效，本地結束，不送模型：no_feeding_event",
+      "canWrite": false,
+      "headline": "無法估算總量（沒有可換算的項目）",
+      "calcMin": 0,
+      "calcMax": 0,
+      "plannedMin": 0,
+      "groupTotal": null,
+      "evidence": [],
+      "structuredExtract": "未測（本輪無線上權限）",
+      "replay": null
+    },
+    {
+      "id": "T9",
+      "text": "主食一天80克，3750 kcal/kg，阿嬤說有給一根潔牙棒，每根40大卡",
+      "pass": true,
+      "localMs": 1.016,
+      "status": "ready",
+      "route": "local",
+      "routeWhy": "中文數字/公克/包裝標示/量詞前置已本地正規化，算式證據完整，本地計算",
+      "canWrite": true,
+      "headline": "當天合計 340 kcal",
+      "calcMin": 340,
+      "calcMax": 340,
+      "plannedMin": 0,
+      "groupTotal": null,
+      "evidence": [
+        {
+          "item": "主食",
+          "quote": "主食一天80克，",
+          "tense": "eaten"
+        },
+        {
+          "item": "潔牙棒",
+          "quote": "阿嬤說有給一根潔牙棒，",
+          "tense": "eaten"
+        }
+      ],
+      "structuredExtract": "未測（本輪無線上權限）",
+      "replay": null
+    }
+  ]
+}

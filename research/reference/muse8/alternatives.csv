@@ -1,0 +1,73 @@
+alternative_id,name,market,platform,feature,verdict,source_id,checked_at,notes
+ALT01,PetCal,境外,iOS/Android App,家庭共用,yes,SRC_PETCAL,2026-12-21,Pro家庭共享邀請連結成員記錄同一寵物熱量加總(官方support/terms 2026-12-20)
+ALT01,PetCal,境外,iOS/Android App,免輸入,unknown,SRC_PETCAL,2026-12-21,有語音與拍碗條碼但長輩零打字流程未查
+ALT01,PetCal,境外,iOS/Android App,已餵與計畫區分,unknown,SRC_PETCAL,2026-12-21,官方頁未明確記載
+ALT01,PetCal,境外,iOS/Android App,疑似重複追問,unknown,SRC_PETCAL,2026-12-21,僅紀錄加總主動警告未查得
+ALT01,PetCal,境外,iOS/Android App,未知保留,unknown,SRC_PETCAL,2026-12-21,不確定區間未查得僅提醒估計確認
+ALT01,PetCal,境外,iOS/Android App,撤回,unknown,SRC_PETCAL,2026-12-21,刪除/撤回紀錄官方頁未查
+ALT01,PetCal,境外,iOS/Android App,熱量來源,yes,SRC_PETCAL,2026-12-21,拍碗估份量與條碼查食物(官方頁)來源資料庫細節待查
+ALT01,PetCal,境外,iOS/Android App,硬體需求,no,SRC_PETCAL,2026-12-21,手機App無專用硬體
+ALT02,PawBuddy AI,境外,iOS App,家庭共用,yes,SRC_PAWBUDDY,2026-12-21,僅App Store說明家庭群組即時共享FAQ未提說法不一致
+ALT02,PawBuddy AI,境外,iOS App,免輸入,unknown,SRC_PAWBUDDY,2026-12-21,掃標籤有但零打字流程未查
+ALT02,PawBuddy AI,境外,iOS App,已餵與計畫區分,unknown,SRC_PAWBUDDY,2026-12-21,有餵食排程與紀錄區分方式未查
+ALT02,PawBuddy AI,境外,iOS App,疑似重複追問,unknown,SRC_PAWBUDDY,2026-12-21,被動共享有主動警告未查得
+ALT02,PawBuddy AI,境外,iOS App,未知保留,unknown,SRC_PAWBUDDY,2026-12-21,不確定區間未查得
+ALT02,PawBuddy AI,境外,iOS App,撤回,unknown,SRC_PAWBUDDY,2026-12-21,官方頁未查
+ALT02,PawBuddy AI,境外,iOS App,熱量來源,yes,SRC_PAWBUDDY,2026-12-21,掃標籤辨識(官方頁)
+ALT02,PawBuddy AI,境外,iOS App,硬體需求,no,SRC_PAWBUDDY,2026-12-21,手機App
+ALT03,PetKira,境外(加拿大),iOS/Android App,家庭共用,yes,SRC_PETKIRA,2026-12-21,Family最多5帳號官方明文避免重複餵食訴求
+ALT03,PetKira,境外(加拿大),iOS/Android App,免輸入,unknown,SRC_PETKIRA,2026-12-21,語音互動有餵食紀錄零打字未查
+ALT03,PetKira,境外(加拿大),iOS/Android App,已餵與計畫區分,unknown,SRC_PETKIRA,2026-12-21,標已吃/略過有計畫區分未查
+ALT03,PetKira,境外(加拿大),iOS/Android App,疑似重複追問,unknown,SRC_PETKIRA,2026-12-21,共享避免重複有主動追問未查得
+ALT03,PetKira,境外(加拿大),iOS/Android App,未知保留,unknown,SRC_PETKIRA,2026-12-21,不確定區間未查得
+ALT03,PetKira,境外(加拿大),iOS/Android App,撤回,unknown,SRC_PETKIRA,2026-12-21,官方頁未查
+ALT03,PetKira,境外(加拿大),iOS/Android App,熱量來源,unknown,SRC_PETKIRA,2026-12-21,拍照辨識待查熱量來源未查
+ALT03,PetKira,境外(加拿大),iOS/Android App,硬體需求,no,SRC_PETKIRA,2026-12-21,手機App
+ALT04,Royal Canin餵食計算器,台灣,Web(台灣官網),家庭共用,no,SRC_RC_CALC,2026-12-21,單次計算工具無家庭紀錄(依工具性質)
+ALT04,Royal Canin餵食計算器,台灣,Web(台灣官網),免輸入,no,SRC_RC_CALC,2026-12-21,需輸入品種體重年齡活動量等欄位
+ALT04,Royal Canin餵食計算器,台灣,Web(台灣官網),已餵與計畫區分,not_applicable,SRC_RC_CALC,2026-12-21,只算每日建議量無紀錄
+ALT04,Royal Canin餵食計算器,台灣,Web(台灣官網),疑似重複追問,not_applicable,SRC_RC_CALC,2026-12-21,無紀錄功能
+ALT04,Royal Canin餵食計算器,台灣,Web(台灣官網),未知保留,no,SRC_RC_CALC,2026-12-21,輸出確定克數無未知保留記載
+ALT04,Royal Canin餵食計算器,台灣,Web(台灣官網),撤回,not_applicable,SRC_RC_CALC,2026-12-21,無紀錄可撤回
+ALT04,Royal Canin餵食計算器,台灣,Web(台灣官網),熱量來源,yes,SRC_RC_CALC,2026-12-21,皇家官方產品與餵食指南
+ALT04,Royal Canin餵食計算器,台灣,Web(台灣官網),硬體需求,no,SRC_RC_CALC,2026-12-21,網頁工具
+ALT05,Royal Canin SMART RECO,境外(韓國),獸醫院所Vet Service平台,家庭共用,no,SRC_SMARTRECO,2026-12-21,院所工具非家庭共享(第三方報導)
+ALT05,Royal Canin SMART RECO,境外(韓國),獸醫院所Vet Service平台,免輸入,no,SRC_SMARTRECO,2026-12-21,需輸入種別體型年齡絕育BCS疾病
+ALT05,Royal Canin SMART RECO,境外(韓國),獸醫院所Vet Service平台,已餵與計畫區分,not_applicable,SRC_SMARTRECO,2026-12-21,配方推薦與諮詢非家庭紀錄
+ALT05,Royal Canin SMART RECO,境外(韓國),獸醫院所Vet Service平台,疑似重複追問,not_applicable,SRC_SMARTRECO,2026-12-21,非餵食紀錄工具
+ALT05,Royal Canin SMART RECO,境外(韓國),獸醫院所Vet Service平台,未知保留,unknown,SRC_SMARTRECO,2026-12-21,第三方報導未載
+ALT05,Royal Canin SMART RECO,境外(韓國),獸醫院所Vet Service平台,撤回,unknown,SRC_SMARTRECO,2026-12-21,未查
+ALT05,Royal Canin SMART RECO,境外(韓國),獸醫院所Vet Service平台,熱量來源,yes,SRC_SMARTRECO,2026-12-21,約200種皇家配方比對(第三方報導官方公告未取得)
+ALT05,Royal Canin SMART RECO,境外(韓國),獸醫院所Vet Service平台,硬體需求,unknown,SRC_SMARTRECO,2026-12-21,院所平台設備需求未查
+ALT06,PETLIBRO智慧餵食器,台灣有總代理/境外品牌,硬體+App,家庭共用,yes,SRC_PETLIBRO,2026-12-21,設備共享給家人(第三方整理原廠規格2026-12-14查證)
+ALT06,PETLIBRO智慧餵食器,台灣有總代理/境外品牌,硬體+App,免輸入,yes,SRC_PETLIBRO,2026-12-21,定時定量自動出餐免每次輸入
+ALT06,PETLIBRO智慧餵食器,台灣有總代理/境外品牌,硬體+App,已餵與計畫區分,yes,SRC_PETLIBRO,2026-12-21,餵食計畫與餵食日誌/進食紀錄分列
+ALT06,PETLIBRO智慧餵食器,台灣有總代理/境外品牌,硬體+App,疑似重複追問,unknown,SRC_PETLIBRO,2026-12-21,手動加餐與計畫重複警告未查
+ALT06,PETLIBRO智慧餵食器,台灣有總代理/境外品牌,硬體+App,未知保留,unknown,SRC_PETLIBRO,2026-12-21,出糧份量約5-7克估計未知呈現未查
+ALT06,PETLIBRO智慧餵食器,台灣有總代理/境外品牌,硬體+App,撤回,unknown,SRC_PETLIBRO,2026-12-21,可取消排程紀錄撤回未查
+ALT06,PETLIBRO智慧餵食器,台灣有總代理/境外品牌,硬體+App,熱量來源,unknown,SRC_PETLIBRO,2026-12-21,份數換克約略熱量資料庫未查
+ALT06,PETLIBRO智慧餵食器,台灣有總代理/境外品牌,硬體+App,硬體需求,yes,SRC_PETLIBRO,2026-12-21,需餵食器硬體與Wi-Fi
+ALT07,量杯刻度/畫線,台灣,實體工具,家庭共用,yes,SRC_LOWCost,2026-12-21,全家共用同一量杯畫線標準(低成本替代評估)
+ALT07,量杯刻度/畫線,台灣,實體工具,免輸入,yes,SRC_LOWCost,2026-12-21,照刻度舀取免打字
+ALT07,量杯刻度/畫線,台灣,實體工具,已餵與計畫區分,no,SRC_LOWCost,2026-12-21,量杯不記錄已餵
+ALT07,量杯刻度/畫線,台灣,實體工具,疑似重複追問,no,SRC_LOWCost,2026-12-21,無紀錄無法追問
+ALT07,量杯刻度/畫線,台灣,實體工具,未知保留,not_applicable,SRC_LOWCost,2026-12-21,無熱量計算
+ALT07,量杯刻度/畫線,台灣,實體工具,撤回,not_applicable,SRC_LOWCost,2026-12-21,無紀錄
+ALT07,量杯刻度/畫線,台灣,實體工具,熱量來源,no,SRC_LOWCost,2026-12-21,需飼主另查包裝換算
+ALT07,量杯刻度/畫線,台灣,實體工具,硬體需求,yes,SRC_LOWCost,2026-12-21,需量杯實體但低成本
+ALT08,家庭共享試算表,台灣,Google Sheets等,家庭共用,yes,SRC_LOWCost,2026-12-21,共享連結多人編輯(通用工具評估)
+ALT08,家庭共享試算表,台灣,Google Sheets等,免輸入,no,SRC_LOWCost,2026-12-21,需打字填表長輩負擔高
+ALT08,家庭共享試算表,台灣,Google Sheets等,已餵與計畫區分,yes,SRC_LOWCost,2026-12-21,可自建欄位區分取決設計
+ALT08,家庭共享試算表,台灣,Google Sheets等,疑似重複追問,no,SRC_LOWCost,2026-12-21,預設無主動追問需自寫公式/腳本
+ALT08,家庭共享試算表,台灣,Google Sheets等,未知保留,yes,SRC_LOWCost,2026-12-21,可留空並公式排除取決設計
+ALT08,家庭共享試算表,台灣,Google Sheets等,撤回,yes,SRC_LOWCost,2026-12-21,可刪列/版本紀錄
+ALT08,家庭共享試算表,台灣,Google Sheets等,熱量來源,no,SRC_LOWCost,2026-12-21,需飼主手填包裝熱量
+ALT08,家庭共享試算表,台灣,Google Sheets等,硬體需求,no,SRC_LOWCost,2026-12-21,手機/電腦即可
+ALT09,通用聊天AI,台灣可用,ChatGPT/Gemini等,家庭共用,unknown,SRC_LOWCost,2026-12-21,共享對話/專案功能依平台方案未逐一查
+ALT09,通用聊天AI,台灣可用,ChatGPT/Gemini等,免輸入,no,SRC_LOWCost,2026-12-21,需打字或語音描述每次重述
+ALT09,通用聊天AI,台灣可用,ChatGPT/Gemini等,已餵與計畫區分,unknown,SRC_LOWCost,2026-12-21,靠提示詞維持無持久狀態保證實測曾混淆
+ALT09,通用聊天AI,台灣可用,ChatGPT/Gemini等,疑似重複追問,unknown,SRC_LOWCost,2026-12-21,提示詞可要求但不保證實測有漏問
+ALT09,通用聊天AI,台灣可用,ChatGPT/Gemini等,未知保留,unknown,SRC_LOWCost,2026-12-21,實測有時保留有時補滿不穩定
+ALT09,通用聊天AI,台灣可用,ChatGPT/Gemini等,撤回,no,SRC_LOWCost,2026-12-21,無正式紀錄帳本可撤回
+ALT09,通用聊天AI,台灣可用,ChatGPT/Gemini等,熱量來源,no,SRC_LOWCost,2026-12-21,靠使用者提供或模型記憶不可追溯
+ALT09,通用聊天AI,台灣可用,ChatGPT/Gemini等,硬體需求,no,SRC_LOWCost,2026-12-21,手機即可

@@ -1,0 +1,298 @@
+[
+  {
+    "id": "H1",
+    "text": "小寶飼料一天總共五十克，包裝三千六百大卡每公斤，零食沒有",
+    "pass": true,
+    "status": "ready",
+    "route": "local",
+    "mockRoute": null,
+    "headline": "當天合計 180 kcal",
+    "calcMin": 180,
+    "calcMax": 180,
+    "events": [
+      {
+        "item": "飼料",
+        "qtyMin": 50,
+        "unit": "g",
+        "certainty": "known",
+        "when": "不確定",
+        "who": "我"
+      },
+      {
+        "item": "零食",
+        "qtyMin": 0,
+        "unit": "份",
+        "certainty": "confirmed_none"
+      }
+    ],
+    "questions": [],
+    "err": null
+  },
+  {
+    "id": "H2",
+    "text": "媽媽早上餵乾糧三十克晚上也三十克，熱量密度 3500 kcal/kg",
+    "pass": true,
+    "status": "ready",
+    "route": "local",
+    "mockRoute": null,
+    "headline": "當天合計 210 kcal",
+    "calcMin": 210,
+    "calcMax": 210,
+    "events": [
+      {
+        "item": "乾糧",
+        "qtyMin": 30,
+        "unit": "g",
+        "certainty": "known",
+        "when": "早上",
+        "who": "媽媽"
+      },
+      {
+        "item": "乾糧",
+        "qtyMin": 30,
+        "unit": "g",
+        "certainty": "known",
+        "when": "晚上",
+        "who": "媽媽"
+      }
+    ],
+    "questions": [],
+    "err": null
+  },
+  {
+    "id": "H3",
+    "text": "阿公給小寶吃了一根潔牙棒，包裝寫一根 45 大卡，主食早晚各 40 克 3750 kcal/kg",
+    "pass": true,
+    "status": "ready",
+    "route": "local",
+    "mockRoute": null,
+    "headline": "當天合計 345 kcal",
+    "calcMin": 345,
+    "calcMax": 345,
+    "events": [
+      {
+        "item": "潔牙棒",
+        "qtyMin": 1,
+        "unit": "根",
+        "certainty": "known",
+        "when": "不確定",
+        "who": "阿公"
+      },
+      {
+        "item": "主食",
+        "qtyMin": 40,
+        "unit": "g",
+        "certainty": "known",
+        "when": "不確定",
+        "who": "我"
+      }
+    ],
+    "questions": [],
+    "err": null
+  },
+  {
+    "id": "H4",
+    "text": "小寶今天主食 80 克全天，3750 kcal/kg，偷吃了桌上的雞腿，不知道多少",
+    "pass": true,
+    "status": "partial",
+    "route": "fallback",
+    "mockRoute": "model",
+    "headline": "已知項目小計 300 kcal（另有 1 項未計入：雞腿）",
+    "calcMin": 300,
+    "calcMax": 300,
+    "events": [
+      {
+        "item": "主食 ",
+        "qtyMin": 80,
+        "unit": "g",
+        "certainty": "known",
+        "when": "今天",
+        "who": "我"
+      },
+      {
+        "item": "雞腿",
+        "qtyMin": null,
+        "unit": "份",
+        "certainty": "unknown",
+        "when": "不確定",
+        "who": "我"
+      }
+    ],
+    "questions": [
+      {
+        "type": "unknown_food",
+        "question": "「雞腿」大概吃了多少？熱量知道嗎？不知道也沒關係，會列未計入，不會猜重量。"
+      }
+    ],
+    "err": null
+  },
+  {
+    "id": "H5",
+    "text": "乾糧每餐 25 克一天三餐，3200 kcal/kg",
+    "pass": true,
+    "status": "ready",
+    "route": "local",
+    "mockRoute": null,
+    "headline": "當天合計 240 kcal",
+    "calcMin": 240,
+    "calcMax": 240,
+    "events": [
+      {
+        "item": "乾糧",
+        "qtyMin": 25,
+        "unit": "g",
+        "certainty": "known",
+        "when": "不確定",
+        "who": "我"
+      }
+    ],
+    "questions": [],
+    "err": null
+  },
+  {
+    "id": "H6",
+    "text": "小寶不吃零食，主食一天 60 克，3400 kcal/kg",
+    "pass": true,
+    "status": "ready",
+    "route": "local",
+    "mockRoute": null,
+    "headline": "當天合計 204 kcal",
+    "calcMin": 204,
+    "calcMax": 204,
+    "events": [
+      {
+        "item": "主食",
+        "qtyMin": 60,
+        "unit": "g",
+        "certainty": "known",
+        "when": "不確定",
+        "who": "我"
+      },
+      {
+        "item": "零食",
+        "qtyMin": 0,
+        "unit": "份",
+        "certainty": "confirmed_none"
+      }
+    ],
+    "questions": [],
+    "err": null
+  },
+  {
+    "id": "H7",
+    "text": "妹妹餵了半罐濕糧，一罐 90 kcal，乾糧全天 40 克 3750 kcal/kg",
+    "pass": true,
+    "status": "ready",
+    "route": "local",
+    "mockRoute": null,
+    "headline": "當天合計 195 kcal",
+    "calcMin": 195,
+    "calcMax": 195,
+    "events": [
+      {
+        "item": "濕糧",
+        "qtyMin": 0.5,
+        "unit": "罐",
+        "certainty": "known",
+        "when": "不確定",
+        "who": "妹妹"
+      },
+      {
+        "item": "乾糧",
+        "qtyMin": 40,
+        "unit": "g",
+        "certainty": "known",
+        "when": "不確定",
+        "who": "我"
+      }
+    ],
+    "questions": [],
+    "err": null
+  },
+  {
+    "id": "H8",
+    "text": "主食早晚各一杯，一杯幾克不知道，3750 kcal/kg",
+    "pass": true,
+    "status": "partial",
+    "route": "fallback",
+    "mockRoute": null,
+    "headline": "無法估算總量（沒有可換算的項目，另有 1 項未計入）",
+    "calcMin": 0,
+    "calcMax": 0,
+    "events": [
+      {
+        "item": "主食",
+        "qtyMin": 1,
+        "unit": "杯",
+        "certainty": "unknown",
+        "when": "不確定",
+        "who": "我"
+      }
+    ],
+    "questions": [
+      {
+        "type": "unit_weight_unknown",
+        "question": "「主食」一杯大概幾克？能秤一次嗎？只缺每杯重量，補上就能換算。"
+      }
+    ],
+    "err": null
+  },
+  {
+    "id": "H9",
+    "text": "爸爸說有餵肉乾，阿嬤說她也餵了肉乾，一條 25 大卡，主食 300 大卡份量",
+    "pass": true,
+    "status": "needs_confirmation",
+    "route": "local",
+    "mockRoute": null,
+    "headline": "待確認是否重複：若是同一份 325 kcal；若是不同份 350 kcal",
+    "calcMin": 325,
+    "calcMax": 325,
+    "events": [
+      {
+        "item": "肉乾",
+        "qtyMin": 1,
+        "unit": "條",
+        "certainty": "known",
+        "when": "不確定",
+        "who": "阿嬤"
+      },
+      {
+        "item": "肉乾",
+        "qtyMin": 1,
+        "unit": "條",
+        "certainty": "known",
+        "when": "不確定",
+        "who": "阿嬤"
+      },
+      {
+        "item": "主食 ",
+        "qtyMin": 1,
+        "unit": "份",
+        "certainty": "known",
+        "when": "不確定",
+        "who": "我"
+      }
+    ],
+    "questions": [
+      {
+        "type": "possible_duplicate",
+        "question": "「肉乾」提到兩次，是同一份還是不同份？"
+      }
+    ],
+    "err": null
+  },
+  {
+    "id": "H10",
+    "text": "今天天氣很好帶小寶去公園玩",
+    "pass": true,
+    "status": "out_of_scope",
+    "route": "local",
+    "mockRoute": null,
+    "headline": "無法估算總量（沒有可換算的項目）",
+    "calcMin": 0,
+    "calcMax": 0,
+    "events": [],
+    "questions": [],
+    "err": null
+  }
+]

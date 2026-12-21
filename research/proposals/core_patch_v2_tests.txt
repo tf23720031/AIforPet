@@ -1,0 +1,16 @@
+acceptance13.test.js exit=0
+baseline_v4.test.js exit=0
+core_patch.test.cjs exit=0
+feeding_parser.integration.test.js exit=0
+frozen_original.test.js exit=0
+half.test.cjs exit=0
+holdout.test.js exit=0
+holdout2.test.js exit=0
+holdout3.test.js exit=0
+holdout4.test.js exit=0
+holdout5.test.js exit=0
+regression_half.test.js exit=0
+regression_v3.test.js exit=0
+regression_v4.test.js exit=0
+regression_v5.test.js exit=0
+variants_each.test.cjs exit=0

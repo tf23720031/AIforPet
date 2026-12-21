@@ -1,0 +1,13 @@
+product_id,source_id,species,form,name_zh,official_code,stage,pack_sizes,unit_g,energy_value,energy_unit,kcal_kg,kcal_unit,status,reason,reviewed
+P01,S01,cat,dry,幼貓專用乾糧,K36,4-12個月幼貓,,,,,,,missing,台灣官方零售頁未公開明示熱量;國外值不套用,false
+P02,S02,cat,dry,理想體態成貓專用乾糧,F32,1歲以上成貓,,,,,,,missing,台灣官方零售頁未公開明示熱量;國外值不套用,false
+P03,S03,cat,dry,絕育成貓專用乾糧,S37,1歲以上絕育成貓,,,,,,,missing,台灣官方零售頁未公開明示熱量;國外值不套用,false
+P04,S04,cat,dry,體重控制成貓專用乾糧,L40,1歲以上需體重控制成貓,,,,,,,missing,台灣官方零售頁未公開明示熱量;國外值不套用,false
+P05,S05,cat,dry,室內熟齡貓專用乾糧,IN+7,7歲以上熟齡貓,,,,,,,missing,台灣官方零售頁未公開明示熱量;國外值不套用,false
+P06,S06,cat,wet,體重控制貓主食濕糧,L40W,1歲以上控制體重成貓,,,,,,,missing,台灣官方零售頁未公開明示熱量;國外值不套用,false
+P07,S07,dog,dry,小型幼犬專用乾糧,MNP,成犬體重10kg以下小型幼犬,,,,,,,missing,台灣官方零售頁未公開明示熱量;國外值不套用,false
+P08,S08,dog,dry,小型成犬專用乾糧,MNA,10個月以上10kg以下,,,,,,,missing,台灣官方零售頁未公開明示熱量;國外值不套用,false
+P09,S09,dog,dry,中型成犬專用乾糧,MA,1歲以上11-25kg,,,,,,,missing,台灣官方零售頁未公開明示熱量;國外值不套用,false
+P10,S10,dog,dry,小型熟齡犬8+專用乾糧,MNA+8,8歲以上10kg以下,,,,,,,missing,台灣官方零售頁未公開明示熱量;國外值不套用,false
+P11,S11,dog,dry,體重控制小型成犬專用乾糧,LWMN,10月齡以上小型成犬,,,,,,,missing,台灣官方零售頁未公開明示熱量;國外值不套用,false
+P12,S12,dog,wet,小型幼犬主食濕糧,MNPW,成犬體重10kg以下小型幼犬,,,,,,,missing,台灣官方零售頁未公開明示熱量;國外值不套用,false

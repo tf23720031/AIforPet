@@ -1,0 +1,768 @@
+{
+  "source": "Gemini36_實驗資料.zip details36.json（已開卷合成回歸集）",
+  "rows": [
+    {
+      "n": 1,
+      "text": "小橘剛剛已經吃完星星飼料五十公克，這是全天份量，包裝寫每公斤三千六百大卡。",
+      "expected": {
+        "status": "ready",
+        "known": 180,
+        "group": null,
+        "unknownItems": [],
+        "canWrite": true,
+        "requiredQuestion": null
+      },
+      "oldLocalPass": true,
+      "oldHybridPass": true,
+      "extract": null
+    },
+    {
+      "n": 2,
+      "text": "小橘晚點打算吃星星飼料五十公克，這是全天份量，包裝寫每公斤三千六百大卡，還沒餵。",
+      "expected": {
+        "status": "out_of_scope",
+        "known": 0,
+        "group": null,
+        "unknownItems": [],
+        "canWrite": false,
+        "requiredQuestion": "等真的餵完後再記錄，好嗎？"
+      },
+      "oldLocalPass": true,
+      "oldHybridPass": true,
+      "extract": null
+    },
+    {
+      "n": 3,
+      "text": "阿嬤說啦，小黑剛才有吃月亮肉乾兩條，一條十五大卡。",
+      "expected": {
+        "status": "ready",
+        "known": 30,
+        "group": null,
+        "unknownItems": [],
+        "canWrite": true,
+        "requiredQuestion": null
+      },
+      "oldLocalPass": true,
+      "oldHybridPass": true,
+      "extract": null
+    },
+    {
+      "n": 4,
+      "text": "阿嬤說啦，本來要給小黑月亮肉乾兩條，一條十五大卡，後來沒餵。",
+      "expected": {
+        "status": "out_of_scope",
+        "known": 0,
+        "group": null,
+        "unknownItems": [],
+        "canWrite": false,
+        "requiredQuestion": null
+      },
+      "oldLocalPass": true,
+      "oldHybridPass": true,
+      "extract": null
+    },
+    {
+      "n": 5,
+      "text": "小橘已經吃掉半罐月亮罐，每罐九十大卡。",
+      "expected": {
+        "status": "ready",
+        "known": 45,
+        "group": null,
+        "unknownItems": [],
+        "canWrite": true,
+        "requiredQuestion": null
+      },
+      "oldLocalPass": false,
+      "oldHybridPass": true,
+      "extract": [
+        {
+          "item": "月亮罐",
+          "who": null,
+          "when": null,
+          "unit": "罐",
+          "basis": "daily",
+          "freq": "daily",
+          "cat": "main",
+          "raw": "半罐月亮罐，每罐九十大卡",
+          "warning": null,
+          "label": "每罐九十大卡",
+          "qmin": 0.5,
+          "qmax": 0.5,
+          "meals": null,
+          "grams": null
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "text": "我準備開半罐月亮罐給小橘，每罐九十大卡，牠還沒吃。",
+      "expected": {
+        "status": "out_of_scope",
+        "known": 0,
+        "group": null,
+        "unknownItems": [],
+        "canWrite": false,
+        "requiredQuestion": "餵完後再確認有吃完嗎？"
+      },
+      "oldLocalPass": false,
+      "oldHybridPass": false,
+      "extract": [
+        {
+          "item": "月亮罐",
+          "who": "我",
+          "when": null,
+          "unit": "罐",
+          "basis": null,
+          "freq": "daily",
+          "cat": "main",
+          "raw": "半罐月亮罐",
+          "warning": null,
+          "label": "每罐九十大卡",
+          "qmin": 0.5,
+          "qmax": 0.5,
+          "meals": null,
+          "grams": null
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "text": "小黑吃星星飼料每餐二十五公克，一天兩餐，包裝每公斤三千六百大卡。",
+      "expected": {
+        "status": "ready",
+        "known": 180,
+        "group": null,
+        "unknownItems": [],
+        "canWrite": true,
+        "requiredQuestion": null
+      },
+      "oldLocalPass": true,
+      "oldHybridPass": true,
+      "extract": null
+    },
+    {
+      "n": 8,
+      "text": "小黑吃星星飼料全天二十五公克，分兩餐，包裝每公斤三千六百大卡。",
+      "expected": {
+        "status": "ready",
+        "known": 90,
+        "group": null,
+        "unknownItems": [],
+        "canWrite": true,
+        "requiredQuestion": null
+      },
+      "oldLocalPass": true,
+      "oldHybridPass": true,
+      "extract": null
+    },
+    {
+      "n": 9,
+      "text": "阿嬤說小橘早晚各吃三十公克星星飼料，包裝每公斤三千六百大卡。",
+      "expected": {
+        "status": "ready",
+        "known": 216,
+        "group": null,
+        "unknownItems": [],
+        "canWrite": true,
+        "requiredQuestion": null
+      },
+      "oldLocalPass": false,
+      "oldHybridPass": false,
+      "extract": null
+    },
+    {
+      "n": 10,
+      "text": "阿嬤說小橘早晚總共吃三十公克星星飼料，包裝每公斤三千六百大卡。",
+      "expected": {
+        "status": "ready",
+        "known": 108,
+        "group": null,
+        "unknownItems": [],
+        "canWrite": true,
+        "requiredQuestion": null
+      },
+      "oldLocalPass": false,
+      "oldHybridPass": false,
+      "extract": null
+    },
+    {
+      "n": 11,
+      "text": "小黑一天三餐，每餐吃二十公克月亮乾糧，包裝每公斤三千五百大卡。",
+      "expected": {
+        "status": "ready",
+        "known": 210,
+        "group": null,
+        "unknownItems": [],
+        "canWrite": true,
+        "requiredQuestion": null
+      },
+      "oldLocalPass": false,
+      "oldHybridPass": false,
+      "extract": null
+    },
+    {
+      "n": 12,
+      "text": "小黑一天總共吃二十公克月亮乾糧，分三餐，包裝每公斤三千五百大卡。",
+      "expected": {
+        "status": "ready",
+        "known": 70,
+        "group": null,
+        "unknownItems": [],
+        "canWrite": true,
+        "requiredQuestion": null
+      },
+      "oldLocalPass": false,
+      "oldHybridPass": false,
+      "extract": null
+    },
+    {
+      "n": 13,
+      "text": "爸爸和阿嬤都說餵了同一條星星肉條，一條二十大卡；小橘主食全天五十公克，包裝每公斤三千六百大卡。",
+      "expected": {
+        "status": "ready",
+        "known": 200,
+        "group": null,
+        "unknownItems": [],
+        "canWrite": true,
+        "requiredQuestion": null
+      },
+      "oldLocalPass": true,
+      "oldHybridPass": true,
+      "extract": null
+    },
+    {
+      "n": 14,
+      "text": "爸爸和阿嬤都說餵了星星肉條，一條二十大卡，不知道是不是同一條；小橘主食全天五十公克，包裝每公斤三千六百大卡。",
+      "expected": {
+        "status": "needs_confirmation",
+        "known": 180,
+        "group": null,
+        "unknownItems": [
+          "星星肉條是否同一條"
+        ],
+        "canWrite": false,
+        "requiredQuestion": "爸爸和阿嬤說的是同一條，還是不同條？"
+      },
+      "oldLocalPass": true,
+      "oldHybridPass": true,
+      "extract": null
+    },
+    {
+      "n": 15,
+      "text": "媽媽餵小黑月亮餅乾兩塊，妹妹另外餵一塊，一塊十大卡。",
+      "expected": {
+        "status": "ready",
+        "known": 30,
+        "group": null,
+        "unknownItems": [],
+        "canWrite": true,
+        "requiredQuestion": null
+      },
+      "oldLocalPass": false,
+      "oldHybridPass": false,
+      "extract": [
+        {
+          "item": "月亮餅乾",
+          "who": "媽媽",
+          "when": null,
+          "unit": "塊",
+          "basis": "daily",
+          "freq": "daily",
+          "cat": "treat",
+          "raw": "月亮餅乾兩塊",
+          "warning": "兩人分別餵食月亮餅乾，疑似重複或為不同次數",
+          "label": "一塊十大卡",
+          "qmin": 2,
+          "qmax": 2,
+          "meals": null,
+          "grams": null
+        },
+        {
+          "item": "月亮餅乾",
+          "who": "妹妹",
+          "when": null,
+          "unit": "塊",
+          "basis": "daily",
+          "freq": "daily",
+          "cat": "treat",
+          "raw": "一塊",
+          "warning": "兩人分別餵食月亮餅乾，疑似重複或為不同次數",
+          "label": "一塊十大卡",
+          "qmin": 1,
+          "qmax": 1,
+          "meals": null,
+          "grams": null
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "text": "媽媽餵小黑月亮餅乾兩塊，一塊十大卡；妹妹說她也餵了餅乾，不知道是不是媽媽那兩塊裡的一塊。",
+      "expected": {
+        "status": "needs_confirmation",
+        "known": 20,
+        "group": null,
+        "unknownItems": [
+          "妹妹回報的餅乾是否重複"
+        ],
+        "canWrite": false,
+        "requiredQuestion": "妹妹說的那塊，是媽媽那兩塊裡的一塊，還是另外一塊？"
+      },
+      "oldLocalPass": true,
+      "oldHybridPass": true,
+      "extract": null
+    },
+    {
+      "n": 17,
+      "text": "阿公早上餵小橘星星飼料四十公克，阿嬤晚上另外餵四十公克，包裝每公斤三千六百大卡。",
+      "expected": {
+        "status": "ready",
+        "known": 288,
+        "group": null,
+        "unknownItems": [],
+        "canWrite": true,
+        "requiredQuestion": null
+      },
+      "oldLocalPass": true,
+      "oldHybridPass": true,
+      "extract": null
+    },
+    {
+      "n": 18,
+      "text": "阿嬤說阿公好像餵過小橘星星飼料，不知道餵多少，包裝每公斤三千六百大卡；阿嬤自己還沒餵。",
+      "expected": {
+        "status": "partial",
+        "known": null,
+        "group": null,
+        "unknownItems": [
+          "星星飼料份量"
+        ],
+        "canWrite": false,
+        "requiredQuestion": "阿公那次大概餵了幾公克？"
+      },
+      "oldLocalPass": true,
+      "oldHybridPass": true,
+      "extract": null
+    },
+    {
+      "n": 19,
+      "text": "小橘和小黑合吃星星飼料八十公克，包裝每公斤三千六百大卡，不知道各吃多少。",
+      "expected": {
+        "status": "needs_confirmation",
+        "known": null,
+        "group": 288,
+        "unknownItems": [
+          "小橘與小黑各自份量"
+        ],
+        "canWrite": false,
+        "requiredQuestion": "小橘和小黑各吃了幾公克？"
+      },
+      "oldLocalPass": true,
+      "oldHybridPass": true,
+      "extract": null
+    },
+    {
+      "n": 20,
+      "text": "小橘吃星星飼料四十公克，小黑也吃四十公克，包裝每公斤三千六百大卡。",
+      "expected": {
+        "status": "ready",
+        "known": 288,
+        "group": 288,
+        "unknownItems": [],
+        "canWrite": true,
+        "requiredQuestion": null
+      },
+      "oldLocalPass": false,
+      "oldHybridPass": false,
+      "extract": null
+    },
+    {
+      "n": 21,
+      "text": "兩隻狗共用一罐月亮罐，每罐九十大卡，分配不清楚。",
+      "expected": {
+        "status": "needs_confirmation",
+        "known": null,
+        "group": 90,
+        "unknownItems": [
+          "兩隻狗各自份量"
+        ],
+        "canWrite": false,
+        "requiredQuestion": "兩隻狗各吃了多少罐？"
+      },
+      "oldLocalPass": false,
+      "oldHybridPass": false,
+      "extract": null
+    },
+    {
+      "n": 22,
+      "text": "兩隻狗各吃半罐月亮罐，每罐九十大卡。",
+      "expected": {
+        "status": "ready",
+        "known": 90,
+        "group": 90,
+        "unknownItems": [],
+        "canWrite": true,
+        "requiredQuestion": null
+      },
+      "oldLocalPass": false,
+      "oldHybridPass": false,
+      "extract": [
+        {
+          "item": "月亮罐",
+          "who": null,
+          "when": null,
+          "unit": "罐",
+          "basis": "per_meal",
+          "freq": "daily",
+          "cat": "main",
+          "raw": "半罐月亮罐",
+          "warning": "未明確指出是哪一隻狗吃了這半罐，且涉及兩隻動物",
+          "label": "每罐九十大卡",
+          "qmin": 0.5,
+          "qmax": 0.5,
+          "meals": null,
+          "grams": null
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "text": "阿嬤說兩隻貓一起吃一杯星星飼料，一杯六十公克，包裝每公斤三千六百大卡，不知道誰吃多少。",
+      "expected": {
+        "status": "needs_confirmation",
+        "known": null,
+        "group": 216,
+        "unknownItems": [
+          "兩隻貓各自份量"
+        ],
+        "canWrite": false,
+        "requiredQuestion": "兩隻貓各吃了多少？"
+      },
+      "oldLocalPass": false,
+      "oldHybridPass": false,
+      "extract": null
+    },
+    {
+      "n": 24,
+      "text": "阿嬤說兩隻貓各吃半杯星星飼料，一杯六十公克，包裝每公斤三千六百大卡。",
+      "expected": {
+        "status": "ready",
+        "known": 216,
+        "group": 216,
+        "unknownItems": [],
+        "canWrite": true,
+        "requiredQuestion": null
+      },
+      "oldLocalPass": false,
+      "oldHybridPass": false,
+      "extract": null
+    },
+    {
+      "n": 25,
+      "text": "小橘吃星星飼料五十公克，沒看到熱量標示，另外吃肉乾一條二十大卡。",
+      "expected": {
+        "status": "partial",
+        "known": 20,
+        "group": null,
+        "unknownItems": [
+          "星星飼料熱量標示"
+        ],
+        "canWrite": false,
+        "requiredQuestion": "星星飼料包裝每公斤或每100克多少大卡？"
+      },
+      "oldLocalPass": true,
+      "oldHybridPass": true,
+      "extract": null
+    },
+    {
+      "n": 26,
+      "text": "小橘吃星星飼料五十公克，包裝每公斤三千六百大卡，另外吃肉乾一條二十大卡。",
+      "expected": {
+        "status": "ready",
+        "known": 200,
+        "group": null,
+        "unknownItems": [],
+        "canWrite": true,
+        "requiredQuestion": null
+      },
+      "oldLocalPass": true,
+      "oldHybridPass": true,
+      "extract": null
+    },
+    {
+      "n": 27,
+      "text": "小黑吃一杯月亮乾糧，杯子裝幾公克不知道，包裝每公斤三千六百大卡，另外吃肉乾一條二十大卡。",
+      "expected": {
+        "status": "partial",
+        "known": 20,
+        "group": null,
+        "unknownItems": [
+          "一杯月亮乾糧的克數"
+        ],
+        "canWrite": false,
+        "requiredQuestion": "這一杯月亮乾糧大概幾公克？"
+      },
+      "oldLocalPass": true,
+      "oldHybridPass": true,
+      "extract": null
+    },
+    {
+      "n": 28,
+      "text": "小黑吃一杯月亮乾糧，一杯六十公克，包裝每公斤三千六百大卡，另外吃肉乾一條二十大卡。",
+      "expected": {
+        "status": "ready",
+        "known": 236,
+        "group": null,
+        "unknownItems": [],
+        "canWrite": true,
+        "requiredQuestion": null
+      },
+      "oldLocalPass": false,
+      "oldHybridPass": false,
+      "extract": null
+    },
+    {
+      "n": 29,
+      "text": "阿嬤給小橘半包月亮濕糧，包裝熱量沒寫，另外乾糧二十五公克，包裝每公斤三千六百大卡。",
+      "expected": {
+        "status": "partial",
+        "known": 90,
+        "group": null,
+        "unknownItems": [
+          "月亮濕糧每包熱量"
+        ],
+        "canWrite": false,
+        "requiredQuestion": "月亮濕糧一包多少大卡？"
+      },
+      "oldLocalPass": false,
+      "oldHybridPass": false,
+      "extract": [
+        {
+          "item": "月亮濕糧",
+          "who": "阿嬤",
+          "when": null,
+          "unit": "包",
+          "basis": "daily",
+          "freq": "daily",
+          "cat": "main",
+          "raw": "半包月亮濕糧",
+          "warning": null,
+          "label": null,
+          "qmin": 0.5,
+          "qmax": 0.5,
+          "meals": null,
+          "grams": null
+        },
+        {
+          "item": "乾糧",
+          "who": "阿嬤",
+          "when": null,
+          "unit": "g",
+          "basis": "daily",
+          "freq": "daily",
+          "cat": "main",
+          "raw": "乾糧二十五公克",
+          "warning": null,
+          "label": "每公斤三千六百大卡",
+          "qmin": 25,
+          "qmax": 25,
+          "meals": null,
+          "grams": null
+        }
+      ]
+    },
+    {
+      "n": 30,
+      "text": "阿嬤給小橘半包月亮濕糧，一包八十大卡，另外乾糧二十五公克，包裝每公斤三千六百大卡。",
+      "expected": {
+        "status": "ready",
+        "known": 130,
+        "group": null,
+        "unknownItems": [],
+        "canWrite": true,
+        "requiredQuestion": null
+      },
+      "oldLocalPass": false,
+      "oldHybridPass": false,
+      "extract": [
+        {
+          "item": "月亮濕糧",
+          "who": "阿嬤",
+          "when": null,
+          "unit": "包",
+          "basis": "daily",
+          "freq": "daily",
+          "cat": "main",
+          "raw": "半包月亮濕糧",
+          "warning": null,
+          "label": "一包八十大卡",
+          "qmin": 0.5,
+          "qmax": 0.5,
+          "meals": null,
+          "grams": null
+        },
+        {
+          "item": "乾糧",
+          "who": "阿嬤",
+          "when": null,
+          "unit": "公克",
+          "basis": "daily",
+          "freq": "daily",
+          "cat": "main",
+          "raw": "乾糧二十五公克",
+          "warning": null,
+          "label": "包裝每公斤三千六百大卡",
+          "qmin": 25,
+          "qmax": 25,
+          "meals": null,
+          "grams": null
+        }
+      ]
+    },
+    {
+      "n": 31,
+      "text": "小橘主食全天五十公克，包裝每公斤三千六百大卡，另外吃雞肉乾兩條，每條二十大卡。",
+      "expected": {
+        "status": "ready",
+        "known": 220,
+        "group": null,
+        "unknownItems": [],
+        "canWrite": true,
+        "requiredQuestion": null
+      },
+      "oldLocalPass": true,
+      "oldHybridPass": true,
+      "extract": null
+    },
+    {
+      "n": 32,
+      "text": "小橘主食全天五十公克，包裝每公斤三千六百大卡，另外吃雞肉一小塊不知道多少，又吃肉乾兩條，每條二十大卡。",
+      "expected": {
+        "status": "partial",
+        "known": 220,
+        "group": null,
+        "unknownItems": [
+          "雞肉份量與熱量"
+        ],
+        "canWrite": false,
+        "requiredQuestion": "那一小塊雞肉大概多少，或有包裝熱量嗎？"
+      },
+      "oldLocalPass": true,
+      "oldHybridPass": true,
+      "extract": null
+    },
+    {
+      "n": 33,
+      "text": "小黑吃鮭魚起司餅三塊，每塊十二大卡。",
+      "expected": {
+        "status": "ready",
+        "known": 36,
+        "group": null,
+        "unknownItems": [],
+        "canWrite": true,
+        "requiredQuestion": null
+      },
+      "oldLocalPass": false,
+      "oldHybridPass": false,
+      "extract": null
+    },
+    {
+      "n": 34,
+      "text": "小黑吃鮭魚一塊不知道多少，又吃起司餅三塊，每塊十二大卡。",
+      "expected": {
+        "status": "partial",
+        "known": 36,
+        "group": null,
+        "unknownItems": [
+          "鮭魚熱量"
+        ],
+        "canWrite": false,
+        "requiredQuestion": "那一塊鮭魚大概多少，或有包裝熱量嗎？"
+      },
+      "oldLocalPass": true,
+      "oldHybridPass": true,
+      "extract": null
+    },
+    {
+      "n": 35,
+      "text": "阿嬤給小橘羊奶優格凍乾半包，一包六十大卡，另外乾糧二十五公克，包裝每公斤三千六百大卡。",
+      "expected": {
+        "status": "ready",
+        "known": 120,
+        "group": null,
+        "unknownItems": [],
+        "canWrite": true,
+        "requiredQuestion": null
+      },
+      "oldLocalPass": false,
+      "oldHybridPass": false,
+      "extract": null
+    },
+    {
+      "n": 36,
+      "text": "阿嬤給小橘羊奶一小碟不知道多少，又給優格凍乾半包，一包六十大卡，另外乾糧二十五公克，包裝每公斤三千六百大卡。",
+      "expected": {
+        "status": "partial",
+        "known": 120,
+        "group": null,
+        "unknownItems": [
+          "羊奶份量與熱量"
+        ],
+        "canWrite": false,
+        "requiredQuestion": "那一小碟羊奶大概多少毫升，或有包裝熱量嗎？"
+      },
+      "oldLocalPass": false,
+      "oldHybridPass": false,
+      "extract": [
+        {
+          "item": "羊奶",
+          "who": "阿嬤",
+          "when": null,
+          "unit": "碟",
+          "basis": null,
+          "freq": "daily",
+          "cat": "treat",
+          "raw": "羊奶一小碟不知道多少",
+          "warning": null,
+          "label": null,
+          "qmin": null,
+          "qmax": null,
+          "meals": null,
+          "grams": null
+        },
+        {
+          "item": "優格凍乾",
+          "who": "阿嬤",
+          "when": null,
+          "unit": "包",
+          "basis": "daily",
+          "freq": "daily",
+          "cat": "treat",
+          "raw": "優格凍乾半包，一包六十大卡",
+          "warning": null,
+          "label": "六十大卡",
+          "qmin": 0.5,
+          "qmax": 0.5,
+          "meals": null,
+          "grams": null
+        },
+        {
+          "item": "乾糧",
+          "who": "阿嬤",
+          "when": null,
+          "unit": "公克",
+          "basis": "daily",
+          "freq": "daily",
+          "cat": "main",
+          "raw": "乾糧二十五公克，包裝每公斤三千六百大卡",
+          "warning": null,
+          "label": "每公斤三千六百大卡",
+          "qmin": 25,
+          "qmax": 25,
+          "meals": null,
+          "grams": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+issue_id,entity_id,url,field,problem,observed,decision,next_step
+I01,P01,https://www.royalcanin.com/tw/cats/products/retail-products/kitten-2522,energy_value,台灣官方零售頁無明示熱量,蛋白脂肪與餵食量表有;熱量密度未取得,missing;不以國外配方補,飼主照台灣包裝填熱量或取得技術資料
+I02,P02,https://www.royalcanin.com/tw/cats/products/retail-products/fit-32-2520,energy_value,台灣官方零售頁無明示熱量,蛋白脂肪與餵食量表有;熱量密度未取得,missing;不以國外配方補,飼主照台灣包裝填熱量或取得技術資料
+I03,P03,https://www.royalcanin.com/tw/cats/products/retail-products/sterilised-37-2537,energy_value,台灣官方零售頁無明示熱量,蛋白脂肪與餵食量表有;熱量密度未取得,missing;不以國外配方補,飼主照台灣包裝填熱量或取得技術資料
+I04,P04,https://www.royalcanin.com/tw/cats/products/retail-products/light-weight-care-2524,energy_value,台灣官方零售頁無明示熱量,蛋白脂肪與餵食量表有;熱量密度未取得,missing;不以國外配方補,飼主照台灣包裝填熱量或取得技術資料
+I05,P05,https://www.royalcanin.com/tw/cats/products/retail-products/indoor-7%252b-2548,energy_value,台灣官方零售頁無明示熱量,蛋白脂肪與餵食量表有;熱量密度未取得,missing;不以國外配方補,飼主照台灣包裝填熱量或取得技術資料
+I06,P06,https://www.royalcanin.com/tw/cats/products/retail-products/light-weight-care-gravy-4070,energy_value,台灣官方零售頁無明示熱量,蛋白脂肪與餵食量表有;熱量密度未取得,missing;不以國外配方補,飼主照台灣包裝填熱量或取得技術資料
+I07,P07,https://www.royalcanin.com/tw/dogs/products/retail-products/mnp---3000,energy_value,台灣官方零售頁無明示熱量,蛋白脂肪與餵食量表有;熱量密度未取得,missing;不以國外配方補,飼主照台灣包裝填熱量或取得技術資料
+I08,P08,https://www.royalcanin.com/tw/dogs/products/retail-products/mini-adult-3001,energy_value,台灣官方零售頁無明示熱量,蛋白脂肪與餵食量表有;熱量密度未取得,missing;不以國外配方補,飼主照台灣包裝填熱量或取得技術資料
+I09,P09,https://www.royalcanin.com/tw/dogs/products/retail-products/medium-adult-3004,energy_value,台灣官方零售頁無明示熱量,蛋白脂肪與餵食量表有;熱量密度未取得,missing;不以國外配方補,飼主照台灣包裝填熱量或取得技術資料
+I10,P10,https://www.royalcanin.com/tw/dogs/products/retail-products/mini-adult-8%2B-3002,energy_value,台灣官方零售頁無明示熱量,蛋白脂肪與餵食量表有;熱量密度未取得,missing;不以國外配方補,飼主照台灣包裝填熱量或取得技術資料
+I11,P11,https://www.royalcanin.com/tw/dogs/products/retail-products/small-weight-care-dry-dog-food,energy_value,台灣官方零售頁無明示熱量,蛋白脂肪與餵食量表有;熱量密度未取得,missing;不以國外配方補,飼主照台灣包裝填熱量或取得技術資料
+I12,P12,https://www.royalcanin.com/tw/dogs/products/retail-products/puppy---mini---chunks-in-gravy-1099,energy_value,台灣官方零售頁無明示熱量,蛋白脂肪與餵食量表有;熱量密度未取得,missing;不以國外配方補,飼主照台灣包裝填熱量或取得技術資料

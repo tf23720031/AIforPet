@@ -1,0 +1,886 @@
+[
+  {
+    "path": "00_先讀我.md",
+    "sha256": "4B70AC8ED4DA95D61E055F2F8FA45BA42C4FB0A2E87309B812AC6AF3501D2410"
+  },
+  {
+    "path": "TEST_RESULTS.txt",
+    "sha256": "239447EB17DB4C4487EA0D500EFFC2529F6140B9A7D70586EC548B007D79368F"
+  },
+  {
+    "path": "test.cjs",
+    "sha256": "99FC534AA9F7BA37753F69FBF3ED67DBF601ED9CAED07B4A9D6A7F29D876A761"
+  },
+  {
+    "path": "candidate/core_patch_v3/diff_patch_v1_to_v2.patch",
+    "sha256": "FFCBEB29D32CD859B72669CEAF2DC614C1CD8275A0C4CB95F29B94B7A8E5E548"
+  },
+  {
+    "path": "candidate/core_patch_v3/diff_patch_v2_to_v3.patch",
+    "sha256": "CBF8525483C9F76094F529C34A8862E8CB728BB4F89E2EFAF743F8F18D9FE793"
+  },
+  {
+    "path": "candidate/core_patch_v3/diff_v6_to_patch.patch",
+    "sha256": "382EC46C59E0CED74501F6558F8BDFEBC815048698DB193824756F37A3084D7C"
+  },
+  {
+    "path": "candidate/core_patch_v3/feeding_parser.js",
+    "sha256": "ABF2C5F0C48F6F01B32245A56ED787E2031536958F46E760268441A3C9390AB0"
+  },
+  {
+    "path": "candidate/core_patch_v3/holdout4_預期凍結.json",
+    "sha256": "56B819D0B28D9E89121FFB21B1EA02D80AAF0139F757AD54F9A80F5BACEE004E"
+  },
+  {
+    "path": "candidate/core_patch_v3/holdout5_預期凍結.json",
+    "sha256": "9ADF6A85916ACCF20D7443713E7D969DD5BC8AD2E0C1E543148A0E81A145BB7A"
+  },
+  {
+    "path": "candidate/core_patch_v3/README.md",
+    "sha256": "62FD1604AF085C8D1CD3D45B06779E586AB464B8883E03963B76BA0C34DF6F70"
+  },
+  {
+    "path": "candidate/core_patch_v3/review_core.js",
+    "sha256": "E5D1BFD5D470EFE288A080F923569C92F6F85E76E962FBEE0CC0D78845C4FD16"
+  },
+  {
+    "path": "candidate/core_patch_v3/results/acceptance.json",
+    "sha256": "F6A195FC2CCB40FEC1410D2230A77EA13CCD22FA9DCD4EBB7087EF82162F4D14"
+  },
+  {
+    "path": "candidate/core_patch_v3/results/baseline_v4.json",
+    "sha256": "548272B997DFA6074760AB4762EF0D43E24D6D2542AAA81D7AF22C5B316121F2"
+  },
+  {
+    "path": "candidate/core_patch_v3/results/core_patch.json",
+    "sha256": "1230E98696581ECA253412A77B0012C8EDB84A4E6A3BB6C7BA2F0E05CE3A7BE9"
+  },
+  {
+    "path": "candidate/core_patch_v3/results/failures.md",
+    "sha256": "35214201A869295CB6EF5DBFEED0795E567E1A4E8774024173F3758560A12020"
+  },
+  {
+    "path": "candidate/core_patch_v3/results/holdout.json",
+    "sha256": "9CDDBBC04A68A60C0CEC00A658D6D7E09800E341BE68D1F55088F1C6D9F0C2EC"
+  },
+  {
+    "path": "candidate/core_patch_v3/results/holdout2.json",
+    "sha256": "EA715A1FEA364827CC2B1722BCA4AC158B22A2EF9C68F8C7A916F71A0317F2DB"
+  },
+  {
+    "path": "candidate/core_patch_v3/results/holdout3.json",
+    "sha256": "CBF49F51DC863A6B90A7A8035FDFB3981307D42724D7CB2286B58BD79A984FAE"
+  },
+  {
+    "path": "candidate/core_patch_v3/results/holdout4.json",
+    "sha256": "A1F8B8FDCAB9641283CDB53E80D1DAE67ADA9BA1A678D3B2825680EC66815556"
+  },
+  {
+    "path": "candidate/core_patch_v3/results/holdout5.json",
+    "sha256": "9E72613916992463A9E5FD6A17DE3944AF1B6D792F41E3A451A8B815BE790C9B"
+  },
+  {
+    "path": "candidate/core_patch_v3/results/integration.json",
+    "sha256": "6C7702D62B3036DBC36E676AA05AEE4C5DC6BABE1536DA8F4C7FF9609653F6F1"
+  },
+  {
+    "path": "candidate/core_patch_v3/results/regression_v4.json",
+    "sha256": "C83225B94419C6DDE3BBB5F4784D69BA842F8167E5A54E6E5FCAE7C4A114965D"
+  },
+  {
+    "path": "candidate/core_patch_v3/results/regression_v5.json",
+    "sha256": "CBA3475DF797B233155D2505A9AF9027984C5D7F32BB5E8823DE7759B162D94E"
+  },
+  {
+    "path": "candidate/core_patch_v3/results/run_all_patch.json",
+    "sha256": "30B5718FE0D60AA92F3D206D57862419F8528951A95AAC242FB84E4F95F7AA6C"
+  },
+  {
+    "path": "candidate/core_patch_v3/results/test_log.txt",
+    "sha256": "DB84F2EB8F86A5494071AC0EACD73412C23922BC60E79CD9893433A2EFD665BC"
+  },
+  {
+    "path": "candidate/core_patch_v3/results/variants_each.json",
+    "sha256": "50C30F79B24F70A4C97AD48F6D73AA12B8D664421073C50B8DC896147FA7D9C1"
+  },
+  {
+    "path": "candidate/core_patch_v3/results/variants_v3.json",
+    "sha256": "CC0607AD0F044A5E5B7B45C62EA53EA072795BDC9A66C1C597D47AFA0064E7A2"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v1_舊/acceptance.json",
+    "sha256": "48C3818475E0468D3F1A32AF415CE673F3016998A95F3937075503EA218C33FE"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v1_舊/baseline_v4.json",
+    "sha256": "C188E78DB55D757991BE64A993809F9031C00FF7AF46CCB8D81073755A9734CA"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v1_舊/core_patch.json",
+    "sha256": "A5FCB814A97B6302F95356DD1E3B5AD08B2A036DBC0D189FBFD8E1BADEBD2E7C"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v1_舊/failures.md",
+    "sha256": "04541831918DDBF2265D669B864A6E925CC618224E2604D972399BA46ED76882"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v1_舊/holdout.json",
+    "sha256": "9CDDBBC04A68A60C0CEC00A658D6D7E09800E341BE68D1F55088F1C6D9F0C2EC"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v1_舊/holdout2.json",
+    "sha256": "EA715A1FEA364827CC2B1722BCA4AC158B22A2EF9C68F8C7A916F71A0317F2DB"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v1_舊/holdout3.json",
+    "sha256": "CBF49F51DC863A6B90A7A8035FDFB3981307D42724D7CB2286B58BD79A984FAE"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v1_舊/holdout4.json",
+    "sha256": "C737BFEEA4947A46344920C4138617BE1BABA7B642ADE704F953B85D035C09D7"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v1_舊/holdout5.json",
+    "sha256": "F5277158C7897916ADC36407122BECB853B8D05D007504FD3DEA1E9A336B77C1"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v1_舊/integration.json",
+    "sha256": "6C7702D62B3036DBC36E676AA05AEE4C5DC6BABE1536DA8F4C7FF9609653F6F1"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v1_舊/regression_v4.json",
+    "sha256": "CC3B08A93440FC16FF935FE5DBA5FECE9854541D619235210A24084B06B72E6B"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v1_舊/regression_v5.json",
+    "sha256": "2F71ED08497B1158CBD062AF7908FC2166F52F350B7DDEF0BF7370BCB6BFB50A"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v1_舊/run_all_patch.json",
+    "sha256": "B62DD85F15E6085FBD36A98A4363B6F7CC0F371D8736072D5920BB09EBD75F36"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v1_舊/test_log.txt",
+    "sha256": "BB6F39A5A8062E4D50F8319D0362561E2B0CCF6F7B5A5AE3D796207673054078"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v2_舊/acceptance.json",
+    "sha256": "43250879EF2B55295249A8630C5DFDBC37A0575A1A1FC350C989FDD548904CE9"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v2_舊/baseline_v4.json",
+    "sha256": "5613CDAB068817BAD52496CD490A1103AE1E7716A8167EC9937E53C579139B3D"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v2_舊/core_patch.json",
+    "sha256": "1230E98696581ECA253412A77B0012C8EDB84A4E6A3BB6C7BA2F0E05CE3A7BE9"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v2_舊/failures.md",
+    "sha256": "F7727C2AC8E436D7B048E76D89D4D88BF656C941D2EEAC1540B4AC4D67125CDD"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v2_舊/holdout.json",
+    "sha256": "9CDDBBC04A68A60C0CEC00A658D6D7E09800E341BE68D1F55088F1C6D9F0C2EC"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v2_舊/holdout2.json",
+    "sha256": "EA715A1FEA364827CC2B1722BCA4AC158B22A2EF9C68F8C7A916F71A0317F2DB"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v2_舊/holdout3.json",
+    "sha256": "CBF49F51DC863A6B90A7A8035FDFB3981307D42724D7CB2286B58BD79A984FAE"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v2_舊/holdout4.json",
+    "sha256": "D58554605755EA932307DE83E49EEB87371694794615E2E06B99131D3F01FBE2"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v2_舊/holdout5.json",
+    "sha256": "55D30E423EE0E2F8A903B4CD80BBB5613A2EF8A7596DDCB1F63D1E4186E8E75C"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v2_舊/integration.json",
+    "sha256": "6C7702D62B3036DBC36E676AA05AEE4C5DC6BABE1536DA8F4C7FF9609653F6F1"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v2_舊/regression_v4.json",
+    "sha256": "67941E16F2B6425FD82A1618F4FE4710A6945812A75F2A10FF60919EF905E1D1"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v2_舊/regression_v5.json",
+    "sha256": "290B27ADCB91623DD4B5FA1F527F03505621A94E1E930BB84C8220E0CC7F6E30"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v2_舊/run_all_patch.json",
+    "sha256": "ED7ABFF036462E26EC5D3AF68358529C9B84506A97ED450E8FCA2BEEC9C65E6E"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v2_舊/test_log.txt",
+    "sha256": "643D9E262354B9C420F730A7F290D7787D8EF9B678FE8BA23F48BB3633F8680D"
+  },
+  {
+    "path": "candidate/core_patch_v3/results_v2_舊/variants_each.json",
+    "sha256": "50C30F79B24F70A4C97AD48F6D73AA12B8D664421073C50B8DC896147FA7D9C1"
+  },
+  {
+    "path": "candidate/core_patch_v3/scripts/run_all.cjs",
+    "sha256": "DF2A3851344438010910C40BC061271106F4EBAEAF448579AE1759F352CDDAF0"
+  },
+  {
+    "path": "candidate/core_patch_v3/tests/acceptance13.test.js",
+    "sha256": "723B09BFD1AE1CB3DFD947C37AB6D072F51157D85DC52821B281AA47AA76DE8D"
+  },
+  {
+    "path": "candidate/core_patch_v3/tests/baseline_v4.test.js",
+    "sha256": "91DDA6C647F746A27F5FE2C2075BF85365C0241D3AF129A26BAECB56E7ED54B2"
+  },
+  {
+    "path": "candidate/core_patch_v3/tests/core_patch.test.cjs",
+    "sha256": "D0BF5AF97741998437BFE521EE0A77F63A094A4F11201ADF439A32E9FDAB04B2"
+  },
+  {
+    "path": "candidate/core_patch_v3/tests/data36.json",
+    "sha256": "CF039B1F59C41DEB9F3FA0F7D175F0F90FB5F8BEBB3388094F0172B415AC31F6"
+  },
+  {
+    "path": "candidate/core_patch_v3/tests/feeding_parser.integration.test.js",
+    "sha256": "7800701CB04736154C77E71B4AC4C5ADFFFD33D348997257704A038E49F2DDA4"
+  },
+  {
+    "path": "candidate/core_patch_v3/tests/frozen_original.test.js",
+    "sha256": "3D65968BFB982BC76F97F848080EAE9572D329B4CDBBC0775D48A4CE9303ABAB"
+  },
+  {
+    "path": "candidate/core_patch_v3/tests/half.test.cjs",
+    "sha256": "21FE7130E845715CBD5900DADDB6131A64D79865DC3BE428FD97AB93B1F60BD5"
+  },
+  {
+    "path": "candidate/core_patch_v3/tests/holdout.test.js",
+    "sha256": "BC9B325F47BC65A005EF60688A3D2105453BD3DE5E42C4927CEB8E1BE800E7A6"
+  },
+  {
+    "path": "candidate/core_patch_v3/tests/holdout2.test.js",
+    "sha256": "88EDF9BB57CFFE9CA6C79EBC15D7D0066383F38498476DC05C1540B604A2E117"
+  },
+  {
+    "path": "candidate/core_patch_v3/tests/holdout3.test.js",
+    "sha256": "AD5E5E361AE92D0B3CF8A601F5AB46CAC4B2B4C65BE66357419CB52459E67E3A"
+  },
+  {
+    "path": "candidate/core_patch_v3/tests/holdout4.test.js",
+    "sha256": "5E5045EAE323F31B175A71D7F5C04BAE18A6368C69DF44686B7301CADAE163F3"
+  },
+  {
+    "path": "candidate/core_patch_v3/tests/holdout5.test.js",
+    "sha256": "2C298EC66C57367DD7C728E94377BE175B62608FADCE4DA353657A56C75F2DFE"
+  },
+  {
+    "path": "candidate/core_patch_v3/tests/regression_half.test.js",
+    "sha256": "43AF5CD6ABB1D471A06BB7C9E939ECF15AE4CCFF993C538B8C5E493FBB30EC8A"
+  },
+  {
+    "path": "candidate/core_patch_v3/tests/regression_v3.test.js",
+    "sha256": "ECA7A600704C6F204FB32996E83AAD86447DF805CFC87C87E038307133A6C8AB"
+  },
+  {
+    "path": "candidate/core_patch_v3/tests/regression_v4.test.js",
+    "sha256": "DEAFF79EA453771FD27A40EEAD69797543304E0B45BE10C9A9944501F625F8F1"
+  },
+  {
+    "path": "candidate/core_patch_v3/tests/regression_v5.test.js",
+    "sha256": "466B1035072334C351ED8238016ACCF0FFA1440200DC346B357E7D1A801B1A9A"
+  },
+  {
+    "path": "candidate/core_patch_v3/tests/run_all_patch.cjs",
+    "sha256": "F59DEC10F918701021E6BD4B0D7670B9E49F6806E055AD8001EE7D763965C1E5"
+  },
+  {
+    "path": "candidate/core_patch_v3/tests/variants_each_expected.json",
+    "sha256": "FB39082C3E2FC5100788C670BED1A24B261F49A84D9278989F1FC840A75D3F9A"
+  },
+  {
+    "path": "candidate/core_patch_v3/tests/variants_each.test.cjs",
+    "sha256": "0D947F31FBAC4302419837E3DCE4BBB8E05B42DC3055B381D5AB14D5419E3DB8"
+  },
+  {
+    "path": "candidate/core_patch_v3/tests/variants_expected.json",
+    "sha256": "2A78711C1A15CAFC4A7737B50140106346A8258B78473F4A0536E2DC95C816D1"
+  },
+  {
+    "path": "candidate/core_patch_v3/tests/variants_v3_expected.json",
+    "sha256": "87E3ED5B68F407DB3DFC1E3B60B9BFEB0A9FFB9F0F8389389AE82C2B30C957C2"
+  },
+  {
+    "path": "candidate/core_patch_v3/tests/variants_v3.test.cjs",
+    "sha256": "311012B310E8B49BD056BFE1E82ACC4D0EA6593B8F37D7C77104A0D6C3032EDE"
+  },
+  {
+    "path": "outputs/01_Core_v4.md",
+    "sha256": "75B49F356F24ADB0090B7A31368F8E48AB3FCF3B4AC94D87EBFD32CFD2614041"
+  },
+  {
+    "path": "outputs/02_Muse_Blind.md",
+    "sha256": "A940A74607C0FC310AF687FB129332A9F5FE62BB57AFED2FFE6F48F4EFA46368"
+  },
+  {
+    "path": "outputs/小寶手帳_試走.md",
+    "sha256": "56B854000109A141E58E7D4402D20221EB08A2E1CFF4607703640103786D6483"
+  },
+  {
+    "path": "outputs/毛孩營養管家_參賽評估與改版建議.md",
+    "sha256": "B13BDE9B0E9CBF66C59DEF1128ECBAF29074D077345761ABB2A3F81B553B47B0"
+  },
+  {
+    "path": "outputs/牠吃對了嗎_AI家庭營養檢視提案.md",
+    "sha256": "0D0EB05C7C169EA43A1B703E68F55423959E20F3D1674E88BC0B555C88F1E030"
+  },
+  {
+    "path": "outputs/AI_觸發與候選合併修正.md",
+    "sha256": "C150168D07169BC44EA450B51D0A2F048C981347252595E5301FEEC6D943692A"
+  },
+  {
+    "path": "outputs/AIforPets_四大主題選題研究.md",
+    "sha256": "E08BBE775854BF6F86AE4ADF3B413250E3FB6B6401DF0C2DC780D9884A59CCB3"
+  },
+  {
+    "path": "outputs/AIforPets_資料集優先選題研究任務書.md",
+    "sha256": "ECDB9DB3FAD21D181DAE5FF6B93AFB2C8BC6C4AF8EC5ED132EEEBD21661DE232"
+  },
+  {
+    "path": "outputs/AIforPets_選題決策與驗證計畫.md",
+    "sha256": "707039D8A365F1D45896413AEC2A9E690698DB5B84D58F827C6AEB3BDDEE91C4"
+  },
+  {
+    "path": "outputs/AIforPets_V31_驗收報告.md",
+    "sha256": "34810AA249EBAA23BD43AC9A88051BC365DD4730D24D47DDDEA6550CF2E9F8C1"
+  },
+  {
+    "path": "outputs/AIforPets_V32_共用解析核心_給其他AI.md",
+    "sha256": "FB91CF2B306AD045F6FB154D7169936617D8210C56CACD95BB9DABB4BC8B3BF0"
+  },
+  {
+    "path": "outputs/core_patch_複驗補充.md",
+    "sha256": "8720694FBA42E7E1B068CE522B6F7E20DD022CDC5F91E06133472D6D5D5BEA88"
+  },
+  {
+    "path": "outputs/core_patch_v2_tests.txt",
+    "sha256": "946E72CB8D361231446C9CC7498D3FF4F9899D2D7A2A4599CED6F5380ABE3253"
+  },
+  {
+    "path": "outputs/Gemini_實驗交接與待蒐集資料.md",
+    "sha256": "3A40C645549553887E5ABDCD191F77B53F7BD56DF1B6F58AB5BC609416610AA0"
+  },
+  {
+    "path": "outputs/Gemini_V3_實測與交接.md",
+    "sha256": "EABC04D44D043DA77AAF01B58200956729EA96E39BB717D0D084F73D64ECDD45"
+  },
+  {
+    "path": "outputs/Gemini_v32_baseline.json",
+    "sha256": "F352AFA79308DB2FC58F86FF4A77908BAC7A93BB19BEB4FDB894A77778849A74"
+  },
+  {
+    "path": "outputs/Gemini_v32_live.json",
+    "sha256": "148F9B530E3733225F92276F612BB9C2EE49A51371366DC6FEE8E70AF2DBC280"
+  },
+  {
+    "path": "outputs/Gemini36_三方對照.md",
+    "sha256": "41F29AB5D83B7FFA66D4E374CA3D71D0B79FA8BAB2D3149FDE9FD9452D720D55"
+  },
+  {
+    "path": "outputs/Gemini36_v2_驗收.md",
+    "sha256": "0F2550B9F7253AD63830D118DC0CAEDDA977F8A7CCB398D8C656BE600ECA48A7"
+  },
+  {
+    "path": "outputs/gradeintro.md",
+    "sha256": "E510387B2688091B832084BBB3232359A9282FAB550631E1AD72572BAFE5D4D4"
+  },
+  {
+    "path": "outputs/LINE_小寶手帳_離線體驗.html",
+    "sha256": "16F1804C07FA1AEA8217589FE93DD6891E4C8A8060A7C90C7551DF8DCABF41D7"
+  },
+  {
+    "path": "outputs/LINE_互動與儲存交接.md",
+    "sha256": "5C992274A175120B97AECC7E1BC47A917C8FAB951F4215AB1E09C21F7888113C"
+  },
+  {
+    "path": "outputs/LINE_UI20.png",
+    "sha256": "4A2FFAAD806426B648CF32D4B153D862800C11599FED352982C9CA4DF399CAC2"
+  },
+  {
+    "path": "outputs/V3_12cases_inputs.json",
+    "sha256": "5EE4D65360F20BE2B8108B1D200764A229E24A13B40E32CF64EA3E8C707F88C3"
+  },
+  {
+    "path": "outputs/V31_results.json",
+    "sha256": "DE06D2A6AFBCFCA904C2944FB4981798B0331DF3544ABF8FF21BD91E60E6272B"
+  },
+  {
+    "path": "outputs/V32_複驗與修正單.md",
+    "sha256": "F6E6BA1086F19DF2974C461C3CB9B618C296CEBD44E0862EC56E4F182C16943C"
+  },
+  {
+    "path": "outputs/V32_v2_複驗與修正.md",
+    "sha256": "BF82FA31AE3F7F00C58C11F4A8E4BB2A78FB8099797FE670B9A1E55C320C60F1"
+  },
+  {
+    "path": "outputs/V4_複驗與V5修正單.md",
+    "sha256": "8958C724E70C20BC387EEDAA6FFB7D9FB9E8502A7CE5DEFD4262F83A9C9CD8E6"
+  },
+  {
+    "path": "outputs/V5_凍結前修正.md",
+    "sha256": "EB248F346909530A2476125A051A7850FF71734ABA628A651F1D3EFA39479DC7"
+  },
+  {
+    "path": "outputs/V6_逐題核對.md",
+    "sha256": "FC6A8AF7A99E00867D287A0138F8E63E2BB6FA62B9A59FCB0FCDBBD88B7FA9E2"
+  },
+  {
+    "path": "outputs/V6_答案與預測.json",
+    "sha256": "C3B33B3F0B32A1B0DD932999E58799056DA422BF79484F3C3D651AB59E84D726"
+  },
+  {
+    "path": "outputs/LINE_8days/00_八天分工.md",
+    "sha256": "2516472219BD26DDBCBDF4721AFA5B2D3D615A6EA3350BBF02497726B6020B00"
+  },
+  {
+    "path": "outputs/LINE_8days/01_給介面AI_先做可點雛形.md",
+    "sha256": "50DD0678755887D0A133EEE877B9DAD4529AF7E8F92E934D362644E9B2B688B6"
+  },
+  {
+    "path": "outputs/LINE_8days/02_給美術AI_四格選單.md",
+    "sha256": "CAF7EE8A14F5C5AF3CF308C0DE06B1148999B5F10B4FCA46C2732233240370E6"
+  },
+  {
+    "path": "outputs/LINE_8days/03_給核心AI_修正與回歸.md",
+    "sha256": "C9F80269FDA48A5943B9B53CF4ECAF940116FCE2364F1143C6A2C0BC75B144F3"
+  },
+  {
+    "path": "outputs/LINE_8days/sample.json",
+    "sha256": "EF7FCFC1EDA0D2557B005B9FE3F205455D50CB5DD6DED184681FCB5DA7ACBB92"
+  },
+  {
+    "path": "outputs/Muse_AI/Muse_AI_一次交辦.md",
+    "sha256": "54E74AA0375A4E34E1229966DA44E0F94340657C279A89350225669AAE612E8C"
+  },
+  {
+    "path": "outputs/Muse_AI/templates/alternatives.csv",
+    "sha256": "E0686E7227C9219EC305B3F10CDCC5D9C921959078DB5C8B73F2A60A47806BDD"
+  },
+  {
+    "path": "outputs/Muse_AI/templates/evidence.csv",
+    "sha256": "450A240C592DD1FC50FC75A2A6DC85AE2474593A9CC746B0EAD41B7F75C55DD7"
+  },
+  {
+    "path": "outputs/Muse_AI/templates/guides.csv",
+    "sha256": "FA592C2D9FB592EBBEBCE27519954156EB3A430C179375ADC6343D1E1997E1AC"
+  },
+  {
+    "path": "outputs/Muse_AI/templates/issues.csv",
+    "sha256": "03A1CCB903990E22771A861D47176A4F24545D6409B6AA576318E95C28EB36A8"
+  },
+  {
+    "path": "outputs/Muse_AI/templates/line_qa.csv",
+    "sha256": "5ED544B9EFE0B7550EB31E3448871F0D9ACDB2AC102E8589514585CA2386B19A"
+  },
+  {
+    "path": "outputs/Muse_AI/templates/products.csv",
+    "sha256": "F5D37BEA0D97CAD8698B99DE3F50C1F372C17483798D1A969DD17A7A19DEBFF6"
+  },
+  {
+    "path": "outputs/Muse_AI/templates/run_log.csv",
+    "sha256": "43A5A4421858513BED4175D1DDE1937B40AF6942B2EC58B16E4D615691C0F6AC"
+  },
+  {
+    "path": "outputs/Muse_AI/templates/sources.csv",
+    "sha256": "7C304705757A6ACC908A1DB9C83F13C3C27ED86E6F7292307B3C46A9FE87BC99"
+  },
+  {
+    "path": "reference/muse8/alternatives_summary.md",
+    "sha256": "09C200653283E7B7EDD2F29E9404AAF7A23D71E329BBFC5E5389B910DC63ACC2"
+  },
+  {
+    "path": "reference/muse8/alternatives.csv",
+    "sha256": "0981E008480263DBDDD248D1AE9D4FBDAC1DB7C9C4995508AFBCBEC26B25B2A9"
+  },
+  {
+    "path": "reference/muse8/contest.md",
+    "sha256": "78E2A75076F094F4BA2FF0446989A3231C6837708C7E3FB9C1FD5E077576BABE"
+  },
+  {
+    "path": "reference/muse8/evidence.csv",
+    "sha256": "20E24951FA9463A5C0185AEC66A05E9BADB519C9013FCF510C1C282CB6EED0B2"
+  },
+  {
+    "path": "reference/muse8/guides.csv",
+    "sha256": "7E0FDD5EF800C5CD364EC41166BA2900B991409D0E984D34C0B5454B8CBF8E54"
+  },
+  {
+    "path": "reference/muse8/issues.csv",
+    "sha256": "5060314DE1C7F9BA57FDD418CD08FD990F74845B60327B94A54F424A92F54AE5"
+  },
+  {
+    "path": "reference/muse8/line_qa.csv",
+    "sha256": "E8A1B9069EA2C720A0226BC930611D8C561AC0414E5F95699EA5F8C9BE1153AE"
+  },
+  {
+    "path": "reference/muse8/lookup.json",
+    "sha256": "C25B9695B6FF0BCCEB46D1551E3035E7796D73802740DCF64431F1C27EE99B71"
+  },
+  {
+    "path": "reference/muse8/products.csv",
+    "sha256": "B81CCE3B4E4E6836542A8873AA5449180B4A59B1D4EE35DA9FC0383B56660CCE"
+  },
+  {
+    "path": "reference/muse8/qa.md",
+    "sha256": "C400EF14EDE9A8B62B6D28A4DDCDC413F8C03CAB4C2FBD9BB7ED2E9781300368"
+  },
+  {
+    "path": "reference/muse8/README.md",
+    "sha256": "E79CA683B6B2E2DA9253ABBC686B85B224749D0186B37ECCFD9A814F50FD4647"
+  },
+  {
+    "path": "reference/muse8/run_log.csv",
+    "sha256": "E0560413E79519DD133CFFB6025045607E1713401F1B2B95BC1E42E0564FCF73"
+  },
+  {
+    "path": "reference/muse8/slides.md",
+    "sha256": "3A2E0A7E9C02B5E137A54D6E1BC1DB174B02E322B6B0AE4A4C5F5C4EE2DA39FD"
+  },
+  {
+    "path": "reference/muse8/sources.csv",
+    "sha256": "1B65D37241860BF25FADCCCF883C200BBF2B54ED79131710E302E32E25071CBF"
+  },
+  {
+    "path": "reference/muse8/summary.md",
+    "sha256": "08FD9F96FFBAA8D1BCD7A9345F43BFEE668AD07BE259831B39758DE4C700041B"
+  },
+  {
+    "path": "reference/muse8/blind/inputs.jsonl",
+    "sha256": "33074CCFD01164538203751958DE5A7A50E6B75913B008D90F32B3360D5FE251"
+  },
+  {
+    "path": "reference/muse8/scripts/validate.py",
+    "sha256": "AE1DD4F9C4AC70A9DAF96B919451FE5FB9F8D66FA1A198358CE7041221112312"
+  },
+  {
+    "path": "results/v2/core_patch.json",
+    "sha256": "1230E98696581ECA253412A77B0012C8EDB84A4E6A3BB6C7BA2F0E05CE3A7BE9"
+  },
+  {
+    "path": "results/v2/extra.cjs",
+    "sha256": "359C9003FD0356483808E89888F4F1F7B15F6032F93CDE9BF318AD440E0051CE"
+  },
+  {
+    "path": "results/v2/extra.json",
+    "sha256": "0DC5F891EA7139166BC6B51240A8A5C198819A5987DED329D1BC969474FC9C58"
+  },
+  {
+    "path": "results/v2/feeding_parser.js",
+    "sha256": "FEB12E526E81BD7D8B6BB42B84BA0A9CA5263795C3351DEA4A492BC0976D427C"
+  },
+  {
+    "path": "results/v2/Gemini36_v2_驗收.md",
+    "sha256": "0F2550B9F7253AD63830D118DC0CAEDDA977F8A7CCB398D8C656BE600ECA48A7"
+  },
+  {
+    "path": "results/v2/inputs.jsonl",
+    "sha256": "33074CCFD01164538203751958DE5A7A50E6B75913B008D90F32B3360D5FE251"
+  },
+  {
+    "path": "results/v2/new.jsonl",
+    "sha256": "F31B60C12F9539753AC0FC71BB68D99A2A75BA0A31FD8ED3844EBE3CD1409337"
+  },
+  {
+    "path": "results/v2/report.cjs",
+    "sha256": "9C5155B1F86251F9FF5BB446ED9EC7C757AC6CA94FF0176D5BE992C7D4664E0D"
+  },
+  {
+    "path": "results/v2/review_core.js",
+    "sha256": "F849914DAD6FFE8675308353883BB7F875B6FBC388064C48BF5B42306FE1980D"
+  },
+  {
+    "path": "results/v2/rows.json",
+    "sha256": "C28CCD9846DC8373A47B07A882E530680B2C711048FE645A83E280336E1D5594"
+  },
+  {
+    "path": "results/v2/rubric36.md",
+    "sha256": "8A46C8BD470F70F8AD31EA7AEFC5AC4EB50F404EC5A116EB282BBCA40E025E8A"
+  },
+  {
+    "path": "results/v2/scores.json",
+    "sha256": "B5B981A5B02FBFCE75BAB87CE410287E2596904DD115A145D92A5B8E30DF6865"
+  },
+  {
+    "path": "results/V6/details36.json",
+    "sha256": "31B321685995EBBEC179740846E0BA8181DA4BEF9E09B6DB48022F4B96EB6BA2"
+  },
+  {
+    "path": "results/V6/feeding_parser.js",
+    "sha256": "43B27956EB6CD90A495A6980204B70841042C04136E46030E9DD7E59FAE90CCC"
+  },
+  {
+    "path": "results/V6/freeze.csv",
+    "sha256": "3C9CBA750AA5F66AD78DD3E800B535FF8747FBEFFE02D18F4178F3C452F0D29D"
+  },
+  {
+    "path": "results/V6/Gemini36_三方對照.md",
+    "sha256": "41F29AB5D83B7FFA66D4E374CA3D71D0B79FA8BAB2D3149FDE9FD9452D720D55"
+  },
+  {
+    "path": "results/V6/inputs.jsonl",
+    "sha256": "33074CCFD01164538203751958DE5A7A50E6B75913B008D90F32B3360D5FE251"
+  },
+  {
+    "path": "results/V6/inspect36.cjs",
+    "sha256": "60E537DC40A81B30FAA1FBF0B6BE357458BE6762A3BA780ED27415397443DCC4"
+  },
+  {
+    "path": "results/V6/live36.cjs",
+    "sha256": "8E268EC9C0E3B46A1D28EB493D7CD66598B59B26582EFEB73AC9E9F363F91CE9"
+  },
+  {
+    "path": "results/V6/notes36.md",
+    "sha256": "C36434DEB04EBE5DEE0C10CA1A6A4767910792113D47AAA2A28B2A60F3AD0E3D"
+  },
+  {
+    "path": "results/V6/predictions_hash.csv",
+    "sha256": "9FDA77926B691445B298E6DD36DB4BD5FDA7734EBD76E97FCD30B6C4694D0DA0"
+  },
+  {
+    "path": "results/V6/predictions.json",
+    "sha256": "7D6F6F62401475ED5652DA17E1A2524DC878BA0417D1BFB30DAC60292203DBA9"
+  },
+  {
+    "path": "results/V6/report36.cjs",
+    "sha256": "D0E4759EE87BF85E6C0866EDE559630B9A3715558FD97A3B28267499B57E9729"
+  },
+  {
+    "path": "results/V6/review_core.js",
+    "sha256": "7D4FB65907C84F630DCC00E332C36DEDDB51003FE7801D462EDD4DB174079D10"
+  },
+  {
+    "path": "results/V6/rubric36.md",
+    "sha256": "8A46C8BD470F70F8AD31EA7AEFC5AC4EB50F404EC5A116EB282BBCA40E025E8A"
+  },
+  {
+    "path": "results/V6/trials36.jsonl",
+    "sha256": "586F5D0F8E153EC411F270080E154D708F70EBDC16AB0F411A982FBB4CEB07F3"
+  },
+  {
+    "path": "results/V6/V6_答案與預測.json",
+    "sha256": "C3B33B3F0B32A1B0DD932999E58799056DA422BF79484F3C3D651AB59E84D726"
+  },
+  {
+    "path": "work/draw20.ps1",
+    "sha256": "D6ACBBC2C9936AFB028C55B2DBDD7CBB2AFCB13413E45A082C9AEFD9987A697D"
+  },
+  {
+    "path": "work/familyWalkTest.cjs",
+    "sha256": "3D8FAF76AAA94D420355C2A9BB0A9860D85C895B0AB0A2774B059117121F2258"
+  },
+  {
+    "path": "work/lineWalkTest.cjs",
+    "sha256": "AE183085B097A5E7E294A35ACDC0EAE49DF8CD4ADF3BCAD4240F0F628563A76A"
+  },
+  {
+    "path": "work/linktest.cjs",
+    "sha256": "17AC7C1A64F6EE4F60E3FA05726C5F845B3B028DE436B11BF71E933091228F7B"
+  },
+  {
+    "path": "work/mediaWalk.cjs",
+    "sha256": "E3E077B5C7998859F8A59F49C5AE7ABD0C14D2A932E24C0FD18A6542D878F905"
+  },
+  {
+    "path": "work/signed20.cjs",
+    "sha256": "2F48B196764F08590052008728EBBA92E2055D0B09B3FBA2EFCAE04261DE4965"
+  },
+  {
+    "path": "work/sync-test.cjs",
+    "sha256": "C9418EA8D8947ECBA0EECC3C31301109F862C789C783BCCA574B0F992BC0B77D"
+  },
+  {
+    "path": "work/testWalk.cjs",
+    "sha256": "6644CA0BB682B2194B1C820141C845BF56015433943D684C661B1FB1C73E30F5"
+  },
+  {
+    "path": "work/uiWalkTest.cjs",
+    "sha256": "DE2F6D78AD9F5CDB94EAF9078966C0D020DF2135D95ACAED11D2A4F9C2B28F81"
+  },
+  {
+    "path": "work/01_UI/index.html",
+    "sha256": "54058CCE7BA15ACD8583115B46C5F1EDB1CF064BE3ACCA759778A065801835B5"
+  },
+  {
+    "path": "work/01_UI/preview.html",
+    "sha256": "223BE4F06A93D9854805931A63FC78F50720890BE7698B82D981B4F202DB7D75"
+  },
+  {
+    "path": "work/01_UI/README.md",
+    "sha256": "EDC2A9BA5E562E821F9CA7D5CAC79A31B2800E4AA3A7FDC399DBA11A80D33844"
+  },
+  {
+    "path": "work/01_UI/test-results.md",
+    "sha256": "1E34FA16C65C4877F4A132C5A40EE0987807D5313A596EB0BB1075CDEA9BB3C2"
+  },
+  {
+    "path": "work/02_Art/files/areas.json",
+    "sha256": "D3676204569AE64C9EB62F8B8E686DBBB50F2BE1D977E3BB5772008BCF15F66A"
+  },
+  {
+    "path": "work/02_Art/files/meal.png",
+    "sha256": "11E6A1455DA9ECC8F10FF9014F02B631A9C255EB9CD60BCDD2A823696A89C1BC"
+  },
+  {
+    "path": "work/02_Art/files/meal.svg",
+    "sha256": "5C58C55108E748F223B3590390DAF975C329745922517A14F14E61A832560DDA"
+  },
+  {
+    "path": "work/02_Art/files/menu-360.png",
+    "sha256": "194D4F97E4188897993FA230A2208D9CFBC70CE256F51DDC8819C42D53F7E417"
+  },
+  {
+    "path": "work/02_Art/files/menu.png",
+    "sha256": "5365E46467B677BE410D61353FA714D3205203BA07491A1F454C646967E7E8A6"
+  },
+  {
+    "path": "work/02_Art/files/menu.svg",
+    "sha256": "35B41D4337B4FCED0CB902F58E26410B9D5ADC405DDE3BB9051DD7486A1A784C"
+  },
+  {
+    "path": "work/02_Art/files/README.md",
+    "sha256": "D7483D868AFD432DA1EA2C2BDC1237B96AAA845E92B1B9034EB7F117A1BEE594"
+  },
+  {
+    "path": "work/02_Art/files/saved.png",
+    "sha256": "2D2743E5E051CFE4F4CFB42B9401A2B936E59340859983307795CB16F7A4B03E"
+  },
+  {
+    "path": "work/02_Art/files/saved.svg",
+    "sha256": "2A2965161144A80D091FDF4ABD6011F3ED03516A21863A683518AA5E522AA3CE"
+  },
+  {
+    "path": "work/02_Art/files/snack.png",
+    "sha256": "F642ECFF80144C34FF0145869326030E05B92FCE81EA633B5C55ACF10780A329"
+  },
+  {
+    "path": "work/02_Art/files/snack.svg",
+    "sha256": "6189684B54C92EC57184FDF783041729FBC9A07EDE4730D2558DC76E2D4809E6"
+  },
+  {
+    "path": "work/02_Art/files/today.png",
+    "sha256": "CE27A093984C62CAD39CF8A7C0E7BB8096D6C489F5AAF5F834F083C928A293C1"
+  },
+  {
+    "path": "work/02_Art/files/today.svg",
+    "sha256": "883590E2EE2D46EF2F31CF70821C93F07F55855D99B221BFC340912181B000EA"
+  },
+  {
+    "path": "work/02_Art/files/undo.png",
+    "sha256": "63A3EBCBB764E1602422D6442B15A26AB7218CA5EAD6717063E09D29434E18CC"
+  },
+  {
+    "path": "work/02_Art/files/undo.svg",
+    "sha256": "F6B8B770CB7B89E632B9D035ABA06899DA49C63C8A83F26787B37D8A248B3274"
+  },
+  {
+    "path": "work/02_Art/files/welcome.png",
+    "sha256": "D59D38F513B8EDD842E64A8F57C0573662C28B16A266427D093CE1ABACAF0ED0"
+  },
+  {
+    "path": "work/02_Art/files/welcome.svg",
+    "sha256": "68B450E40BDF7E1183D62C98CB3ECD6B31E8626E76D44EAA1A442D7B9F8A9363"
+  },
+  {
+    "path": "work/site/.gitignore",
+    "sha256": "853BDB9E4C430BB46F05289D0D2C37D6B99128F78AB80D4FA929C50AF733BE90"
+  },
+  {
+    "path": "work/site/activities.js",
+    "sha256": "D8ADCA972B08E579A6C7A24D75B8EE5E6B73C1606E855F8E9E10D3EE01D67753"
+  },
+  {
+    "path": "work/site/bench.js",
+    "sha256": "69780E16917CEED91B2C1F4F35A8E7AC9FFB054B2FC787E7CCC2B40E7EF0BCE6"
+  },
+  {
+    "path": "work/site/diary20.png",
+    "sha256": "AE9D88A0558C4759988396B3FDE4002E13C3D77E1C0A0870A322D0EA36EF9FF0"
+  },
+  {
+    "path": "work/site/family.html",
+    "sha256": "0E3C78E9CFC2FB692D38B8E2FF42F9AAF1778375BF34D550D3F3C12051873C6E"
+  },
+  {
+    "path": "work/site/family.js",
+    "sha256": "3706F1F535DCAF74FDAE9282B728D5A58551286EA6E11A0AE5B192416F3D291C"
+  },
+  {
+    "path": "work/site/home20.png",
+    "sha256": "BB0740EF2DD9B785F85A208C7587940F4DA3DFFC179DBF583255C932C13BB2BA"
+  },
+  {
+    "path": "work/site/index.html",
+    "sha256": "A1472B787A3C7E90CEAFE5D4187CA3BF8A06E2BDD780C40C4B9C776B9BBD7482"
+  },
+  {
+    "path": "work/site/meal.png",
+    "sha256": "11E6A1455DA9ECC8F10FF9014F02B631A9C255EB9CD60BCDD2A823696A89C1BC"
+  },
+  {
+    "path": "work/site/menu.png",
+    "sha256": "14E56CE234A7CF583BB903E09A706C187408581D1042E8940390802DF5F1B43E"
+  },
+  {
+    "path": "work/site/package-lock.json",
+    "sha256": "C85EDBD8FBD08779821A07C01FB86D1A91A9F7D7391C412A5A7381D03CCB2498"
+  },
+  {
+    "path": "work/site/package.json",
+    "sha256": "E16A6357E56DD8033887FB198B5B7B205746A9211218C9855831E73873A38B13"
+  },
+  {
+    "path": "work/site/README.md",
+    "sha256": "BB0A57C6E2AB6A6AC7C4197E71028C63F2B5123B6319276A255D3F5FC5C4D6F2"
+  },
+  {
+    "path": "work/site/review31.js",
+    "sha256": "D1087D20D773C2821BD11B2AE5E37D38A72C70479F7D6A2393EFF97BD3A6C271"
+  },
+  {
+    "path": "work/site/saved.png",
+    "sha256": "73CC6271BB416DCF8B98A9935BB45C4401D83C9F933636010B5E57EA78F0BB65"
+  },
+  {
+    "path": "work/site/snack.png",
+    "sha256": "F642ECFF80144C34FF0145869326030E05B92FCE81EA633B5C55ACF10780A329"
+  },
+  {
+    "path": "work/site/today.png",
+    "sha256": "CE27A093984C62CAD39CF8A7C0E7BB8096D6C489F5AAF5F834F083C928A293C1"
+  },
+  {
+    "path": "work/site/walk-init.js",
+    "sha256": "1029B263AABBFE414FB0A9E93CF811308FB3B9730800EB604C656C79BB947F26"
+  },
+  {
+    "path": "work/site/walk.html",
+    "sha256": "F854FE5DEB3D6B63D274C9085698B7334BF05A61C9A47349FD0A037CCC68F2AE"
+  },
+  {
+    "path": "work/site/walk.js",
+    "sha256": "7CB512C2EC35777A5E628525F376705BAB5C00DC572E56CAE1F38DD562C64463"
+  },
+  {
+    "path": "work/site/welcome.png",
+    "sha256": "E203DEBC067330D869B40CAB66AAC977D2DF1094B7061D637952A0912F40283C"
+  },
+  {
+    "path": "work/site/api/line.js",
+    "sha256": "D96D7575818BF8F2D9AC87510396F7C844CB4C176114ADF9FE042D9E2E734FAA"
+  },
+  {
+    "path": "work/site/api/parse.js",
+    "sha256": "1EA0072465CC7CEDF41A236FB5401EAF0647A283594FA525178D5F4B1C1DA3B7"
+  }
+]

@@ -1,0 +1,19 @@
+source_id,url,publisher,title,market,published_date,accessed_at,locator,method,rights
+S00,https://www.royalcanin.com/robots.txt,Royal Canin,robots.txt,global,,2026-12-21T00:59:25+08:00,User-Agent * Disallow清單;產品路徑未列禁,人工讀取(browser.open),僅內部核驗
+S01,https://www.royalcanin.com/tw/cats/products/retail-products/kitten-2522,Royal Canin Taiwan,幼貓專用乾糧,TW,,2026-12-20T00:00:00+08:00,營養成分分析與建議餵食量表;未見kcal/代謝能量,既有彙編人工逐頁查核(2026-12-20),授權未明僅內部核驗
+S02,https://www.royalcanin.com/tw/cats/products/retail-products/fit-32-2520,Royal Canin Taiwan,理想體態成貓專用乾糧,TW,,2026-12-20T00:00:00+08:00,營養成分分析與建議餵食量表;未見kcal/代謝能量,既有彙編人工逐頁查核(2026-12-20),授權未明僅內部核驗
+S03,https://www.royalcanin.com/tw/cats/products/retail-products/sterilised-37-2537,Royal Canin Taiwan,絕育成貓專用乾糧,TW,,2026-12-20T00:00:00+08:00,營養成分分析與建議餵食量表;未見kcal/代謝能量,既有彙編人工逐頁查核(2026-12-20),授權未明僅內部核驗
+S04,https://www.royalcanin.com/tw/cats/products/retail-products/light-weight-care-2524,Royal Canin Taiwan,體重控制成貓專用乾糧,TW,,2026-12-20T00:00:00+08:00,營養成分分析與建議餵食量表;未見kcal/代謝能量,既有彙編人工逐頁查核(2026-12-20),授權未明僅內部核驗
+S05,https://www.royalcanin.com/tw/cats/products/retail-products/indoor-7%252b-2548,Royal Canin Taiwan,室內熟齡貓專用乾糧,TW,,2026-12-20T00:00:00+08:00,營養成分分析與建議餵食量表;未見kcal/代謝能量,既有彙編人工逐頁查核(2026-12-20),授權未明僅內部核驗
+S06,https://www.royalcanin.com/tw/cats/products/retail-products/light-weight-care-gravy-4070,Royal Canin Taiwan,體重控制貓主食濕糧,TW,,2026-12-20T00:00:00+08:00,營養成分分析與建議餵食量表;未見kcal/代謝能量,既有彙編人工逐頁查核(2026-12-20),授權未明僅內部核驗
+S07,https://www.royalcanin.com/tw/dogs/products/retail-products/mnp---3000,Royal Canin Taiwan,小型幼犬專用乾糧,TW,,2026-12-20T00:00:00+08:00,營養成分分析與建議餵食量表;未見kcal/代謝能量,既有彙編人工逐頁查核(2026-12-20),授權未明僅內部核驗
+S08,https://www.royalcanin.com/tw/dogs/products/retail-products/mini-adult-3001,Royal Canin Taiwan,小型成犬專用乾糧,TW,,2026-12-20T00:00:00+08:00,營養成分分析與建議餵食量表;未見kcal/代謝能量,既有彙編人工逐頁查核(2026-12-20),授權未明僅內部核驗
+S09,https://www.royalcanin.com/tw/dogs/products/retail-products/medium-adult-3004,Royal Canin Taiwan,中型成犬專用乾糧,TW,,2026-12-20T00:00:00+08:00,營養成分分析與建議餵食量表;未見kcal/代謝能量,既有彙編人工逐頁查核(2026-12-20),授權未明僅內部核驗
+S10,https://www.royalcanin.com/tw/dogs/products/retail-products/mini-adult-8%2B-3002,Royal Canin Taiwan,小型熟齡犬8+專用乾糧,TW,,2026-12-20T00:00:00+08:00,營養成分分析與建議餵食量表;未見kcal/代謝能量,既有彙編人工逐頁查核(2026-12-20),授權未明僅內部核驗
+S11,https://www.royalcanin.com/tw/dogs/products/retail-products/small-weight-care-dry-dog-food,Royal Canin Taiwan,體重控制小型成犬專用乾糧,TW,,2026-12-20T00:00:00+08:00,營養成分分析與建議餵食量表;未見kcal/代謝能量,既有彙編人工逐頁查核(2026-12-20),授權未明僅內部核驗
+S12,https://www.royalcanin.com/tw/dogs/products/retail-products/puppy---mini---chunks-in-gravy-1099,Royal Canin Taiwan,小型幼犬主食濕糧,TW,,2026-12-20T00:00:00+08:00,營養成分分析與建議餵食量表;未見kcal/代謝能量,既有彙編人工逐頁查核(2026-12-20),授權未明僅內部核驗
+S20,https://pmc.ncbi.nlm.nih.gov/articles/PMC6902066/,Veterinary Record/PMC,Dog owner measuring accuracy,Canada,2019,2026-12-21T00:59:25+08:00,摘要/彙編定位,人工讀取/既有彙編,僅引用事實與來源索引
+S21,https://www.nownews.com/news/5609652,PFI via NOWnews,台灣犬貓肥胖調查轉述,TW,2020,2026-12-21T00:59:25+08:00,摘要/彙編定位,人工讀取/既有彙編,僅引用事實與來源索引
+S22,https://animal.moa.gov.tw/Frontend/News/Detail/N0000000002294,農業部,2025家犬家貓推估,TW,2026,2026-12-21T00:59:25+08:00,摘要/彙編定位,人工讀取/既有彙編,僅引用事實與來源索引
+S23,https://pubmed.ncbi.nlm.nih.gov/19766333/,PubMed Bland et al,澳洲飼主零食與過重關聯,Australia,2009,2026-12-21T00:59:25+08:00,摘要/彙編定位,人工讀取/既有彙編,僅引用事實與來源索引
+S24,https://contest.bhuntr.com/tw/AIforPets/,獎金獵人/法國皇家,AI for Pets活動頁,TW,2026,2026-12-21T00:59:25+08:00,摘要/彙編定位,人工讀取/既有彙編,僅引用事實與來源索引

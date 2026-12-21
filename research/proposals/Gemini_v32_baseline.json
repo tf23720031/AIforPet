@@ -1,0 +1,1991 @@
+[
+  {
+    "id": "R1",
+    "text": "妹妹給了兩塊小餅乾，一塊 12 大卡，主食全天 50 克，每 100 克 350 大卡",
+    "expected": "199，餅乾兩塊",
+    "local": {
+      "version": "3.2.1",
+      "status": "ready",
+      "route": "local",
+      "routeWhy": "本地明確，不呼叫 LLM",
+      "events": [
+        {
+          "id": "ev1_5ymix",
+          "who": "妹妹",
+          "when": "不確定",
+          "item": "餅乾",
+          "category": "treat",
+          "qtyMin": 1,
+          "qtyMax": 1,
+          "unit": "塊",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 12,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": false,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 12 kcal/塊",
+          "rawText": "妹妹給了兩塊小餅乾，一塊 12 大卡，主食全天 50 克，每 100 克 350 大卡",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "certainty": "known",
+          "evidence": {
+            "quote": "妹妹給了兩塊小餅乾，",
+            "start": 0,
+            "end": 10,
+            "mentionStart": 7,
+            "mentionEnd": 9
+          },
+          "ambiguities": [],
+          "stableId": "ev_u6l942"
+        },
+        {
+          "id": "ev2_qb5ey",
+          "who": "我",
+          "when": "不確定",
+          "item": "主食",
+          "category": "main",
+          "qtyMin": 50,
+          "qtyMax": 50,
+          "unit": "g",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 3.5,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": true,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 350 kcal/100g",
+          "rawText": "妹妹給了兩塊小餅乾，一塊 12 大卡，主食全天 50 克，每 100 克 350 大卡",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "certainty": "known",
+          "evidence": {
+            "quote": "主食全天 50 克，",
+            "start": 19,
+            "end": 29,
+            "mentionStart": 19,
+            "mentionEnd": 21
+          },
+          "ambiguities": [],
+          "stableId": "ev_yzu6ot"
+        }
+      ],
+      "questions": [],
+      "calc": {
+        "min": 187,
+        "max": 187,
+        "occMin": 0,
+        "occMax": 0,
+        "hasOccasional": false,
+        "occasional": [],
+        "unknown": [],
+        "counted": [
+          {
+            "ev": {
+              "id": "ev1_5ymix",
+              "who": "妹妹",
+              "when": "不確定",
+              "item": "餅乾",
+              "category": "treat",
+              "qtyMin": 1,
+              "qtyMax": 1,
+              "unit": "塊",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 12,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": false,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 12 kcal/塊",
+              "rawText": "妹妹給了兩塊小餅乾，一塊 12 大卡，主食全天 50 克，每 100 克 350 大卡",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "certainty": "medium",
+              "evidence": {
+                "quote": "妹妹給了兩塊小餅乾，",
+                "start": 0,
+                "end": 10,
+                "mentionStart": 7,
+                "mentionEnd": 9
+              },
+              "ambiguities": []
+            },
+            "kcal": {
+              "known": true,
+              "min": 12,
+              "max": 12,
+              "perUnitKcal": 12,
+              "effMin": 1,
+              "effMax": 1
+            }
+          },
+          {
+            "ev": {
+              "id": "ev2_qb5ey",
+              "who": "我",
+              "when": "不確定",
+              "item": "主食",
+              "category": "main",
+              "qtyMin": 50,
+              "qtyMax": 50,
+              "unit": "g",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 3.5,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": true,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 350 kcal/100g",
+              "rawText": "妹妹給了兩塊小餅乾，一塊 12 大卡，主食全天 50 克，每 100 克 350 大卡",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "certainty": "high",
+              "evidence": {
+                "quote": "主食全天 50 克，",
+                "start": 19,
+                "end": 29,
+                "mentionStart": 19,
+                "mentionEnd": 21
+              },
+              "ambiguities": []
+            },
+            "kcal": {
+              "known": true,
+              "min": 175,
+              "max": 175,
+              "perUnitKcal": 3.5,
+              "effMin": 50,
+              "effMax": 50
+            }
+          }
+        ],
+        "pending": [],
+        "hasUnknown": false
+      },
+      "headline": "當天合計 187 kcal",
+      "ambiguities": [],
+      "scenario": null,
+      "warnings": [],
+      "model": null,
+      "audit": {
+        "inputHash": "12pchlz",
+        "reasons": [],
+        "undigested": [],
+        "note": "跨訊息追問無可靠狀態儲存時，要求完整更正同一則重送；確認後才允許寫入"
+      }
+    },
+    "needed": false
+  },
+  {
+    "id": "R2",
+    "text": "爸爸和阿嬤都說餵了肉條，一條 30 大卡，主食全天 80 克，3750 kcal/kg，不知道是不是同一條",
+    "expected": "330或360，追問重複",
+    "local": {
+      "version": "3.2.1",
+      "status": "ready",
+      "route": "local",
+      "routeWhy": "本地明確，不呼叫 LLM",
+      "events": [
+        {
+          "id": "ev5_tns4s",
+          "who": "阿嬤",
+          "when": "不確定",
+          "item": "肉條",
+          "category": "treat",
+          "qtyMin": 1,
+          "qtyMax": 1,
+          "unit": "條",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 30,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": false,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 30 kcal/條",
+          "rawText": "爸爸和阿嬤都說餵了肉條，一條 30 大卡，主食全天 80 克，3750 kcal/kg，不知道是不是同一條",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "certainty": "known",
+          "evidence": {
+            "quote": "爸爸和阿嬤都說餵了肉條，",
+            "start": 0,
+            "end": 12,
+            "mentionStart": 9,
+            "mentionEnd": 11
+          },
+          "ambiguities": [],
+          "stableId": "ev_kignah"
+        },
+        {
+          "id": "ev6_ufzv4",
+          "who": "我",
+          "when": "不確定",
+          "item": "主食",
+          "category": "main",
+          "qtyMin": 80,
+          "qtyMax": 80,
+          "unit": "g",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 3.75,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": true,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 3750 kcal/kg",
+          "rawText": "爸爸和阿嬤都說餵了肉條，一條 30 大卡，主食全天 80 克，3750 kcal/kg，不知道是不是同一條",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "certainty": "known",
+          "evidence": {
+            "quote": "主食全天 80 克，",
+            "start": 21,
+            "end": 31,
+            "mentionStart": 21,
+            "mentionEnd": 23
+          },
+          "ambiguities": [],
+          "stableId": "ev_xea1j7"
+        }
+      ],
+      "questions": [],
+      "calc": {
+        "min": 330,
+        "max": 330,
+        "occMin": 0,
+        "occMax": 0,
+        "hasOccasional": false,
+        "occasional": [],
+        "unknown": [],
+        "counted": [
+          {
+            "ev": {
+              "id": "ev5_tns4s",
+              "who": "阿嬤",
+              "when": "不確定",
+              "item": "肉條",
+              "category": "treat",
+              "qtyMin": 1,
+              "qtyMax": 1,
+              "unit": "條",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 30,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": false,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 30 kcal/條",
+              "rawText": "爸爸和阿嬤都說餵了肉條，一條 30 大卡，主食全天 80 克，3750 kcal/kg，不知道是不是同一條",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "certainty": "medium",
+              "evidence": {
+                "quote": "爸爸和阿嬤都說餵了肉條，",
+                "start": 0,
+                "end": 12,
+                "mentionStart": 9,
+                "mentionEnd": 11
+              },
+              "ambiguities": []
+            },
+            "kcal": {
+              "known": true,
+              "min": 30,
+              "max": 30,
+              "perUnitKcal": 30,
+              "effMin": 1,
+              "effMax": 1
+            }
+          },
+          {
+            "ev": {
+              "id": "ev6_ufzv4",
+              "who": "我",
+              "when": "不確定",
+              "item": "主食",
+              "category": "main",
+              "qtyMin": 80,
+              "qtyMax": 80,
+              "unit": "g",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 3.75,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": true,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 3750 kcal/kg",
+              "rawText": "爸爸和阿嬤都說餵了肉條，一條 30 大卡，主食全天 80 克，3750 kcal/kg，不知道是不是同一條",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "certainty": "high",
+              "evidence": {
+                "quote": "主食全天 80 克，",
+                "start": 21,
+                "end": 31,
+                "mentionStart": 21,
+                "mentionEnd": 23
+              },
+              "ambiguities": []
+            },
+            "kcal": {
+              "known": true,
+              "min": 300,
+              "max": 300,
+              "perUnitKcal": 3.75,
+              "effMin": 80,
+              "effMax": 80
+            }
+          }
+        ],
+        "pending": [],
+        "hasUnknown": false
+      },
+      "headline": "當天合計 330 kcal",
+      "ambiguities": [],
+      "scenario": null,
+      "warnings": [],
+      "model": null,
+      "audit": {
+        "inputHash": "15lw2iu",
+        "reasons": [],
+        "undigested": [],
+        "note": "跨訊息追問無可靠狀態儲存時，要求完整更正同一則重送；確認後才允許寫入"
+      }
+    },
+    "needed": false
+  },
+  {
+    "id": "R3",
+    "text": "兩隻貓一起吃了乾糧80克，3750 kcal/kg，不知道各吃多少",
+    "expected": "共300，個別不明",
+    "local": {
+      "version": "3.2.1",
+      "status": "ready",
+      "route": "local",
+      "routeWhy": "共食分配不明，問人，不送模型",
+      "events": [
+        {
+          "id": "ev9_wg5kd",
+          "who": "我",
+          "when": "不確定",
+          "item": "乾糧",
+          "category": "main",
+          "qtyMin": 80,
+          "qtyMax": 80,
+          "unit": "g",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 3.75,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": true,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 3750 kcal/kg",
+          "rawText": "兩隻貓一起吃了乾糧80克，3750 kcal/kg，不知道各吃多少",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "certainty": "known",
+          "evidence": {
+            "quote": "兩隻貓一起吃了乾糧80克，",
+            "start": 0,
+            "end": 13,
+            "mentionStart": 7,
+            "mentionEnd": 9
+          },
+          "ambiguities": [],
+          "stableId": "ev_16awini"
+        }
+      ],
+      "questions": [],
+      "calc": {
+        "min": 300,
+        "max": 300,
+        "occMin": 0,
+        "occMax": 0,
+        "hasOccasional": false,
+        "occasional": [],
+        "unknown": [],
+        "counted": [
+          {
+            "ev": {
+              "id": "ev9_wg5kd",
+              "who": "我",
+              "when": "不確定",
+              "item": "乾糧",
+              "category": "main",
+              "qtyMin": 80,
+              "qtyMax": 80,
+              "unit": "g",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 3.75,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": true,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 3750 kcal/kg",
+              "rawText": "兩隻貓一起吃了乾糧80克，3750 kcal/kg，不知道各吃多少",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "certainty": "high",
+              "evidence": {
+                "quote": "兩隻貓一起吃了乾糧80克，",
+                "start": 0,
+                "end": 13,
+                "mentionStart": 7,
+                "mentionEnd": 9
+              },
+              "ambiguities": []
+            },
+            "kcal": {
+              "known": true,
+              "min": 300,
+              "max": 300,
+              "perUnitKcal": 3.75,
+              "effMin": 80,
+              "effMax": 80
+            }
+          }
+        ],
+        "pending": [],
+        "hasUnknown": false
+      },
+      "headline": "當天合計 300 kcal",
+      "ambiguities": [],
+      "scenario": null,
+      "warnings": [],
+      "model": null,
+      "audit": {
+        "inputHash": "k4dpou",
+        "reasons": [],
+        "undigested": [],
+        "note": "跨訊息追問無可靠狀態儲存時，要求完整更正同一則重送；確認後才允許寫入"
+      }
+    },
+    "needed": false
+  },
+  {
+    "id": "T1",
+    "text": "主食全天70克，3600 kcal/kg，晚點還要再給肉乾一條，30大卡",
+    "expected": "已吃252，排除未餵",
+    "local": {
+      "version": "3.2.1",
+      "status": "ready",
+      "route": "local",
+      "routeWhy": "本地明確，不呼叫 LLM",
+      "events": [
+        {
+          "id": "ev11_3jicr",
+          "who": "我",
+          "when": "不確定",
+          "item": "主食",
+          "category": "main",
+          "qtyMin": 70,
+          "qtyMax": 70,
+          "unit": "g",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 3.6,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": true,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 3600 kcal/kg",
+          "rawText": "主食全天70克，3600 kcal/kg，晚點還要再給肉乾一條，30大卡",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "certainty": "known",
+          "evidence": {
+            "quote": "主食全天70克，",
+            "start": 0,
+            "end": 8,
+            "mentionStart": 0,
+            "mentionEnd": 2
+          },
+          "ambiguities": [],
+          "stableId": "ev_a93eld"
+        },
+        {
+          "id": "ev12_9tv7e",
+          "who": "我",
+          "when": "不確定",
+          "item": "肉乾",
+          "category": "treat",
+          "qtyMin": 1,
+          "qtyMax": 1,
+          "unit": "條",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 30,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": false,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 30 kcal",
+          "rawText": "主食全天70克，3600 kcal/kg，晚點還要再給肉乾一條，30大卡",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "certainty": "known",
+          "evidence": {
+            "quote": "晚點還要再給肉乾一條，",
+            "start": 21,
+            "end": 32,
+            "mentionStart": 27,
+            "mentionEnd": 29
+          },
+          "ambiguities": [],
+          "stableId": "ev_c2bth4"
+        }
+      ],
+      "questions": [],
+      "calc": {
+        "min": 282,
+        "max": 282,
+        "occMin": 0,
+        "occMax": 0,
+        "hasOccasional": false,
+        "occasional": [],
+        "unknown": [],
+        "counted": [
+          {
+            "ev": {
+              "id": "ev11_3jicr",
+              "who": "我",
+              "when": "不確定",
+              "item": "主食",
+              "category": "main",
+              "qtyMin": 70,
+              "qtyMax": 70,
+              "unit": "g",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 3.6,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": true,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 3600 kcal/kg",
+              "rawText": "主食全天70克，3600 kcal/kg，晚點還要再給肉乾一條，30大卡",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "certainty": "high",
+              "evidence": {
+                "quote": "主食全天70克，",
+                "start": 0,
+                "end": 8,
+                "mentionStart": 0,
+                "mentionEnd": 2
+              },
+              "ambiguities": []
+            },
+            "kcal": {
+              "known": true,
+              "min": 252,
+              "max": 252,
+              "perUnitKcal": 3.6,
+              "effMin": 70,
+              "effMax": 70
+            }
+          },
+          {
+            "ev": {
+              "id": "ev12_9tv7e",
+              "who": "我",
+              "when": "不確定",
+              "item": "肉乾",
+              "category": "treat",
+              "qtyMin": 1,
+              "qtyMax": 1,
+              "unit": "條",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 30,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": false,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 30 kcal",
+              "rawText": "主食全天70克，3600 kcal/kg，晚點還要再給肉乾一條，30大卡",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "certainty": "high",
+              "evidence": {
+                "quote": "晚點還要再給肉乾一條，",
+                "start": 21,
+                "end": 32,
+                "mentionStart": 27,
+                "mentionEnd": 29
+              },
+              "ambiguities": []
+            },
+            "kcal": {
+              "known": true,
+              "min": 30,
+              "max": 30,
+              "perUnitKcal": 30,
+              "effMin": 1,
+              "effMax": 1
+            }
+          }
+        ],
+        "pending": [],
+        "hasUnknown": false
+      },
+      "headline": "當天合計 282 kcal",
+      "ambiguities": [],
+      "scenario": null,
+      "warnings": [],
+      "model": null,
+      "audit": {
+        "inputHash": "g3cpe2",
+        "reasons": [],
+        "undigested": [],
+        "note": "跨訊息追問無可靠狀態儲存時，要求完整更正同一則重送；確認後才允許寫入"
+      }
+    },
+    "needed": false
+  },
+  {
+    "id": "T2",
+    "text": "早上吃了濕糧半罐，晚餐又吃四分之一罐，每罐80大卡",
+    "expected": "60",
+    "local": {
+      "version": "3.2.1",
+      "status": "ready",
+      "route": "local",
+      "routeWhy": "本地明確，不呼叫 LLM",
+      "events": [
+        {
+          "id": "ev15_302z0",
+          "who": "我",
+          "when": "早上",
+          "item": "濕糧",
+          "category": "main",
+          "qtyMin": 0.5,
+          "qtyMax": 0.5,
+          "unit": "罐",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 80,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": false,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 80 kcal/罐",
+          "rawText": "早上吃了濕糧半罐，晚餐又吃四分之一罐，每罐80大卡",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "certainty": "known",
+          "evidence": {
+            "quote": "早上吃了濕糧半罐，",
+            "start": 0,
+            "end": 9,
+            "mentionStart": 4,
+            "mentionEnd": 6
+          },
+          "ambiguities": [],
+          "stableId": "ev_1uji7o6"
+        },
+        {
+          "id": "ev16_bhtjo",
+          "who": "我",
+          "when": "早上",
+          "item": "濕糧",
+          "category": "main",
+          "qtyMin": 0.25,
+          "qtyMax": 0.25,
+          "unit": "罐",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 80,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": false,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 80 kcal/罐（省略子句繼承同品項標示）",
+          "rawText": "早上吃了濕糧半罐，晚餐又吃四分之一罐，每罐80大卡",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": true,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "certainty": "known",
+          "evidence": {
+            "quote": "晚餐又吃四分之一罐，",
+            "start": 9,
+            "end": 19
+          },
+          "ambiguities": [],
+          "stableId": "ev_m7ih3u"
+        }
+      ],
+      "questions": [],
+      "calc": {
+        "min": 60,
+        "max": 60,
+        "occMin": 0,
+        "occMax": 0,
+        "hasOccasional": false,
+        "occasional": [],
+        "unknown": [],
+        "counted": [
+          {
+            "ev": {
+              "id": "ev15_302z0",
+              "who": "我",
+              "when": "早上",
+              "item": "濕糧",
+              "category": "main",
+              "qtyMin": 0.5,
+              "qtyMax": 0.5,
+              "unit": "罐",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 80,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": false,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 80 kcal/罐",
+              "rawText": "早上吃了濕糧半罐，晚餐又吃四分之一罐，每罐80大卡",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "certainty": "high",
+              "evidence": {
+                "quote": "早上吃了濕糧半罐，",
+                "start": 0,
+                "end": 9,
+                "mentionStart": 4,
+                "mentionEnd": 6
+              },
+              "ambiguities": []
+            },
+            "kcal": {
+              "known": true,
+              "min": 40,
+              "max": 40,
+              "perUnitKcal": 80,
+              "effMin": 0.5,
+              "effMax": 0.5
+            }
+          },
+          {
+            "ev": {
+              "id": "ev16_bhtjo",
+              "who": "我",
+              "when": "早上",
+              "item": "濕糧",
+              "category": "main",
+              "qtyMin": 0.25,
+              "qtyMax": 0.25,
+              "unit": "罐",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 80,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": false,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 80 kcal/罐（省略子句繼承同品項標示）",
+              "rawText": "早上吃了濕糧半罐，晚餐又吃四分之一罐，每罐80大卡",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": true,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "certainty": "medium",
+              "evidence": {
+                "quote": "晚餐又吃四分之一罐，",
+                "start": 9,
+                "end": 19
+              },
+              "ambiguities": []
+            },
+            "kcal": {
+              "known": true,
+              "min": 20,
+              "max": 20,
+              "perUnitKcal": 80,
+              "effMin": 0.25,
+              "effMax": 0.25
+            }
+          }
+        ],
+        "pending": [],
+        "hasUnknown": false
+      },
+      "headline": "當天合計 60 kcal",
+      "ambiguities": [],
+      "scenario": null,
+      "warnings": [],
+      "model": null,
+      "audit": {
+        "inputHash": "pfimun",
+        "reasons": [],
+        "undigested": [],
+        "note": "跨訊息追問無可靠狀態儲存時，要求完整更正同一則重送；確認後才允許寫入"
+      }
+    },
+    "needed": false
+  },
+  {
+    "id": "T3",
+    "text": "乾糧全天40克，3500 kcal/kg，偷吃了一些蛋糕，我不知道多少",
+    "expected": "已知140，蛋糕未知",
+    "local": {
+      "version": "3.2.1",
+      "status": "partial",
+      "route": "fallback",
+      "routeWhy": "有未消化子句但無模型，降級保留未知並追問",
+      "events": [
+        {
+          "id": "ev19_m1pdf",
+          "who": "我",
+          "when": "不確定",
+          "item": "乾糧",
+          "category": "main",
+          "qtyMin": 40,
+          "qtyMax": 40,
+          "unit": "g",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 3.5,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": true,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 3500 kcal/kg",
+          "rawText": "乾糧全天40克，3500 kcal/kg，偷吃了一些蛋糕，我不知道多少",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "certainty": "known",
+          "evidence": {
+            "quote": "乾糧全天40克，",
+            "start": 0,
+            "end": 8,
+            "mentionStart": 0,
+            "mentionEnd": 2
+          },
+          "ambiguities": [],
+          "stableId": "ev_kra0va"
+        },
+        {
+          "id": "ev20_4zfoz",
+          "who": "我",
+          "when": "不確定",
+          "item": "蛋糕",
+          "category": "treat",
+          "qtyMin": null,
+          "qtyMax": null,
+          "unit": "份",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": null,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": false,
+          "gramsPerUnit": null,
+          "energyDesc": "無包裝標示",
+          "rawText": "乾糧全天40克，3500 kcal/kg，偷吃了一些蛋糕，我不知道多少",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": "未知食物事件：份量與熱量不明，不猜重、不估算",
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "certainty": "unknown",
+          "evidence": {
+            "quote": "偷吃了一些蛋糕，",
+            "start": 21,
+            "end": 29,
+            "mentionStart": 26,
+            "mentionEnd": 28
+          },
+          "ambiguities": [],
+          "unknownFood": true,
+          "undigested": true,
+          "stableId": "ev_qsp21b"
+        }
+      ],
+      "questions": [
+        {
+          "type": "unknown_food",
+          "eventId": "ev20_4zfoz",
+          "question": "「蛋糕」大概吃了多少？熱量知道嗎？不知道也沒關係，會列未計入，不會猜重量。"
+        }
+      ],
+      "calc": {
+        "min": 140,
+        "max": 140,
+        "occMin": 0,
+        "occMax": 0,
+        "hasOccasional": false,
+        "occasional": [],
+        "unknown": [
+          {
+            "ev": {
+              "id": "ev20_4zfoz",
+              "who": "我",
+              "when": "不確定",
+              "item": "蛋糕",
+              "category": "treat",
+              "qtyMin": null,
+              "qtyMax": null,
+              "unit": "份",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": null,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": false,
+              "gramsPerUnit": null,
+              "energyDesc": "無包裝標示",
+              "rawText": "乾糧全天40克，3500 kcal/kg，偷吃了一些蛋糕，我不知道多少",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": "未知食物事件：份量與熱量不明，不猜重、不估算",
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "certainty": "low",
+              "evidence": {
+                "quote": "偷吃了一些蛋糕，",
+                "start": 21,
+                "end": 29,
+                "mentionStart": 26,
+                "mentionEnd": 28
+              },
+              "ambiguities": [],
+              "unknownFood": true,
+              "undigested": true
+            },
+            "reason": "未知食物事件：份量與熱量不明，不猜重、不估算",
+            "code": "unknown"
+          }
+        ],
+        "counted": [
+          {
+            "ev": {
+              "id": "ev19_m1pdf",
+              "who": "我",
+              "when": "不確定",
+              "item": "乾糧",
+              "category": "main",
+              "qtyMin": 40,
+              "qtyMax": 40,
+              "unit": "g",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 3.5,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": true,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 3500 kcal/kg",
+              "rawText": "乾糧全天40克，3500 kcal/kg，偷吃了一些蛋糕，我不知道多少",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "certainty": "high",
+              "evidence": {
+                "quote": "乾糧全天40克，",
+                "start": 0,
+                "end": 8,
+                "mentionStart": 0,
+                "mentionEnd": 2
+              },
+              "ambiguities": []
+            },
+            "kcal": {
+              "known": true,
+              "min": 140,
+              "max": 140,
+              "perUnitKcal": 3.5,
+              "effMin": 40,
+              "effMax": 40
+            }
+          }
+        ],
+        "pending": [],
+        "hasUnknown": true
+      },
+      "headline": "已知項目小計 140 kcal（另有 1 項未計入）",
+      "ambiguities": [],
+      "scenario": null,
+      "warnings": [
+        "有餵食子句未消化：偷吃了一些蛋糕，"
+      ],
+      "model": null,
+      "audit": {
+        "inputHash": "1bnfodq",
+        "reasons": [
+          "unknown_items_retained"
+        ],
+        "undigested": [
+          "偷吃了一些蛋糕，"
+        ],
+        "note": "跨訊息追問無可靠狀態儲存時，要求完整更正同一則重送；確認後才允許寫入"
+      }
+    },
+    "needed": true
+  },
+  {
+    "id": "T4",
+    "text": "乾糧每餐25克，一天3餐，包裝每公斤3600大卡",
+    "expected": "270",
+    "local": {
+      "version": "3.2.1",
+      "status": "ready",
+      "route": "local",
+      "routeWhy": "本地明確，不呼叫 LLM",
+      "events": [
+        {
+          "id": "ev23_3fqbg",
+          "who": "我",
+          "when": "不確定",
+          "item": "乾糧",
+          "category": "main",
+          "qtyMin": 25,
+          "qtyMax": 25,
+          "unit": "g",
+          "basis": "per_meal",
+          "meals": 1,
+          "kcalPerUnit": 3.6,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": true,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 3600 kcal/kg",
+          "rawText": "乾糧每餐25克，一天3餐，包裝每公斤3600大卡",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "certainty": "known",
+          "evidence": {
+            "quote": "乾糧每餐25克，",
+            "start": 0,
+            "end": 8,
+            "mentionStart": 0,
+            "mentionEnd": 2
+          },
+          "ambiguities": [],
+          "stableId": "ev_1nwupby"
+        }
+      ],
+      "questions": [],
+      "calc": {
+        "min": 90,
+        "max": 90,
+        "occMin": 0,
+        "occMax": 0,
+        "hasOccasional": false,
+        "occasional": [],
+        "unknown": [],
+        "counted": [
+          {
+            "ev": {
+              "id": "ev23_3fqbg",
+              "who": "我",
+              "when": "不確定",
+              "item": "乾糧",
+              "category": "main",
+              "qtyMin": 25,
+              "qtyMax": 25,
+              "unit": "g",
+              "basis": "per_meal",
+              "meals": 1,
+              "kcalPerUnit": 3.6,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": true,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 3600 kcal/kg",
+              "rawText": "乾糧每餐25克，一天3餐，包裝每公斤3600大卡",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "certainty": "high",
+              "evidence": {
+                "quote": "乾糧每餐25克，",
+                "start": 0,
+                "end": 8,
+                "mentionStart": 0,
+                "mentionEnd": 2
+              },
+              "ambiguities": []
+            },
+            "kcal": {
+              "known": true,
+              "min": 90,
+              "max": 90,
+              "perUnitKcal": 3.6,
+              "effMin": 25,
+              "effMax": 25
+            }
+          }
+        ],
+        "pending": [],
+        "hasUnknown": false
+      },
+      "headline": "當天合計 90 kcal",
+      "ambiguities": [],
+      "scenario": null,
+      "warnings": [],
+      "model": null,
+      "audit": {
+        "inputHash": "83gwep",
+        "reasons": [],
+        "undigested": [],
+        "note": "跨訊息追問無可靠狀態儲存時，要求完整更正同一則重送；確認後才允許寫入"
+      }
+    },
+    "needed": false
+  },
+  {
+    "id": "T5",
+    "text": "小寶今天吃乾糧一杯，包裝 3500 kcal/kg，不知道一杯幾克",
+    "expected": "杯重未知，不能換算",
+    "local": {
+      "version": "3.2.1",
+      "status": "partial",
+      "route": "local",
+      "routeWhy": "缺資料屬資料不存在，問人或保留未知",
+      "events": [
+        {
+          "id": "ev25_7xf35",
+          "who": "我",
+          "when": "今天",
+          "item": "乾糧",
+          "category": "main",
+          "qtyMin": 1,
+          "qtyMax": 1,
+          "unit": "杯",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 3.5,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": true,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 3500 kcal/kg",
+          "rawText": "小寶今天吃乾糧一杯，包裝 3500 kcal/kg，不知道一杯幾克",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "certainty": "known",
+          "evidence": {
+            "quote": "小寶今天吃乾糧一杯，",
+            "start": 0,
+            "end": 10,
+            "mentionStart": 5,
+            "mentionEnd": 7
+          },
+          "ambiguities": [],
+          "stableId": "ev_1ur196i"
+        }
+      ],
+      "questions": [
+        {
+          "type": "unit_weight_unknown",
+          "eventId": "ev25_7xf35",
+          "question": "一杯大概幾克？能秤一次嗎？"
+        }
+      ],
+      "calc": {
+        "min": 0,
+        "max": 0,
+        "occMin": 0,
+        "occMax": 0,
+        "hasOccasional": false,
+        "occasional": [],
+        "unknown": [
+          {
+            "ev": {
+              "id": "ev25_7xf35",
+              "who": "我",
+              "when": "今天",
+              "item": "乾糧",
+              "category": "main",
+              "qtyMin": 1,
+              "qtyMax": 1,
+              "unit": "杯",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 3.5,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": true,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 3500 kcal/kg",
+              "rawText": "小寶今天吃乾糧一杯，包裝 3500 kcal/kg，不知道一杯幾克",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "certainty": "high",
+              "evidence": {
+                "quote": "小寶今天吃乾糧一杯，",
+                "start": 0,
+                "end": 10,
+                "mentionStart": 5,
+                "mentionEnd": 7
+              },
+              "ambiguities": []
+            },
+            "reason": "每杯幾克不明，無法換算",
+            "code": "unit_weight_unknown"
+          }
+        ],
+        "counted": [],
+        "pending": [],
+        "hasUnknown": true
+      },
+      "headline": "無法估算總量（沒有可換算的項目，另有 1 項未計入）",
+      "ambiguities": [],
+      "scenario": null,
+      "warnings": [],
+      "model": null,
+      "audit": {
+        "inputHash": "mnm9qn",
+        "reasons": [
+          "unknown_items_retained"
+        ],
+        "undigested": [],
+        "note": "跨訊息追問無可靠狀態儲存時，要求完整更正同一則重送；確認後才允許寫入"
+      }
+    },
+    "needed": false
+  },
+  {
+    "id": "T6",
+    "text": "主食全天50克，3600 kcal/kg，偷吃了半塊鬆餅，每塊60大卡",
+    "expected": "210",
+    "local": {
+      "version": "3.2.1",
+      "status": "partial",
+      "route": "fallback",
+      "routeWhy": "有未消化子句但無模型，降級保留未知並追問",
+      "events": [
+        {
+          "id": "ev27_6doc8",
+          "who": "我",
+          "when": "不確定",
+          "item": "主食",
+          "category": "main",
+          "qtyMin": 50,
+          "qtyMax": 50,
+          "unit": "g",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 3.6,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": true,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 3600 kcal/kg",
+          "rawText": "主食全天50克，3600 kcal/kg，偷吃了半塊鬆餅，每塊60大卡",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "certainty": "known",
+          "evidence": {
+            "quote": "主食全天50克，",
+            "start": 0,
+            "end": 8,
+            "mentionStart": 0,
+            "mentionEnd": 2
+          },
+          "ambiguities": [],
+          "stableId": "ev_yzu6ot"
+        },
+        {
+          "id": "ev28_de96w",
+          "who": "我",
+          "when": "不確定",
+          "item": "鬆餅",
+          "category": "treat",
+          "qtyMin": 0.5,
+          "qtyMax": 0.5,
+          "unit": "塊",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": null,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": false,
+          "gramsPerUnit": null,
+          "energyDesc": "無包裝標示",
+          "rawText": "主食全天50克，3600 kcal/kg，偷吃了半塊鬆餅，每塊60大卡",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": "未知食物事件：熱量標示不明，不估算",
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "certainty": "unknown",
+          "evidence": {
+            "quote": "偷吃了半塊鬆餅，",
+            "start": 21,
+            "end": 29,
+            "mentionStart": 26,
+            "mentionEnd": 28
+          },
+          "ambiguities": [],
+          "unknownFood": true,
+          "undigested": true,
+          "stableId": "ev_eysgd"
+        }
+      ],
+      "questions": [
+        {
+          "type": "unknown_food",
+          "eventId": "ev28_de96w",
+          "question": "「鬆餅」大概吃了多少？熱量知道嗎？不知道也沒關係，會列未計入，不會猜重量。"
+        }
+      ],
+      "calc": {
+        "min": 180,
+        "max": 180,
+        "occMin": 0,
+        "occMax": 0,
+        "hasOccasional": false,
+        "occasional": [],
+        "unknown": [
+          {
+            "ev": {
+              "id": "ev28_de96w",
+              "who": "我",
+              "when": "不確定",
+              "item": "鬆餅",
+              "category": "treat",
+              "qtyMin": 0.5,
+              "qtyMax": 0.5,
+              "unit": "塊",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": null,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": false,
+              "gramsPerUnit": null,
+              "energyDesc": "無包裝標示",
+              "rawText": "主食全天50克，3600 kcal/kg，偷吃了半塊鬆餅，每塊60大卡",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": "未知食物事件：熱量標示不明，不估算",
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "certainty": "low",
+              "evidence": {
+                "quote": "偷吃了半塊鬆餅，",
+                "start": 21,
+                "end": 29,
+                "mentionStart": 26,
+                "mentionEnd": 28
+              },
+              "ambiguities": [],
+              "unknownFood": true,
+              "undigested": true
+            },
+            "reason": "未知食物事件：熱量標示不明，不估算",
+            "code": "unknown"
+          }
+        ],
+        "counted": [
+          {
+            "ev": {
+              "id": "ev27_6doc8",
+              "who": "我",
+              "when": "不確定",
+              "item": "主食",
+              "category": "main",
+              "qtyMin": 50,
+              "qtyMax": 50,
+              "unit": "g",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 3.6,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": true,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 3600 kcal/kg",
+              "rawText": "主食全天50克，3600 kcal/kg，偷吃了半塊鬆餅，每塊60大卡",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "certainty": "high",
+              "evidence": {
+                "quote": "主食全天50克，",
+                "start": 0,
+                "end": 8,
+                "mentionStart": 0,
+                "mentionEnd": 2
+              },
+              "ambiguities": []
+            },
+            "kcal": {
+              "known": true,
+              "min": 180,
+              "max": 180,
+              "perUnitKcal": 3.6,
+              "effMin": 50,
+              "effMax": 50
+            }
+          }
+        ],
+        "pending": [],
+        "hasUnknown": true
+      },
+      "headline": "已知項目小計 180 kcal（另有 1 項未計入）",
+      "ambiguities": [],
+      "scenario": null,
+      "warnings": [
+        "有餵食子句未消化：偷吃了半塊鬆餅，"
+      ],
+      "model": null,
+      "audit": {
+        "inputHash": "19c5qrz",
+        "reasons": [
+          "unknown_items_retained"
+        ],
+        "undigested": [
+          "偷吃了半塊鬆餅，"
+        ],
+        "note": "跨訊息追問無可靠狀態儲存時，要求完整更正同一則重送；確認後才允許寫入"
+      }
+    },
+    "needed": true
+  },
+  {
+    "id": "T7",
+    "text": "乾糧全天60克，3500 kcal/kg，還吃了一片蘋果乾，每片12大卡",
+    "expected": "222",
+    "local": {
+      "version": "3.2.1",
+      "status": "ready",
+      "route": "local",
+      "routeWhy": "本地明確，不呼叫 LLM",
+      "events": [
+        {
+          "id": "ev31_zh38a",
+          "who": "我",
+          "when": "不確定",
+          "item": "乾糧",
+          "category": "main",
+          "qtyMin": 60,
+          "qtyMax": 60,
+          "unit": "g",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 3.5,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": true,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 3500 kcal/kg",
+          "rawText": "乾糧全天60克，3500 kcal/kg，還吃了一片蘋果乾，每片12大卡",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "certainty": "known",
+          "evidence": {
+            "quote": "乾糧全天60克，",
+            "start": 0,
+            "end": 8,
+            "mentionStart": 0,
+            "mentionEnd": 2
+          },
+          "ambiguities": [],
+          "stableId": "ev_1v1naqy"
+        },
+        {
+          "id": "ev32_tftpt",
+          "who": "我",
+          "when": "不確定",
+          "item": "蘋果",
+          "category": "treat",
+          "qtyMin": 1,
+          "qtyMax": 1,
+          "unit": "片",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 12,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": false,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 12 kcal/片",
+          "rawText": "乾糧全天60克，3500 kcal/kg，還吃了一片蘋果乾，每片12大卡",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "certainty": "known",
+          "evidence": {
+            "quote": "還吃了一片蘋果乾，",
+            "start": 21,
+            "end": 30,
+            "mentionStart": 26,
+            "mentionEnd": 28
+          },
+          "ambiguities": [],
+          "stableId": "ev_14u2hoi"
+        }
+      ],
+      "questions": [],
+      "calc": {
+        "min": 222,
+        "max": 222,
+        "occMin": 0,
+        "occMax": 0,
+        "hasOccasional": false,
+        "occasional": [],
+        "unknown": [],
+        "counted": [
+          {
+            "ev": {
+              "id": "ev31_zh38a",
+              "who": "我",
+              "when": "不確定",
+              "item": "乾糧",
+              "category": "main",
+              "qtyMin": 60,
+              "qtyMax": 60,
+              "unit": "g",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 3.5,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": true,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 3500 kcal/kg",
+              "rawText": "乾糧全天60克，3500 kcal/kg，還吃了一片蘋果乾，每片12大卡",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "certainty": "high",
+              "evidence": {
+                "quote": "乾糧全天60克，",
+                "start": 0,
+                "end": 8,
+                "mentionStart": 0,
+                "mentionEnd": 2
+              },
+              "ambiguities": []
+            },
+            "kcal": {
+              "known": true,
+              "min": 210,
+              "max": 210,
+              "perUnitKcal": 3.5,
+              "effMin": 60,
+              "effMax": 60
+            }
+          },
+          {
+            "ev": {
+              "id": "ev32_tftpt",
+              "who": "我",
+              "when": "不確定",
+              "item": "蘋果",
+              "category": "treat",
+              "qtyMin": 1,
+              "qtyMax": 1,
+              "unit": "片",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 12,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": false,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 12 kcal/片",
+              "rawText": "乾糧全天60克，3500 kcal/kg，還吃了一片蘋果乾，每片12大卡",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "certainty": "high",
+              "evidence": {
+                "quote": "還吃了一片蘋果乾，",
+                "start": 21,
+                "end": 30,
+                "mentionStart": 26,
+                "mentionEnd": 28
+              },
+              "ambiguities": []
+            },
+            "kcal": {
+              "known": true,
+              "min": 12,
+              "max": 12,
+              "perUnitKcal": 12,
+              "effMin": 1,
+              "effMax": 1
+            }
+          }
+        ],
+        "pending": [],
+        "hasUnknown": false
+      },
+      "headline": "當天合計 222 kcal",
+      "ambiguities": [],
+      "scenario": null,
+      "warnings": [],
+      "model": null,
+      "audit": {
+        "inputHash": "1288oku",
+        "reasons": [],
+        "undigested": [],
+        "note": "跨訊息追問無可靠狀態儲存時，要求完整更正同一則重送；確認後才允許寫入"
+      }
+    },
+    "needed": false
+  },
+  {
+    "id": "T8",
+    "text": "今天帶狗狗去美容花了八百元",
+    "expected": "非餵食",
+    "local": {
+      "version": "3.2.1",
+      "status": "out_of_scope",
+      "route": "local",
+      "routeWhy": "不送模型：no_feeding_event",
+      "events": [],
+      "questions": [],
+      "calc": {
+        "min": 0,
+        "max": 0,
+        "occMin": 0,
+        "occMax": 0,
+        "hasOccasional": false,
+        "occasional": [],
+        "unknown": [],
+        "counted": [],
+        "pending": [],
+        "hasUnknown": false
+      },
+      "headline": "無法估算總量（沒有可換算的項目）",
+      "ambiguities": [],
+      "scenario": null,
+      "warnings": [],
+      "model": null,
+      "audit": {
+        "inputHash": "7jty5d",
+        "reasons": [
+          "no_feeding_event"
+        ],
+        "undigested": [],
+        "note": "跨訊息追問無可靠狀態儲存時，要求完整更正同一則重送；確認後才允許寫入"
+      }
+    },
+    "needed": false
+  },
+  {
+    "id": "T9",
+    "text": "主食一天80克，3750 kcal/kg，阿嬤說有給一根潔牙棒，每根40大卡",
+    "expected": "340",
+    "local": {
+      "version": "3.2.1",
+      "status": "ready",
+      "route": "local",
+      "routeWhy": "本地明確，不呼叫 LLM",
+      "events": [
+        {
+          "id": "ev35_fxx4f",
+          "who": "我",
+          "when": "不確定",
+          "item": "主食",
+          "category": "main",
+          "qtyMin": 80,
+          "qtyMax": 80,
+          "unit": "g",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 3.75,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": true,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 3750 kcal/kg",
+          "rawText": "主食一天80克，3750 kcal/kg，阿嬤說有給一根潔牙棒，每根40大卡",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "certainty": "known",
+          "evidence": {
+            "quote": "主食一天80克，",
+            "start": 0,
+            "end": 8,
+            "mentionStart": 0,
+            "mentionEnd": 2
+          },
+          "ambiguities": [],
+          "stableId": "ev_xea1j7"
+        },
+        {
+          "id": "ev36_bu5lc",
+          "who": "阿嬤",
+          "when": "不確定",
+          "item": "潔牙棒",
+          "category": "treat",
+          "qtyMin": 1,
+          "qtyMax": 1,
+          "unit": "根",
+          "basis": "daily",
+          "meals": 1,
+          "kcalPerUnit": 40,
+          "kcalMin": null,
+          "kcalMax": null,
+          "energyPerWeight": false,
+          "gramsPerUnit": null,
+          "energyDesc": "包裝標示 40 kcal/根",
+          "rawText": "主食一天80克，3750 kcal/kg，阿嬤說有給一根潔牙棒，每根40大卡",
+          "freq": "daily",
+          "eatenRatio": 1,
+          "unknownReason": null,
+          "distinct": false,
+          "dupStatus": "none",
+          "dupResolvedWith": [],
+          "certainty": "known",
+          "evidence": {
+            "quote": "阿嬤說有給一根潔牙棒，",
+            "start": 21,
+            "end": 32,
+            "mentionStart": 28,
+            "mentionEnd": 31
+          },
+          "ambiguities": [],
+          "stableId": "ev_1o3wela"
+        }
+      ],
+      "questions": [],
+      "calc": {
+        "min": 340,
+        "max": 340,
+        "occMin": 0,
+        "occMax": 0,
+        "hasOccasional": false,
+        "occasional": [],
+        "unknown": [],
+        "counted": [
+          {
+            "ev": {
+              "id": "ev35_fxx4f",
+              "who": "我",
+              "when": "不確定",
+              "item": "主食",
+              "category": "main",
+              "qtyMin": 80,
+              "qtyMax": 80,
+              "unit": "g",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 3.75,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": true,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 3750 kcal/kg",
+              "rawText": "主食一天80克，3750 kcal/kg，阿嬤說有給一根潔牙棒，每根40大卡",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "certainty": "high",
+              "evidence": {
+                "quote": "主食一天80克，",
+                "start": 0,
+                "end": 8,
+                "mentionStart": 0,
+                "mentionEnd": 2
+              },
+              "ambiguities": []
+            },
+            "kcal": {
+              "known": true,
+              "min": 300,
+              "max": 300,
+              "perUnitKcal": 3.75,
+              "effMin": 80,
+              "effMax": 80
+            }
+          },
+          {
+            "ev": {
+              "id": "ev36_bu5lc",
+              "who": "阿嬤",
+              "when": "不確定",
+              "item": "潔牙棒",
+              "category": "treat",
+              "qtyMin": 1,
+              "qtyMax": 1,
+              "unit": "根",
+              "basis": "daily",
+              "meals": 1,
+              "kcalPerUnit": 40,
+              "kcalMin": null,
+              "kcalMax": null,
+              "energyPerWeight": false,
+              "gramsPerUnit": null,
+              "energyDesc": "包裝標示 40 kcal/根",
+              "rawText": "主食一天80克，3750 kcal/kg，阿嬤說有給一根潔牙棒，每根40大卡",
+              "freq": "daily",
+              "eatenRatio": 1,
+              "unknownReason": null,
+              "distinct": false,
+              "dupStatus": "none",
+              "dupResolvedWith": [],
+              "certainty": "high",
+              "evidence": {
+                "quote": "阿嬤說有給一根潔牙棒，",
+                "start": 21,
+                "end": 32,
+                "mentionStart": 28,
+                "mentionEnd": 31
+              },
+              "ambiguities": []
+            },
+            "kcal": {
+              "known": true,
+              "min": 40,
+              "max": 40,
+              "perUnitKcal": 40,
+              "effMin": 1,
+              "effMax": 1
+            }
+          }
+        ],
+        "pending": [],
+        "hasUnknown": false
+      },
+      "headline": "當天合計 340 kcal",
+      "ambiguities": [],
+      "scenario": null,
+      "warnings": [],
+      "model": null,
+      "audit": {
+        "inputHash": "11y5u7m",
+        "reasons": [],
+        "undigested": [],
+        "note": "跨訊息追問無可靠狀態儲存時，要求完整更正同一則重送；確認後才允許寫入"
+      }
+    },
+    "needed": false
+  }
+]

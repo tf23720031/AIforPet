@@ -1,0 +1,9 @@
+claim_id,source_id,topic,claim_zh,year,region,population,n,metric,value,unit,denominator,design,limitations,relevance,slide_use
+E01,S20,量測誤差,量杯量乾糧個人誤差範圍約-47.83%至+152.17%,2019,Canada,犬飼主,100,accuracy range,-47.83 to 152.17,%,正確克重,實驗量測三種工具三種份量,皇家資助須揭露;犬乾糧;非台灣,direct,份量不能只靠杯;需秤一次或設定一份
+E02,S21,肥胖,57.7%貓狗都有減肥空間(原措辭),2020,TW,犬貓飼主,1244,proportion,57.7,%,受訪飼主,產業協會調查,抽樣與BCS方法未揭露;犬貓合併,indirect,背景;不可稱全國肥胖率
+E03,S22,市場,2025推估家犬1462528家貓1742033,2025,TW,家犬家貓,,estimated count,3204561,animals,電訪推估,政府電訪推估,非登記庫存,indirect,市場背景
+E04,S23,零食,澳洲樣本99%日常餵零食(彙編轉述),2009,Australia,犬飼主,219,proportion,99,%,受訪飼主,橫斷面,海外舊樣本;關聯非因果,indirect,零食漏算情境佐證
+E05,,多人照護,阿嬤願意用LINE大按鈕記錄,,TW,長輩照護者,,,,,,待驗假設,無直接證據,hypothesis,明示未驗證;需真人試用
+E06,,重複餵食,系統可減少重複餵食,,TW,多照護家庭,,,,,,待驗假設,無台灣代表性調查,hypothesis,不可宣稱成效
+E07,S01,產品熱量,皇家台灣零售12款官方頁明示熱量0/12,2026,TW,零售產品,12,coverage,0,products,12,逐頁查核,包裝可能有;僅官網頁,direct,飼主照包裝填;不宣稱官方校準
+E08,,紀錄負擔,免打字兩次點按降低紀錄負擔,,TW,長輩,,,,,,待驗假設,未做長輩實測,hypothesis,設計目標非研究結果

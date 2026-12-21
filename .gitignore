@@ -1,0 +1,50 @@
+# 相依與建置
+node_modules/
+.npm/
+dist/
+build/
+coverage/
+*.log
+npm-debug.log*
+
+# 環境與憑證（.env.example 例外）
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+credentials*.json
+service-account*.json
+
+# 部署平台本機設定（含專案 ID 與權杖）
+.vercel/
+.netlify/
+
+# 盲測答案與私密包：只由專案持有人保管，不得進 repo
+BLIND_KEY*/
+BLIND_KEY*.zip
+KEY.zip
+**/key.jsonl
+**/blind_key*/
+
+# 真人使用者資料：一律不進 repo
+real_users/
+private_data/
+真人資料/
+正式資料/
+*.real.json
+*.real.jsonl
+
+# 真實 API 實測的原始回傳（可能含真實輸入）；整理去識別後再另存
+live_runs/
+
+# 系統與編輯器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp

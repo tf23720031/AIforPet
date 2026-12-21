@@ -1,0 +1,110 @@
+[
+  {
+    "n": 1,
+    "input": "阿公早上餵飼料45克，晚上45克，3600 kcal/kg，零食沒有",
+    "pass": true,
+    "status": "ready",
+    "route": "local",
+    "canWrite": true,
+    "headline": "當天合計 324 kcal"
+  },
+  {
+    "n": 2,
+    "input": "三隻狗一起吃乾糧120克，3500 kcal/kg，不知道各吃多少",
+    "pass": true,
+    "status": "needs_confirmation",
+    "route": "local",
+    "canWrite": false,
+    "headline": "全體合計 420 kcal（多寵共食，分配不明，未推定單隻份量）"
+  },
+  {
+    "n": 3,
+    "input": "媽媽和哥哥都說給了潔牙骨，一根40大卡，主食全天70克，3750 kcal/kg，不確定是不是同一根",
+    "pass": true,
+    "status": "needs_confirmation",
+    "route": "local",
+    "canWrite": false,
+    "headline": "待確認是否重複：若是同一份 302.5 kcal；若是不同份 342.5 kcal"
+  },
+  {
+    "n": 4,
+    "input": "弟弟給了三片小餅乾，一片8大卡，主食全天60克，每100克330大卡",
+    "pass": true,
+    "status": "ready",
+    "route": "local",
+    "canWrite": true,
+    "headline": "當天合計 222 kcal"
+  },
+  {
+    "n": 5,
+    "input": "小寶主食早晚各35克，3800 kcal/kg，肉乾一條20大卡",
+    "pass": true,
+    "status": "ready",
+    "route": "local",
+    "canWrite": true,
+    "headline": "當天合計 286 kcal"
+  },
+  {
+    "n": 6,
+    "input": "咪咪濕糧一天兩罐，一罐70大卡，乾糧20克，3750 kcal/kg",
+    "pass": true,
+    "status": "ready",
+    "route": "local",
+    "canWrite": true,
+    "headline": "當天合計 215 kcal"
+  },
+  {
+    "n": 7,
+    "input": "阿嬤餵零食但忘記餵什麼，主食全天80克，3750 kcal/kg",
+    "pass": true,
+    "status": "partial",
+    "route": "fallback",
+    "canWrite": false,
+    "headline": "已知項目小計 300 kcal（另有 1 項未計入：零食但忘記）"
+  },
+  {
+    "n": 8,
+    "input": "爸爸給肉條兩條，一條25大卡，主食全天50克，3400 kcal/kg",
+    "pass": true,
+    "status": "ready",
+    "route": "local",
+    "canWrite": true,
+    "headline": "當天合計 220 kcal"
+  },
+  {
+    "n": 9,
+    "input": "小寶跟咪咪一起吃主食100克，3750 kcal/kg，不知道誰吃多少",
+    "pass": true,
+    "status": "needs_confirmation",
+    "route": "local",
+    "canWrite": false,
+    "headline": "全體合計 375 kcal（多寵共食，分配不明，未推定單隻份量）"
+  },
+  {
+    "n": 10,
+    "input": "主食40克早晚餵，3750 kcal/kg",
+    "pass": true,
+    "status": "needs_confirmation",
+    "route": "local",
+    "canWrite": false,
+    "headline": "資料待確認，暫不合計｜「主食」的份量是每餐還是全天？"
+  },
+  {
+    "n": 11,
+    "input": "偶爾給肉乾一到兩條，一條25大卡，主食全天80克，3750 kcal/kg，幾天一次不知道",
+    "pass": true,
+    "status": "ready",
+    "route": "local",
+    "canWrite": true,
+    "headline": "沒吃偶爾零食的日子 300 kcal；有吃的日子 325–350 kcal（頻率不明，不算每日平均）"
+  },
+  {
+    "n": 12,
+    "input": "姐姐給了五顆小零食，一顆6大卡，主食全天55克，每100克360大卡",
+    "pass": true,
+    "status": "ready",
+    "route": "local",
+    "canWrite": true,
+    "headline": "當天合計 228 kcal"
+  }
+]

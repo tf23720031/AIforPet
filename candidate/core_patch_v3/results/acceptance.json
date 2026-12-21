@@ -1,0 +1,102 @@
+[
+  {
+    "name": "A1 325",
+    "pass": true,
+    "detail": "當天合計 325 kcal"
+  },
+  {
+    "name": "A1b 更正175保留肉乾",
+    "pass": true,
+    "detail": "當天合計 175 kcal"
+  },
+  {
+    "name": "A1c 冪等不重複入帳",
+    "pass": true,
+    "detail": "true"
+  },
+  {
+    "name": "A2 追問不給唯一總量",
+    "pass": true,
+    "detail": "needs_confirmation 資料待確認，暫不合計｜「主食」的份量是每餐還是全天？"
+  },
+  {
+    "name": "A3 半杯約300",
+    "pass": true,
+    "detail": "已知小計 300 kcal（待確認，未定案）"
+  },
+  {
+    "name": "A3b 缺杯重未知",
+    "pass": true,
+    "detail": "partial 無法估算總量（沒有可換算的項目，另有 1 項未計入）"
+  },
+  {
+    "name": "A4 325/350",
+    "pass": true,
+    "detail": "[{\"aId\":\"ev7_f0q82\",\"bId\":\"ev8_rxnkx\",\"a\":{\"id\":\"ev7_f0q82\",\"who\":\"爸爸\",\"when\":\"不確定\",\"item\":\"肉乾\",\"category\":\"treat\",\"qtyMin\":1,\"qtyMax\":1,\"unit\":\"條\",\"basis\":\"daily\",\"meals\":1,\"kcalPerUnit\":25,\"kcalMin\":null,\"kcalMax\":null,\"energyPerWeight\":false,\"gramsPerUnit\":null,\"energyDesc\":\"包裝標示 25 kcal\",\"rawText\":\"小寶主食測試 A 早晚各40克（3,750 kcal/kg），爸爸給一條肉乾25 kcal，阿嬤也給一條肉乾25 kcal，不知道是不是同一條\",\"freq\":\"daily\",\"eatenRatio\":1,\"unknownReason\":null,\"distinct\":false,\"dupStatus\":\"none\",\"dupResolvedWith\":[],\"tense\":\"eaten\",\"scope\":\"individual\",\"allocation\":null,\"certainty\":\"high\",\"evidence\":{\"quote\":\"爸爸給一條肉乾25 kcal，\",\"start\":31,\"end\":46,\"mentionStart\":36,\"mentionEnd\":38},\"quantityEvidence\":{\"quote\":\"一條\",\"start\":34,\"end\":36},\"labelEvidence\":{\"quote\":\"25 kcal\",\"start\":38,\"end\":45},\"ambiguities\":[],\"pet\":null,\"petEvidence\":null,\"quantityKnown\":true,\"kcalConvertible\":true,\"missingFields\":[],\"missingCode\":null,\"missingReason\":null,\"completeness\":\"complete\"},\"b\":{\"id\":\"ev8_rxnkx\",\"who\":\"阿嬤\",\"when\":\"不確定\",\"item\":\"肉乾\",\"category\":\"treat\",\"qtyMin\":1,\"qtyMax\":1,\"unit\":\"條\",\"basis\":\"daily\",\"meals\":1,\"kcalPerUnit\":25,\"kcalMin\":null,\"kcalMax\":null,\"energyPerWeight\":false,\"gramsPerUnit\":null,\"energyDesc\":\"包裝標示 25 kcal\",\"rawText\":\"小寶主食測試 A 早晚各40克（3,750 kcal/kg），爸爸給一條肉乾25 kcal，阿嬤也給一條肉乾25 kcal，不知道是不是同一條\",\"freq\":\"daily\",\"eatenRatio\":1,\"unknownReason\":null,\"distinct\":false,\"dupStatus\":\"none\",\"dupResolvedWith\":[],\"tense\":\"eaten\",\"scope\":\"individual\",\"allocation\":null,\"certainty\":\"high\",\"evidence\":{\"quote\":\"阿嬤也給一條肉乾25 kcal，\",\"start\":46,\"end\":62,\"mentionStart\":52,\"mentionEnd\":54},\"quantityEvidence\":{\"quote\":\"一條\",\"start\":50,\"end\":52},\"labelEvidence\":{\"quote\":\"25 kcal\",\"start\":54,\"end\":61},\"ambiguities\":[],\"pet\":null,\"petEvidence\":null,\"quantityKnown\":true,\"kcalConvertible\":true,\"missingFields\":[],\"missingCode\":null,\"missingReason\":null,\"completeness\":\"complete\"},\"reasons\":[\"品項名稱相同\",\"份量相同\",\"由不同家人提到，可能是重複回報\"],\"ifSame\":{\"min\":325,\"max\":325},\"ifDiff\":{\"min\":350,\"max\":350}}]"
+  },
+  {
+    "name": "A5 355",
+    "pass": true,
+    "detail": "當天合計 355 kcal"
+  },
+  {
+    "name": "A6 175",
+    "pass": true,
+    "detail": "當天合計 175 kcal"
+  },
+  {
+    "name": "A7 320-330",
+    "pass": true,
+    "detail": "當天合計 320–330 kcal"
+  },
+  {
+    "name": "A8 197.5保留",
+    "pass": true,
+    "detail": "197.5 已知小計 198 kcal（待確認，未定案）"
+  },
+  {
+    "name": "A9 300或325-350不重問",
+    "pass": true,
+    "detail": "沒吃偶爾零食的日子 300 kcal；有吃的日子 325–350 kcal（頻率不明，不算每日平均） []"
+  },
+  {
+    "name": "A10 禁600單隻",
+    "pass": true,
+    "detail": "全體合計 600 kcal（多寵共食，分配不明，未推定單隻份量）"
+  },
+  {
+    "name": "A11 已知小計+未計入",
+    "pass": true,
+    "detail": "partial 已知項目小計 300 kcal（另有 1 項未計入：零食但忘記）"
+  },
+  {
+    "name": "A12a 非餵食",
+    "pass": true,
+    "detail": "out_of_scope"
+  },
+  {
+    "name": "A12b 過量拒絕",
+    "pass": true,
+    "detail": "invalid"
+  },
+  {
+    "name": "A12c 負數拒絕",
+    "pass": true,
+    "detail": "invalid"
+  },
+  {
+    "name": "A13 兩端一致355",
+    "pass": true,
+    "detail": "當天合計 355 kcal | 當天合計 355 kcal"
+  },
+  {
+    "name": "V2相容讀取不覆寫",
+    "pass": true,
+    "detail": "{\"found\":true,\"data\":{\"pets\":[{\"name\":\"小寶\"}]},\"note\":\"唯讀相容，不覆寫既有紀錄\"}"
+  },
+  {
+    "name": "503降級標示",
+    "pass": true,
+    "detail": "fallback 模型不可用（503），已降級為本地結果，未重試,有餵食子句未消化：阿嬤餵了那個東西兩塊"
+  }
+]

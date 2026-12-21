@@ -1,0 +1,38 @@
+[
+  {
+    "action": "meal",
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1250,
+      "height": 843
+    }
+  },
+  {
+    "action": "snack",
+    "bounds": {
+      "x": 1250,
+      "y": 0,
+      "width": 1250,
+      "height": 843
+    }
+  },
+  {
+    "action": "today",
+    "bounds": {
+      "x": 0,
+      "y": 843,
+      "width": 1250,
+      "height": 843
+    }
+  },
+  {
+    "action": "undo",
+    "bounds": {
+      "x": 1250,
+      "y": 843,
+      "width": 1250,
+      "height": 843
+    }
+  }
+]

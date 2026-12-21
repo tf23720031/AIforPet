@@ -1,0 +1,9 @@
+guide_id,product_id,source_id,weight_kg,weight_basis,body_condition,activity,feeding_mode,dry_g_day,wet_count_day,wet_unit,period,notes
+G01,P02,S02,4,ideal,ideal,,dry_only,54,,,day,彙編範例列
+G02,P02,S02,4,,overweight,,dry_only,43,,,day,同體重過重列
+G03,P04,S04,4,ideal,ideal,,dry_only,62,,,day,L40理想
+G04,P04,S04,4,,overweight,,dry_only,46,,,day,L40過重
+G05,P06,S06,4,,,,wet_only,,3.5,pouch,day,包數非克非大卡
+G06,P06,S06,4,,,,mixed,43,1,pouch,day,混餵列
+G07,P08,S08,4,,,moderate,dry_only,80,,,day,中度活動
+G08,P09,S09,14,,,moderate,dry_only,208,,,day,中度活動

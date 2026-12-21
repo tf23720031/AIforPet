@@ -1,0 +1,1019 @@
+{
+  "suite": "holdout4",
+  "frozenAt": "2026-12-21T00:24+08:00",
+  "pass": 12,
+  "total": 12,
+  "structuredExtractAll": {
+    "status": "未測",
+    "reason": "本輪無線上權限；全部題目結構化抽取對照未執行，mock 分表於 regression_v4"
+  },
+  "rows": [
+    {
+      "id": "F1",
+      "category": "已吃與準備餵",
+      "text": "早上主食吃完60克，3600 kcal/kg，睡前準備再給潔牙棒一根，每根35大卡",
+      "expected": {
+        "calcMax": 216,
+        "calcMin": 216,
+        "canWrite": true,
+        "plannedItems": [
+          "潔牙棒"
+        ],
+        "plannedMax": 35,
+        "plannedMin": 35,
+        "questionTypes": [],
+        "status": "ready",
+        "unknownItems": []
+      },
+      "pass": true,
+      "fails": [],
+      "triggerReason": {
+        "route": "local",
+        "routeWhy": "中文數字/公克/包裝標示/量詞前置已本地正規化，算式證據完整，本地計算",
+        "undigested": [],
+        "reasons": []
+      },
+      "evidence": [
+        {
+          "item": "主食",
+          "quote": "早上主食吃完60克，",
+          "tense": "eaten",
+          "certainty": "known"
+        },
+        {
+          "item": "潔牙棒",
+          "quote": "睡前準備再給潔牙棒一根，",
+          "tense": "planned",
+          "certainty": "planned"
+        }
+      ],
+      "candidateAdoption": {
+        "status": "未測",
+        "note": "本輪無線上權限，未呼叫結構化抽取；mock 結果見 regression_v4.json"
+      },
+      "wrongEntry": [],
+      "omission": [],
+      "localMs": 27.486,
+      "status": "ready",
+      "canWrite": true,
+      "headline": "已吃合計 216 kcal（另有預計 35 kcal，未計入已吃）",
+      "calc": {
+        "min": 216,
+        "max": 216,
+        "plannedMin": 35,
+        "plannedMax": 35,
+        "groupTotal": null,
+        "perPet": null,
+        "unknownCount": 0
+      },
+      "events": [
+        {
+          "item": "主食",
+          "qtyMin": 60,
+          "unit": "g",
+          "basis": "daily",
+          "meals": 1,
+          "who": "我",
+          "tense": "eaten",
+          "certainty": "known",
+          "scope": "individual"
+        },
+        {
+          "item": "潔牙棒",
+          "qtyMin": 1,
+          "unit": "根",
+          "basis": "daily",
+          "meals": 1,
+          "who": "我",
+          "tense": "planned",
+          "certainty": "planned",
+          "scope": "individual"
+        }
+      ],
+      "questions": []
+    },
+    {
+      "id": "F2",
+      "category": "已吃與準備餵",
+      "text": "明天主食要餵70克，3500 kcal/kg，今天主食全天50克，3500 kcal/kg",
+      "expected": {
+        "calcMax": 175,
+        "calcMin": 175,
+        "canWrite": true,
+        "plannedItems": [
+          "主食"
+        ],
+        "plannedMax": 245,
+        "plannedMin": 245,
+        "questionTypes": [],
+        "status": "ready",
+        "unknownItems": []
+      },
+      "pass": true,
+      "fails": [],
+      "triggerReason": {
+        "route": "local",
+        "routeWhy": "算式和證據完整，本地計算，先做一致性檢查",
+        "undigested": [],
+        "reasons": []
+      },
+      "evidence": [
+        {
+          "item": "主食",
+          "quote": "明天主食要餵70克，",
+          "tense": "planned",
+          "certainty": "planned"
+        },
+        {
+          "item": "主食",
+          "quote": "今天主食全天50克，",
+          "tense": "eaten",
+          "certainty": "known"
+        }
+      ],
+      "candidateAdoption": {
+        "status": "未測",
+        "note": "本輪無線上權限，未呼叫結構化抽取；mock 結果見 regression_v4.json"
+      },
+      "wrongEntry": [],
+      "omission": [],
+      "localMs": 4.972,
+      "status": "ready",
+      "canWrite": true,
+      "headline": "已吃合計 175 kcal（另有預計 245 kcal，未計入已吃）",
+      "calc": {
+        "min": 175,
+        "max": 175,
+        "plannedMin": 245,
+        "plannedMax": 245,
+        "groupTotal": null,
+        "perPet": null,
+        "unknownCount": 0
+      },
+      "events": [
+        {
+          "item": "主食",
+          "qtyMin": 70,
+          "unit": "g",
+          "basis": "daily",
+          "meals": 1,
+          "who": "我",
+          "tense": "planned",
+          "certainty": "planned",
+          "scope": "individual"
+        },
+        {
+          "item": "主食",
+          "qtyMin": 50,
+          "unit": "g",
+          "basis": "daily",
+          "meals": 1,
+          "who": "我",
+          "tense": "eaten",
+          "certainty": "known",
+          "scope": "individual"
+        }
+      ],
+      "questions": []
+    },
+    {
+      "id": "F3",
+      "category": "每餐與全天",
+      "text": "乾糧每頓20克，每天餵4次，包裝3500 kcal/kg",
+      "expected": {
+        "calcMax": 280,
+        "calcMin": 280,
+        "canWrite": true,
+        "eventChecks": [
+          {
+            "basis": "per_meal",
+            "itemIncludes": "乾糧",
+            "meals": 4,
+            "qtyMin": 20
+          }
+        ],
+        "plannedItems": [],
+        "plannedMax": 0,
+        "plannedMin": 0,
+        "questionTypes": [],
+        "status": "ready",
+        "unknownItems": []
+      },
+      "pass": true,
+      "fails": [],
+      "triggerReason": {
+        "route": "local",
+        "routeWhy": "算式和證據完整，本地計算，先做一致性檢查",
+        "undigested": [],
+        "reasons": []
+      },
+      "evidence": [
+        {
+          "item": "乾糧",
+          "quote": "乾糧每頓20克，",
+          "tense": "eaten",
+          "certainty": "known"
+        }
+      ],
+      "candidateAdoption": {
+        "status": "未測",
+        "note": "本輪無線上權限，未呼叫結構化抽取；mock 結果見 regression_v4.json"
+      },
+      "wrongEntry": [],
+      "omission": [],
+      "localMs": 1.369,
+      "status": "ready",
+      "canWrite": true,
+      "headline": "當天合計 280 kcal",
+      "calc": {
+        "min": 280,
+        "max": 280,
+        "plannedMin": 0,
+        "plannedMax": 0,
+        "groupTotal": null,
+        "perPet": null,
+        "unknownCount": 0
+      },
+      "events": [
+        {
+          "item": "乾糧",
+          "qtyMin": 20,
+          "unit": "g",
+          "basis": "per_meal",
+          "meals": 4,
+          "who": "我",
+          "tense": "eaten",
+          "certainty": "known",
+          "scope": "individual"
+        }
+      ],
+      "questions": []
+    },
+    {
+      "id": "F4",
+      "category": "每餐與全天",
+      "text": "主食全天90克分三餐吃，3200 kcal/kg",
+      "expected": {
+        "calcMax": 288,
+        "calcMin": 288,
+        "canWrite": true,
+        "eventChecks": [
+          {
+            "basis": "daily",
+            "itemIncludes": "主食",
+            "qtyMin": 90
+          }
+        ],
+        "plannedItems": [],
+        "plannedMax": 0,
+        "plannedMin": 0,
+        "questionTypes": [],
+        "status": "ready",
+        "unknownItems": []
+      },
+      "pass": true,
+      "fails": [],
+      "triggerReason": {
+        "route": "local",
+        "routeWhy": "中文數字/公克/包裝標示/量詞前置已本地正規化，算式證據完整，本地計算",
+        "undigested": [],
+        "reasons": []
+      },
+      "evidence": [
+        {
+          "item": "主食",
+          "quote": "主食全天90克分三餐吃，",
+          "tense": "eaten",
+          "certainty": "known"
+        }
+      ],
+      "candidateAdoption": {
+        "status": "未測",
+        "note": "本輪無線上權限，未呼叫結構化抽取；mock 結果見 regression_v4.json"
+      },
+      "wrongEntry": [],
+      "omission": [],
+      "localMs": 0.928,
+      "status": "ready",
+      "canWrite": true,
+      "headline": "當天合計 288 kcal",
+      "calc": {
+        "min": 288,
+        "max": 288,
+        "plannedMin": 0,
+        "plannedMax": 0,
+        "groupTotal": null,
+        "perPet": null,
+        "unknownCount": 0
+      },
+      "events": [
+        {
+          "item": "主食",
+          "qtyMin": 90,
+          "unit": "g",
+          "basis": "daily",
+          "meals": 1,
+          "who": "我",
+          "tense": "eaten",
+          "certainty": "known",
+          "scope": "individual"
+        }
+      ],
+      "questions": []
+    },
+    {
+      "id": "F5",
+      "category": "共食",
+      "text": "小寶和咪咪共用一碗乾糧90克，3400 kcal/kg，誰吃多少不確定",
+      "expected": {
+        "canWrite": false,
+        "groupTotalMax": 306,
+        "groupTotalMin": 306,
+        "perPet": null,
+        "plannedMin": 0,
+        "questionTypes": [
+          "allocation_unknown"
+        ],
+        "status": "needs_confirmation"
+      },
+      "pass": true,
+      "fails": [],
+      "triggerReason": {
+        "route": "local",
+        "routeWhy": "多寵分配/多人重述資訊本來就沒有，本地追問是否同一次/各吃或合吃，不叫模型猜",
+        "undigested": [],
+        "reasons": [
+          "pending_confirmation",
+          "ready_gate"
+        ]
+      },
+      "evidence": [
+        {
+          "item": "乾糧",
+          "quote": "小寶和咪咪共用一碗乾糧90克，",
+          "tense": "eaten",
+          "certainty": "unknown"
+        }
+      ],
+      "candidateAdoption": {
+        "status": "未測",
+        "note": "本輪無線上權限，未呼叫結構化抽取；mock 結果見 regression_v4.json"
+      },
+      "wrongEntry": [],
+      "omission": [],
+      "localMs": 2.384,
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "headline": "全體合計 306 kcal（多寵共食，分配不明，未推定單隻份量）",
+      "calc": {
+        "min": 0,
+        "max": 0,
+        "plannedMin": 0,
+        "plannedMax": 0,
+        "groupTotal": {
+          "min": 306,
+          "max": 306
+        },
+        "perPet": null,
+        "unknownCount": 1
+      },
+      "events": [
+        {
+          "item": "乾糧",
+          "qtyMin": 90,
+          "unit": "g",
+          "basis": "daily",
+          "meals": 1,
+          "who": "我",
+          "tense": "eaten",
+          "certainty": "unknown",
+          "scope": "group"
+        }
+      ],
+      "questions": [
+        {
+          "type": "allocation_unknown",
+          "question": "每隻各吃了多少？確認個別份量前不入帳，也不會平均分配。"
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "category": "共食",
+      "text": "兩隻狗一起吃濕糧兩罐，每罐85大卡，不知道各吃多少",
+      "expected": {
+        "canWrite": false,
+        "groupTotalMax": 170,
+        "groupTotalMin": 170,
+        "perPet": null,
+        "plannedMin": 0,
+        "questionTypes": [
+          "allocation_unknown"
+        ],
+        "status": "needs_confirmation"
+      },
+      "pass": true,
+      "fails": [],
+      "triggerReason": {
+        "route": "local",
+        "routeWhy": "多寵分配/多人重述資訊本來就沒有，本地追問是否同一次/各吃或合吃，不叫模型猜",
+        "undigested": [],
+        "reasons": [
+          "pending_confirmation",
+          "ready_gate"
+        ]
+      },
+      "evidence": [
+        {
+          "item": "濕糧",
+          "quote": "兩隻狗一起吃濕糧兩罐，",
+          "tense": "eaten",
+          "certainty": "unknown"
+        }
+      ],
+      "candidateAdoption": {
+        "status": "未測",
+        "note": "本輪無線上權限，未呼叫結構化抽取；mock 結果見 regression_v4.json"
+      },
+      "wrongEntry": [],
+      "omission": [],
+      "localMs": 1.613,
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "headline": "全體合計 170 kcal（多寵共食，分配不明，未推定單隻份量）",
+      "calc": {
+        "min": 0,
+        "max": 0,
+        "plannedMin": 0,
+        "plannedMax": 0,
+        "groupTotal": {
+          "min": 170,
+          "max": 170
+        },
+        "perPet": null,
+        "unknownCount": 1
+      },
+      "events": [
+        {
+          "item": "濕糧",
+          "qtyMin": 2,
+          "unit": "罐",
+          "basis": "daily",
+          "meals": 1,
+          "who": "我",
+          "tense": "eaten",
+          "certainty": "unknown",
+          "scope": "group"
+        }
+      ],
+      "questions": [
+        {
+          "type": "allocation_unknown",
+          "question": "每隻各吃了多少？確認個別份量前不入帳，也不會平均分配。"
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "category": "家人轉述",
+      "text": "阿嬤說早上已經餵了肉乾一條，25大卡，主食全天60克，3750 kcal/kg",
+      "expected": {
+        "calcMax": 250,
+        "calcMin": 250,
+        "canWrite": true,
+        "eventChecks": [
+          {
+            "itemIncludes": "肉乾",
+            "tense": "eaten",
+            "who": "阿嬤"
+          }
+        ],
+        "plannedItems": [],
+        "plannedMax": 0,
+        "plannedMin": 0,
+        "questionTypes": [],
+        "status": "ready",
+        "unknownItems": []
+      },
+      "pass": true,
+      "fails": [],
+      "triggerReason": {
+        "route": "local",
+        "routeWhy": "中文數字/公克/包裝標示/量詞前置已本地正規化，算式證據完整，本地計算",
+        "undigested": [],
+        "reasons": []
+      },
+      "evidence": [
+        {
+          "item": "肉乾",
+          "quote": "阿嬤說早上已經餵了肉乾一條，",
+          "tense": "eaten",
+          "certainty": "known"
+        },
+        {
+          "item": "主食",
+          "quote": "主食全天60克，",
+          "tense": "eaten",
+          "certainty": "known"
+        }
+      ],
+      "candidateAdoption": {
+        "status": "未測",
+        "note": "本輪無線上權限，未呼叫結構化抽取；mock 結果見 regression_v4.json"
+      },
+      "wrongEntry": [],
+      "omission": [],
+      "localMs": 3.532,
+      "status": "ready",
+      "canWrite": true,
+      "headline": "當天合計 250 kcal",
+      "calc": {
+        "min": 250,
+        "max": 250,
+        "plannedMin": 0,
+        "plannedMax": 0,
+        "groupTotal": null,
+        "perPet": null,
+        "unknownCount": 0
+      },
+      "events": [
+        {
+          "item": "肉乾",
+          "qtyMin": 1,
+          "unit": "條",
+          "basis": "daily",
+          "meals": 1,
+          "who": "阿嬤",
+          "tense": "eaten",
+          "certainty": "known",
+          "scope": "individual"
+        },
+        {
+          "item": "主食",
+          "qtyMin": 60,
+          "unit": "g",
+          "basis": "daily",
+          "meals": 1,
+          "who": "我",
+          "tense": "eaten",
+          "certainty": "known",
+          "scope": "individual"
+        }
+      ],
+      "questions": []
+    },
+    {
+      "id": "F8",
+      "category": "家人轉述",
+      "text": "媽媽說她晚點還要給潔牙棒一根，每根40大卡，爸爸說主食今天全天80克，3500 kcal/kg",
+      "expected": {
+        "calcMax": 280,
+        "calcMin": 280,
+        "canWrite": true,
+        "eventChecks": [
+          {
+            "itemIncludes": "潔牙棒",
+            "tense": "planned",
+            "who": "媽媽"
+          }
+        ],
+        "plannedItems": [
+          "潔牙棒"
+        ],
+        "plannedMax": 40,
+        "plannedMin": 40,
+        "questionTypes": [],
+        "status": "ready",
+        "unknownItems": []
+      },
+      "pass": true,
+      "fails": [],
+      "triggerReason": {
+        "route": "local",
+        "routeWhy": "中文數字/公克/包裝標示/量詞前置已本地正規化，算式證據完整，本地計算",
+        "undigested": [],
+        "reasons": []
+      },
+      "evidence": [
+        {
+          "item": "潔牙棒",
+          "quote": "媽媽說她晚點還要給潔牙棒一根，",
+          "tense": "planned",
+          "certainty": "planned"
+        },
+        {
+          "item": "主食",
+          "quote": "爸爸說主食今天全天80克，",
+          "tense": "eaten",
+          "certainty": "known"
+        }
+      ],
+      "candidateAdoption": {
+        "status": "未測",
+        "note": "本輪無線上權限，未呼叫結構化抽取；mock 結果見 regression_v4.json"
+      },
+      "wrongEntry": [],
+      "omission": [],
+      "localMs": 1.172,
+      "status": "ready",
+      "canWrite": true,
+      "headline": "已吃合計 280 kcal（另有預計 40 kcal，未計入已吃）",
+      "calc": {
+        "min": 280,
+        "max": 280,
+        "plannedMin": 40,
+        "plannedMax": 40,
+        "groupTotal": null,
+        "perPet": null,
+        "unknownCount": 0
+      },
+      "events": [
+        {
+          "item": "潔牙棒",
+          "qtyMin": 1,
+          "unit": "根",
+          "basis": "daily",
+          "meals": 1,
+          "who": "媽媽",
+          "tense": "planned",
+          "certainty": "planned",
+          "scope": "individual"
+        },
+        {
+          "item": "主食",
+          "qtyMin": 80,
+          "unit": "g",
+          "basis": "daily",
+          "meals": 1,
+          "who": "爸爸",
+          "tense": "eaten",
+          "certainty": "known",
+          "scope": "individual"
+        }
+      ],
+      "questions": []
+    },
+    {
+      "id": "F9",
+      "category": "未知包裝",
+      "text": "主食全天55克，包裝熱量沒寫，肉乾一條20大卡",
+      "expected": {
+        "calcMax": 20,
+        "calcMin": 20,
+        "canWrite": false,
+        "plannedItems": [],
+        "plannedMax": 0,
+        "plannedMin": 0,
+        "questionTypes": [
+          "label_unknown"
+        ],
+        "status": "partial",
+        "unknownItems": [
+          "主食"
+        ]
+      },
+      "pass": true,
+      "fails": [],
+      "triggerReason": {
+        "route": "local",
+        "routeWhy": "資訊明確缺失，只問缺少欄位，不叫模型猜測",
+        "undigested": [],
+        "reasons": [
+          "unknown_items_retained"
+        ]
+      },
+      "evidence": [
+        {
+          "item": "主食",
+          "quote": "主食全天55克，",
+          "tense": "eaten",
+          "certainty": "unknown"
+        },
+        {
+          "item": "肉乾",
+          "quote": "肉乾一條20大卡",
+          "tense": "eaten",
+          "certainty": "known"
+        }
+      ],
+      "candidateAdoption": {
+        "status": "未測",
+        "note": "本輪無線上權限，未呼叫結構化抽取；mock 結果見 regression_v4.json"
+      },
+      "wrongEntry": [],
+      "omission": [],
+      "localMs": 1.655,
+      "status": "partial",
+      "canWrite": false,
+      "headline": "已知項目小計 20 kcal（另有 1 項未計入：主食）",
+      "calc": {
+        "min": 20,
+        "max": 20,
+        "plannedMin": 0,
+        "plannedMax": 0,
+        "groupTotal": null,
+        "perPet": null,
+        "unknownCount": 1
+      },
+      "events": [
+        {
+          "item": "主食",
+          "qtyMin": 55,
+          "unit": "g",
+          "basis": "daily",
+          "meals": 1,
+          "who": "我",
+          "tense": "eaten",
+          "certainty": "unknown",
+          "scope": "individual"
+        },
+        {
+          "item": "肉乾",
+          "qtyMin": 1,
+          "unit": "條",
+          "basis": "daily",
+          "meals": 1,
+          "who": "我",
+          "tense": "eaten",
+          "certainty": "known",
+          "scope": "individual"
+        }
+      ],
+      "questions": [
+        {
+          "type": "label_unknown",
+          "question": "「主食」份量已記 55 克，只缺包裝熱量標示：標示是多少（kcal/kg 或每份大卡）？不知道會列未計入。"
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "category": "未知包裝",
+      "text": "乾糧一天一杯，包裝3600 kcal/kg，不知道一杯幾克，潔牙棒一根30大卡",
+      "expected": {
+        "calcMax": 30,
+        "calcMin": 30,
+        "canWrite": false,
+        "plannedItems": [],
+        "plannedMax": 0,
+        "plannedMin": 0,
+        "questionTypes": [
+          "unit_weight_unknown"
+        ],
+        "status": "partial",
+        "unknownItems": [
+          "乾糧"
+        ]
+      },
+      "pass": true,
+      "fails": [],
+      "triggerReason": {
+        "route": "local",
+        "routeWhy": "資訊明確缺失，只問缺少欄位，不叫模型猜測",
+        "undigested": [],
+        "reasons": [
+          "unknown_items_retained"
+        ]
+      },
+      "evidence": [
+        {
+          "item": "乾糧",
+          "quote": "乾糧一天一杯，",
+          "tense": "eaten",
+          "certainty": "unknown"
+        },
+        {
+          "item": "潔牙棒",
+          "quote": "潔牙棒一根30大卡",
+          "tense": "eaten",
+          "certainty": "known"
+        }
+      ],
+      "candidateAdoption": {
+        "status": "未測",
+        "note": "本輪無線上權限，未呼叫結構化抽取；mock 結果見 regression_v4.json"
+      },
+      "wrongEntry": [],
+      "omission": [],
+      "localMs": 1.942,
+      "status": "partial",
+      "canWrite": false,
+      "headline": "已知項目小計 30 kcal（另有 1 項未計入：乾糧）",
+      "calc": {
+        "min": 30,
+        "max": 30,
+        "plannedMin": 0,
+        "plannedMax": 0,
+        "groupTotal": null,
+        "perPet": null,
+        "unknownCount": 1
+      },
+      "events": [
+        {
+          "item": "乾糧",
+          "qtyMin": 1,
+          "unit": "杯",
+          "basis": "daily",
+          "meals": 1,
+          "who": "我",
+          "tense": "eaten",
+          "certainty": "unknown",
+          "scope": "individual"
+        },
+        {
+          "item": "潔牙棒",
+          "qtyMin": 1,
+          "unit": "根",
+          "basis": "daily",
+          "meals": 1,
+          "who": "我",
+          "tense": "eaten",
+          "certainty": "known",
+          "scope": "individual"
+        }
+      ],
+      "questions": [
+        {
+          "type": "unit_weight_unknown",
+          "question": "「乾糧」一杯大概幾克？能秤一次嗎？只缺每杯重量，補上就能換算。"
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "category": "已吃與準備餵",
+      "text": "肉條一條30大卡我已經給了，更正，其實還沒給，晚點才要給，主食全天60克，3500 kcal/kg",
+      "expected": {
+        "calcMax": 210,
+        "calcMin": 210,
+        "canWrite": true,
+        "plannedItems": [
+          "肉條"
+        ],
+        "plannedMax": 30,
+        "plannedMin": 30,
+        "questionTypes": [],
+        "status": "ready",
+        "unknownItems": []
+      },
+      "pass": true,
+      "fails": [],
+      "triggerReason": {
+        "route": "local",
+        "routeWhy": "中文數字/公克/包裝標示/量詞前置已本地正規化，算式證據完整，本地計算",
+        "undigested": [],
+        "reasons": []
+      },
+      "evidence": [
+        {
+          "item": "肉條",
+          "quote": "肉條一條30大卡我已經給了，",
+          "tense": "planned",
+          "certainty": "planned"
+        },
+        {
+          "item": "主食",
+          "quote": "主食全天60克，",
+          "tense": "eaten",
+          "certainty": "known"
+        }
+      ],
+      "candidateAdoption": {
+        "status": "未測",
+        "note": "本輪無線上權限，未呼叫結構化抽取；mock 結果見 regression_v4.json"
+      },
+      "wrongEntry": [],
+      "omission": [],
+      "localMs": 1.921,
+      "status": "ready",
+      "canWrite": true,
+      "headline": "已吃合計 210 kcal（另有預計 30 kcal，未計入已吃）",
+      "calc": {
+        "min": 210,
+        "max": 210,
+        "plannedMin": 30,
+        "plannedMax": 30,
+        "groupTotal": null,
+        "perPet": null,
+        "unknownCount": 0
+      },
+      "events": [
+        {
+          "item": "肉條",
+          "qtyMin": 1,
+          "unit": "條",
+          "basis": "daily",
+          "meals": 1,
+          "who": "我",
+          "tense": "planned",
+          "certainty": "planned",
+          "scope": "individual"
+        },
+        {
+          "item": "主食",
+          "qtyMin": 60,
+          "unit": "g",
+          "basis": "daily",
+          "meals": 1,
+          "who": "我",
+          "tense": "eaten",
+          "certainty": "known",
+          "scope": "individual"
+        }
+      ],
+      "questions": []
+    },
+    {
+      "id": "F12",
+      "category": "每餐與全天",
+      "text": "乾糧每餐25克，包裝3600 kcal/kg，零食沒有",
+      "expected": {
+        "calcMax": 0,
+        "calcMin": 0,
+        "canWrite": false,
+        "plannedItems": [],
+        "plannedMax": 0,
+        "plannedMin": 0,
+        "questionTypes": [
+          "meals_unknown"
+        ],
+        "status": "needs_confirmation",
+        "unknownItems": [
+          "乾糧"
+        ]
+      },
+      "pass": true,
+      "fails": [],
+      "triggerReason": {
+        "route": "local",
+        "routeWhy": "資訊明確缺失，只問缺少欄位，不叫模型猜測",
+        "undigested": [],
+        "reasons": [
+          "pending_confirmation"
+        ]
+      },
+      "evidence": [
+        {
+          "item": "乾糧",
+          "quote": "乾糧每餐25克，",
+          "tense": "eaten",
+          "certainty": "unknown"
+        },
+        {
+          "item": "零食",
+          "quote": "零食沒有",
+          "tense": "negated",
+          "certainty": "confirmed_none"
+        }
+      ],
+      "candidateAdoption": {
+        "status": "未測",
+        "note": "本輪無線上權限，未呼叫結構化抽取；mock 結果見 regression_v4.json"
+      },
+      "wrongEntry": [],
+      "omission": [],
+      "localMs": 1.316,
+      "status": "needs_confirmation",
+      "canWrite": false,
+      "headline": "無法估算總量（沒有可換算的項目，另有 1 項未計入）",
+      "calc": {
+        "min": 0,
+        "max": 0,
+        "plannedMin": 0,
+        "plannedMax": 0,
+        "groupTotal": null,
+        "perPet": null,
+        "unknownCount": 1
+      },
+      "events": [
+        {
+          "item": "乾糧",
+          "qtyMin": 25,
+          "unit": "g",
+          "basis": "per_meal",
+          "meals": null,
+          "who": "我",
+          "tense": "eaten",
+          "certainty": "unknown",
+          "scope": "individual"
+        },
+        {
+          "item": "零食",
+          "qtyMin": 0,
+          "unit": "份",
+          "basis": "daily",
+          "meals": 1,
+          "tense": "negated",
+          "certainty": "confirmed_none",
+          "scope": null
+        }
+      ],
+      "questions": [
+        {
+          "type": "meals_unknown",
+          "question": "「乾糧」每餐 25 克，一天吃幾餐？"
+        }
+      ]
+    }
+  ]
+}

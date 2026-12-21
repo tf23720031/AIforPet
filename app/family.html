@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LINE 家庭手帳｜牠吃對了嗎？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf6ed;color:#44382e;font:18px/1.6 system-ui,sans-serif}main{max-width:700px;margin:auto;padding:20px 16px}nav,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}a,button{color:#195b47;font-weight:bold}a{text-decoration:none}h1,h2,p{margin:0 0 10px}h1{font-size:29px}h2{font-size:22px}header{padding:24px 0 10px}img{float:right;width:24%;max-width:110px}section{clear:both;background:white;border:1px solid #e5decf;border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 4px 12px #67451e09}small,.muted{color:#685f54;font-size:16px}input,button,select,.cta{border-radius:13px;font:inherit;padding:12px 14px;border:1px solid #a3bbae;max-width:100%;background:white}button,.cta{cursor:pointer;font-weight:650;min-height:50px}.cta,button.primary{background:#215c49;color:white;border:0;display:inline-block;text-align:center}input,select{width:100%;margin:6px 0 12px}button:disabled{opacity:.5}#tot{font-size:30px;font-weight:750}#hero{background:#205744;color:white}#hero small{color:#f8efdb}.entry{border-top:1px solid #eee6dc;padding:13px 0}#notice{background:#ffedc8;border-radius:12px;padding:10px}#notice:empty{display:none}#logout{background:none;border:0;font-size:16px}button:focus-visible,a:focus-visible{outline:3px solid #d3793a}#connect{word-break:break-word}details{margin:10px 0}summary{cursor:pointer}#records{overflow-wrap:anywhere}
+</style>
+<main>
+<nav><a href="/">‹ 牠吃對了嗎？</a><button id="logout" hidden>登出手帳</button></nav>
+<header><img src="/welcome.png" alt=""><h1>LINE 家庭手帳</h1><p id="status" class="muted">正在確認連結…</p></header>
+<div id="notice" role="status"></div>
+<section id="connect" hidden><h2>和家人看同一本手帳</h2>
+<p>在 LINE 的「家庭共享」建立或加入家庭，再選「同步網站」→「產生連結碼」。</p>
+<a class="cta" href="https://line.me/R/oaMessage/%40600pbdih/?%E5%90%8C%E6%AD%A5%E7%B6%B2%E7%AB%99">開啟 LINE，按送出</a>
+<p></p><label>一次性連結碼<input id="code" type="password" autocomplete="off" maxlength="28" placeholder="手機連結會自動填入"></label>
+<p class="muted">僅限自己的裝置。連結後可查看全家今天的餵食和最近 30 筆運動，以你的身分新增或撤回自己最後一筆。24 小時後登出。請勿使用他人傳來的連結碼。</p>
+<button class="primary" id="pair">確認連結這台裝置</button></section>
+<div id="book" hidden>
+<section id="hero"><div id="today"></div><div id="tot"></div><small id="missing"></small></section>
+<section><div class="row"><h2>家庭運動紀錄</h2><a href="/walk.html">記運動或撤回 ›</a></div><small>最近 30 筆 · 依登記時間顯示 · 不抵扣餵食熱量</small><div id="familyWalks"></div></section><section><h2>剛才餵了什麼？</h2><select id="food" aria-label="品項與份量"></select>
+<button id="add" class="primary">記入家庭手帳</button><details><summary>家庭常用份量</summary><p id="prefs"></p><small>由家長在 LINE「常用份量」更新。沒有熱量標示時只記份量。</small></details></section>
+<section><div class="row"><h2>今天的紀錄</h2><button id="refresh">立即更新</button></div>
+<p id="stamp" class="muted"></p><div id="records"></div><button id="undo" hidden>撤回我最後一筆</button></section>
+</div>
+<p class="muted">餵食只顯示台灣時間今天的紀錄，運動保留最近 30 筆。網站個人檔案、試算及示範資料不會自動分享。請勿重複登記同一餐。</p>
+</main><script src="/activities.js"></script><script src="/family.js"></script></html>
