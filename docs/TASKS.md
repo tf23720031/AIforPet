@@ -6,13 +6,12 @@
 ## 進行中
 | ID | 任務 | 分支 | 負責 | 狀態 | 備註 |
 |---|---|---|---|---|---|
-| T-017 | reconcile_v1 0.4 P0：攝取量與投放量分離、數值防護、照片未核對不入確認、重複需佐證、共食分配與總量守恆、詞典外食物、模型候選驗證強化、Asia/Taipei 日期與補登、狀態分軸 | feature/ai-core | Claude | 進行中 | 接續 PR #1 |
-| T-018 | reconcile_v1 0.4 P1：模型提出跨訊息事件關聯候選（ID、關係、證據、缺失資訊、建議追問），依歧義觸發、受限上下文，模型不得改帳 | feature/ai-core | Claude | 進行中 | 接續 PR #1 |
-| T-019 | 「為什麼不直接傳給 GPT」價值主張與 P3 使用者任務對照實驗規程（不含任何虛構結果） | feature/ai-core | Claude | 進行中 | 只寫規程與假設 |
 
 ## 待辦
 | ID | 任務 | 分支 | 負責 | 狀態 | 備註 |
 |---|---|---|---|---|---|
+| T-020 | reconcile_v1 P2（待 P0/P1 驗證後）：家庭照護記憶、已核對產品與量具資料庫、餵食前中後流程、長輩友善語音一步確認、照護交接摘要、完整度分析與就醫前摘要 | feature/ai-core | 未認領 | 待辦 | 先完成 T-013、T-014 |
+| T-021 | P3 使用者任務實驗（傳統 App／直接 GPT／本系統），依 `candidate/reconcile_v1/EXPERIMENT.md` §4 | — | 持有人 | 待辦 | 需招募與倫理確認；不得預寫結果 |
 | T-001 | GitHub 分支保護：`main`、`develop` 需 PR + CI 通過；`main` 需持有人核可 | — | 持有人 | 待辦 | GitHub Settings → Branches |
 | T-002 | 真人雙帳號實測（家庭共享、撤回、重複提醒、網站配對），結果記 TEST_REPORT | feature/database | 持有人 + Claude | 待辦 | 不得把真人資料放進 repo |
 | T-003 | 手機錄音與包裝照片辨識實測 | feature/ai-core | 持有人 + Gemini | 待辦 | 需同意流程 |
@@ -31,6 +30,9 @@
 ## 待驗收
 | ID | 任務 | 分支 | 負責 | 狀態 | 備註 |
 |---|---|---|---|---|---|
+| T-017 | reconcile_v1 0.4 P0：攝取量與投放量分離、數值防護、照片未核對不入確認、重複需佐證、共食分配與總量守恆、詞典外食物、模型候選驗證強化、Asia/Taipei 日期與補登、狀態分軸 | feature/ai-core | Claude | 待驗收 | [PR #1](https://github.com/tf23720031/AIforPet/pull/1) |
+| T-018 | reconcile_v1 0.4 P1：模型提出跨訊息事件關聯候選（ID、關係、證據、缺失資訊、建議追問），依歧義觸發、受限上下文，模型不得改帳 | feature/ai-core | Claude | 待驗收 | [PR #1](https://github.com/tf23720031/AIforPet/pull/1) |
+| T-019 | 「為什麼不直接傳給 GPT」價值主張與 P3 使用者任務對照實驗規程（不含任何虛構結果） | feature/ai-core | Claude | 待驗收 | [PR #1](https://github.com/tf23720031/AIforPet/pull/1) |
 | T-011 | 家庭營養對帳候選核心 reconcile_v1 0.3.0（離線） | feature/ai-core | Claude | 待驗收 | PR https://github.com/tf23720031/AIforPet/pull/1 ；見 `candidate/reconcile_v1/README.md` |
 | T-012 | 三臂對照實驗工具與離線結果（純規則已跑；純 LLM、混合式真實模型未執行） | feature/ai-core | Claude | 待驗收 | PR https://github.com/tf23720031/AIforPet/pull/1 |
 

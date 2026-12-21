@@ -50,7 +50,7 @@ Vercel 專案目前**未連接本 Git repo**（交接包無 Git 歷史、非 Git
 - 只在 mock 與舊候選重播驗證模型路由；**無新的線上實測、無獨立盲測**。不得部署。
 - 下一步規格：`research/proposals/01_Core_v4.md`（任務 A）、`research/proposals/02_Muse_Blind.md`（任務 B，48 題盲測）。兩者目前是工作規格，尚非成果。
 
-- `candidate/reconcile_v1`（0.3.0，分支 `feature/ai-core`）：跨成員跨訊息對帳層，獨立於 core_patch_v3、不修改它。說明見 `candidate/reconcile_v1/README.md`。未上線、未經盲測與真實 API 實測。
+- `candidate/reconcile_v1`（0.4.0，分支 `feature/ai-core`）：跨成員跨訊息對帳層；0.4.0 起「已確認熱量」只算明說吃下＋熱量已知（照片標示須核對），投放量只算估計（ADR-013）；模型關係候選只當建議（ADR-014）。獨立於 core_patch_v3、不修改它。說明見 `candidate/reconcile_v1/README.md`。未上線、未經盲測與真實 API 實測。
 
 ## 6. 已知的測試成績（注意級別）
 
@@ -63,6 +63,8 @@ Vercel 專案目前**未連接本 Git repo**（交接包無 Git 歷史、非 Git
 | reconcile_v1 改寫保留集 20 題，v0.1.0 首次 | 12/20，錯誤入帳 5 | 同作者保留集首跑（非盲測） |
 | reconcile_v1 第二保留集 16 題，v0.2.0 首次 | 9/16，錯誤入帳 2 | 同作者保留集首跑（非盲測） |
 | reconcile_v1 0.3.0 三份題集 | 32/32、20/20、16/16，錯誤入帳 0 | 已開卷回歸（修正後） |
+| reconcile_v1 0.4.0 首跑（schema 2） | p0 20/20、dev 31/32、h1 20/20、h2 14/16 | 同作者／已開卷；h2 兩題為遷移判定錯誤 |
+| reconcile_v1 0.4.0 四份題集 | 20/20、32/32、20/20、16/16，錯誤入帳 0 | 已開卷回歸（修正後） |
 | reconcile_v1 純 LLM／混合式真實模型 | 未執行 | — |
 
 `research/reference/muse8/blind/inputs.jsonl` 的 36 題與 `research/experiments/V6`、`v2` 用的 36 題**完全相同**（已用雜湊比對），答案與預測已公開在 `research/experiments/V6/V6_答案與預測.json`，因此**已不是盲測**。至今沒有任何獨立盲測準確率。
