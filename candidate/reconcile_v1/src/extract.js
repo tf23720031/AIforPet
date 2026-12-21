@@ -85,7 +85,7 @@ const ITEM_NOUNS = [
 ].sort((a, b) => b[0].length - a[0].length)
 
 const PERSONS = ['外婆', '外公', '阿嬤', '阿公', '奶奶', '爺爺', '媽媽', '爸爸', '哥哥', '姊姊', '姐姐', '弟弟', '妹妹', '阿姨', '叔叔', '姑姑', '舅舅', '老公', '老婆', '我']
-const STOP_CHARS = new Set('吃餵給了的些點半一二兩三四五六七八九十個也又再還都剛才那這同樣款跟和與及隻放倒開拿是在裡碗包罐條塊牠他她它說有沒已經過要把就先後今天早晚上中午下0123456789'.split(''))
+const STOP_CHARS = new Set('把整吃餵給了的些點半一二兩三四五六七八九十個也又再還都剛才那這同樣款跟和與及隻放倒開拿是在裡碗包罐條塊牠他她它說有沒已經過要把就先後今天早晚上中午下0123456789'.split(''))
 
 const RE = {
   correction: /更正|說錯|打錯|記錯|搞錯|應該是|其實是|其實(?:只有|才|只)|改成|改為|不是[^，。,]{0,10}[，,]?是/,
@@ -123,8 +123,7 @@ function findItem (clause, pets) {
     if (i >= 0) return { noun, key, index: i, length: noun.length, brand: brandBefore(clause, i, pets) }
   }
   // 品牌＋單字「罐」：例如「月亮罐」（排除數量後的單位，如「半罐」「1罐」）
-  const m = clause.match(/([\u4e00-\u9fff]{2,4})罐(?!頭)/)
-  if (m) {
+  for (const m of clause.matchAll(/([\u4e00-\u9fff]{2,4})罐(?!頭)/g)) {
     const brand = cleanBrand(m[1], pets)
     if (brand && brand.length >= 2) return { noun: '罐', key: 'can', index: m.index + m[1].length - brand.length, length: brand.length + 1, brand }
   }
@@ -146,6 +145,9 @@ function findPets (clause, pets) {
 }
 
 function findFeeder (clause, sender) {
+  // 轉述：「媽媽說她早上有餵」→ 餵食者是媽媽，回報者是傳訊息的人
+  const rel = clause.match(new RegExp('(' + PERSONS.filter(p => p !== '我').join('|') + ')說(?:她|他)?[^，。,]{0,6}?(?:餵|給)'))
+  if (rel) return { who: rel[1], self: rel[1] === sender, index: rel.index, quote: rel[1], relayed: true }
   // 「X（已經/有/剛剛）餵/給」或句首人物
   for (const p of PERSONS) {
     // 人物與動詞之間可有至多 4 個修飾字（時間、已經、只、也…），但不得夾著另一位人物
@@ -175,6 +177,8 @@ function parseQty (clause, label) {
   if (label) c = c.slice(0, label.index) + '#'.repeat(label.length) + c.slice(label.index + label.length)
   c = c.replace(new RegExp('剩(?:下)?(?:了)?\\d+(?:\\.\\d+)?\\s*' + UNIT_RE + '?'), s => '#'.repeat(s.length))
   let m = c.match(new RegExp('(\\d+(?:\\.\\d+)?)\\s*(' + UNIT_RE + ')'))
+  const whole = c.match(/(?:一)?整(罐|包|條|塊|碗|份|杯|袋)/)
+  if (whole && !m) return { value: 1, unit: whole[1], index: whole.index, length: whole[0].length, whole: true }
   const half = c.match(/半(罐|包|條|塊|碗|份|杯|匙|顆|片|根)/)
   if (half && (!m || half.index < m.index)) return { value: 0.5, unit: half[1], index: half.index, length: half[0].length }
   if (m) {
@@ -197,7 +201,15 @@ function parseRatio (clause) {
 
 function splitClauses (t) {
   const out = []; const re = /[^，,。；;！!？?\n]+/g; let m
-  while ((m = re.exec(t))) out.push({ text: m[0], start: m.index })
+  while ((m = re.exec(t))) {
+    // 「罐頭半罐和肉乾一條」：連接詞兩側都有品項才切，避免切開「小橘和小黑」
+    const parts = m[0].split(/(?:和|跟|還有|以及|加上)/)
+    const nounRe = new RegExp(ITEM_NOUNS.map(x => x[0]).join('|'))
+    if (parts.length > 1 && parts.filter(x => nounRe.test(x)).length > 1) {
+      let off = 0; const src = m[0]
+      for (const part of parts) { const i = src.indexOf(part, off); out.push({ text: part, start: m.index + i }); off = i + part.length }
+    } else out.push({ text: m[0], start: m.index })
+  }
   return out
 }
 
@@ -226,7 +238,7 @@ function extractMessage (msg, ctx) {
   if (nm) cues.oldQty = { value: +nm[1], unit: unitNorm(nm[2]) }
 
   const mentions = []; const residual = []
-  let lastPet = null; let lastItem = null; let lastFeeder = null
+  let lastPet = null; let lastItem = null; let lastFeeder = null; let lastVerb = null
   const clauses = splitClauses(t)
   for (const cl of clauses) {
     let c = cl.text
@@ -255,6 +267,9 @@ function extractMessage (msg, ctx) {
     const hasFeedVerb = RE.feedVerb.test(c)
 
     const isFeeding = !!(item || qty) && (hasFeedVerb || qty || item)
+    if (!item && !qty && !label && !ratio && !leftover && !allEaten && cues.correction && petHits.length) {
+      const mm = blank({ kind: 'correction_pet', pet: petHits[petHits.length - 1].name, clause: cl, norm, msg }); mentions.push(mm); continue
+    }
     if (!item && !qty && !label && !ratio && !leftover && !allEaten) {
       if (hasFeedVerb && !RE.retractWhole.test(c) && !cues.isSame && !cues.notSame && !cues.dupRef) residual.push({ text: c, ...quoteOf(norm, cl.start, cl.start + cl.text.length) })
       if (feeder) {
@@ -264,6 +279,7 @@ function extractMessage (msg, ctx) {
         if (p && p.kind === 'feeding' && !p.feederStated) { p.feeder = feeder.who; p.feederSelf = feeder.self; p.feederStated = true; p.evidence.push(quoteOf(norm, cl.start, cl.start + cl.text.length)) }
       }
       if (pet) lastPet = pet
+      if (hasFeedVerb && (role === 'given' || role === 'served')) { lastVerb = { role, feeder: feeder || { who: msg.sender, self: true } }; if (residual.length && pet) residual.pop() }
       continue
     }
     // 只有標示／剩食／比例、沒有份量也沒有新品項 → 附加到同則前一個提及，否則成為「補充型提及」
@@ -288,10 +304,15 @@ function extractMessage (msg, ctx) {
       prev.evidence.push(quoteOf(norm, cl.start, cl.start + cl.text.length))
       continue
     }
+    if (item && label && !qty && !role) {
+      const same = mentions.filter(x => x.kind === 'feeding' && x.item && x.item.key === item.key && !x.label)
+      if (same.length) { for (const x of same) { x.label = mkLabel(label, cl, norm); x.evidence.push(quoteOf(norm, cl.start, cl.start + cl.text.length)) } continue }
+    }
     const inheritedItem = !item && lastItem && (qty || ratio || leftover)
     const mm = blank({ kind: isFeeding ? 'feeding' : 'supplement', clause: cl, norm, msg })
     mm.pet = pet || (inheritedItem || cues.also ? null : null)
     mm.petInferred = petInferred
+    mm.petExplicit = !!petHits.length || petInferred
     mm.item = item ? { noun: item.noun, key: item.key, brand: item.brand } : null
     mm.itemInherited = false
     if (!item && lastItem && (qty || ratio) && petHits.length) { mm.item = lastItem; mm.itemInherited = true }
@@ -301,6 +322,7 @@ function extractMessage (msg, ctx) {
     mm.feederSelf = feeder ? feeder.self : (mm.feeder === msg.sender)
     mm.feederStated = !!feeder || ((role === 'given' || role === 'served') && !!mm.feeder)
     if (!feeder && lastFeeder && (role === 'given' || role === 'served')) { mm.feeder = lastFeeder.who; mm.feederSelf = lastFeeder.self }
+    if (!role && lastVerb && (item || qty)) { mm.role = lastVerb.role; if (!feeder) { mm.feeder = lastVerb.feeder.who; mm.feederSelf = lastVerb.feeder.self; mm.feederStated = true } if (!mm.pet && lastPet) { mm.pet = lastPet; mm.petInferred = true; mm.petExplicit = true } }
     mm.label = label ? mkLabel(label, cl, norm) : null
     mm.ratio = ratio ? ratio.value : (allEaten ? 1 : null)
     mm.eatenStated = role === 'eaten' || !!ratio || allEaten

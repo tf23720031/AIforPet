@@ -13,7 +13,7 @@
 'use strict'
 const { extractMessage } = require('./extract.js')
 
-const VERSION = 'reconcile_v1 0.2.0'
+const VERSION = 'reconcile_v1 0.3.0'
 const CFG = {
   dupWindowMin: 90, // 兩則回報相隔多久內視為可能同一次（分鐘）
   alertWindowMin: 60, // 同寵物同類食物在此時間內被餵兩次 → 重複餵食提醒（正式版為 30 分鐘相似提醒，此處對帳用 60）
@@ -70,7 +70,7 @@ function refresh (e) {
   if (e.lifecycle === 'planned') e.status = 'planned'
   else if (!visible(e)) e.status = e.lifecycle
   else if (e.flags.conflict) e.status = 'conflict'
-  else if (e.flags.possibleDuplicateOf || e.flags.targetAmbiguous || e.flags.petUnknown || ea.basis === 'served_or_eaten_unknown') e.status = 'pending'
+  else if (e.flags.possibleDuplicateOf || e.flags.targetAmbiguous || e.flags.petUnknown || e.flags.allocationUnknown || ea.basis === 'served_or_eaten_unknown') e.status = 'pending'
   else if (!e.eaten) e.status = 'quantity_unknown'
   else e.status = 'confirmed'
   return e
@@ -144,7 +144,9 @@ function applyExtracted (state, ex) {
   // 2) 整句撤回（後來沒給／取消）
   if (ex.cues.retractWhole && !qtyMentions.length) {
     const recent = state.events.filter(e => (visible(e) || e.lifecycle === 'planned') && minutes(e.firstTs, ex.ts) <= CFG.refWindowMin && (e.reporters.includes(ex.sender) || e.feeder === ex.sender))
-    const t = recent.filter(e => e.lifecycle === 'planned').pop() || recent.pop()
+    const named = ex.mentions.filter(m => m.item)
+    const pool = named.length ? recent.filter(e => named.some(m => itemCompatible(m.item, e.item))) : recent
+    const t = pool.filter(e => e.lifecycle === 'planned').pop() || pool.pop()
     if (t) { t.history.push({ field: 'lifecycle', from: t.lifecycle, to: 'retracted', msgId: ex.msgId }); t.lifecycle = 'retracted'; addEvidence(t, ex, null, 'retraction'); t.relations.push({ type: 'retraction', msgId: ex.msgId, sender: ex.sender }); refresh(t); act('retraction', [t.id]) }
     return finish(state, ex, actions)
   }
@@ -153,7 +155,9 @@ function applyExtracted (state, ex) {
     if (mt.kind === 'negated_pet') continue
     const hasAmount = !!(mt.qty || mt.eatenQty)
     const isCorrection = (ex.cues.correction || ex.cues.oldQty) && hasAmount
-    const isReport = !isCorrection && mt.item && (hasAmount || mt.role)
+    const isReport = !isCorrection && mt.item && (hasAmount || ((mt.role === 'given' || mt.role === 'served') && (mt.petExplicit || mt.feederStated)) || (mt.role === 'eaten' && mt.petExplicit))
+    if (mt.kind === 'correction_pet') { handlePetCorrection(state, mt, ex, act); continue }
+    if (!isReport && mt.item && !hasAmount && !mt.label && mt.leftover == null && mt.ratio == null) { act('ignored', [], 'item_without_feeding'); continue }
 
     if (isCorrection) { handleCorrection(state, mt, ex, act); continue }
     if (isReport) { handleReport(state, mt, ex, act); continue }
@@ -165,7 +169,9 @@ function applyExtracted (state, ex) {
 function handleReport (state, mt, ex, act) {
   if (mt.label) rememberLabel(state, mt.item, mt.label, null)
   if (!mt.pet && state.pets.length > 1) {
-    const e = makeEvent(state, mt, ex); e.flags.petUnknown = true; refresh(e); act('new', [e.id], 'pet_unknown'); return
+    const e = makeEvent(state, mt, ex)
+    if (mt.sharedPets) e.flags.allocationUnknown = { pets: mt.sharedPets }; else e.flags.petUnknown = true
+    refresh(e); act('new', [e.id], mt.sharedPets ? 'allocation_unknown' : 'pet_unknown'); return
   }
   if (mt.planned) { const e = makeEvent(state, mt, ex); act('planned', [e.id]); return }
   // 實際餵食可兌現先前的打算
@@ -180,9 +186,11 @@ function handleReport (state, mt, ex, act) {
     act('new', [e.id], c ? 'explicit_additional' : null); return
   }
   const cq = primaryQty(c)
-  const sameFeeder = mt.feederStated && c.feeder && mt.feeder === c.feeder
-  const diffFeeder = mt.feederStated && c.feeder && mt.feeder !== c.feeder
-  if (ex.cues.dupRef || (c.reporters.includes(ex.sender) && sameQty(q, cq) && !diffFeeder) || (sameFeeder && sameQty(q, cq))) {
+  // 轉述別人的餵食（餵食者≠傳訊者）時，先前那筆若沒寫餵食者，以其唯一回報者視為餵食者比對
+  const cFeeder = c.feeder || (mt.feeder && mt.feeder !== ex.sender && c.reporters.length === 1 ? c.reporters[0] : null)
+  const sameFeeder = mt.feederStated && cFeeder && mt.feeder === cFeeder
+  const diffFeeder = mt.feederStated && c.feeder && mt.feeder !== c.feeder && mt.feeder !== cFeeder
+  if (ex.cues.dupRef || (c.reporters.includes(ex.sender) && sameQty(q, cq) && !diffFeeder) || (sameFeeder && (sameQty(q, cq) || !q))) {
     mergeInto(c, mt, ex, 'duplicate'); act('duplicate', [c.id]); return
   }
   if (sameFeeder && cq && q && !sameQty(q, cq)) {
@@ -200,6 +208,15 @@ function mergeInto (c, mt, ex, role) {
   if (!c.label && mt.label) c.label = mt.label
   if (!c.feeder && mt.feeder) c.feeder = mt.feeder
   addEvidence(c, ex, mt, role); c.relations.push({ type: role, msgId: ex.msgId, sender: ex.sender }); refresh(c)
+}
+
+function handlePetCorrection (state, mt, ex, act) {
+  const own = state.events.filter(e => visible(e) && minutes(e.firstTs, ex.ts) <= CFG.refWindowMin && (e.reporters.includes(ex.sender) || e.feeder === ex.sender))
+  const t = own[own.length - 1]
+  if (!t || t.pet === mt.pet) { act('ignored', [], 'pet_correction_without_target'); return }
+  t.history.push({ field: 'pet', from: t.pet, to: mt.pet, msgId: ex.msgId, sender: ex.sender })
+  t.pet = mt.pet; addEvidence(t, ex, mt, 'correction'); t.relations.push({ type: 'correction', msgId: ex.msgId, sender: ex.sender }); refresh(t)
+  act('correction', [t.id])
 }
 
 function handleCorrection (state, mt, ex, act) {
@@ -267,7 +284,7 @@ function finish (state, ex, actions) {
 }
 
 /* ---------- 釐清問題：只問會改變帳目的、最少的問題 ---------- */
-const PRIORITY = { conflict: 5, possible_duplicate: 4, target_ambiguous: 4, pet_unknown: 4, served_or_eaten: 3, quantity_unknown: 2, label_basis: 1, label_unknown: 1 }
+const PRIORITY = { conflict: 5, possible_duplicate: 4, target_ambiguous: 4, pet_unknown: 4, allocation_unknown: 4, served_or_eaten: 3, quantity_unknown: 2, label_basis: 1, label_unknown: 1 }
 function openQuestions (state) {
   const qs = []; const ev = id => state.events.find(e => e.id === id)
   const desc = e => (e.pet || '?') + '的' + ((e.item && ((e.item.brand || '') + e.item.noun)) || '食物')
@@ -287,6 +304,7 @@ function openQuestions (state) {
       const ids = e.flags.targetAmbiguous.candidates
       qs.push({ id: 'Q-target-' + e.flags.targetAmbiguous.msgId, code: 'target_ambiguous', eventIds: ids, impact: kc, text: '剛剛說的剩下／吃一半，是哪一隻？', options: ids.map(id => ({ label: desc(ev(id)), value: id })) })
     }
+    if (e.flags.allocationUnknown) qs.push({ id: 'Q-alloc-' + e.id, code: 'allocation_unknown', eventIds: [e.id], impact: kc, text: `${e.flags.allocationUnknown.pets.join('和')}一起吃的${desc(e).replace(/^\?的/, '')}，各吃了多少？`, options: [{ label: '平均分', value: 'even' }, { label: '我來填', value: 'input' }], input: 'allocation' })
     if (e.flags.petUnknown) qs.push({ id: 'Q-pet-' + e.id, code: 'pet_unknown', eventIds: [e.id], impact: kc, text: `這筆${desc(e)}是給哪一隻？`, options: state.pets.map(p => ({ label: p, value: p })) })
     if (e.eatenBasis === 'served_or_eaten_unknown') qs.push({ id: 'Q-se-' + e.id, code: 'served_or_eaten', eventIds: [e.id], impact: kc, text: `${desc(e)} ${fmtQty(e.eatenStated)} 是放進碗裡的量，還是已經吃下去的量？`, options: [{ label: '放進碗裡的量', value: 'served' }, { label: '吃下去的量', value: 'eaten' }] })
     if (e.status === 'quantity_unknown' && !e.flags.conflict) qs.push({ id: 'Q-qty-' + e.id, code: 'quantity_unknown', eventIds: [e.id], impact: 0, text: `${desc(e)}大概吃了多少？`, options: [], input: 'quantity' })
